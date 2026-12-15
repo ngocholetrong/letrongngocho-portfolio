@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết Giải pháp — Lê Trọng Ngọc Hồ (letrongngocho.cv)</title>
+  <meta name="description" content="Hồ sơ giải pháp chi tiết: ViHAT Solutions, VGS Digital và Viet ColdChain (VCC) — Lê Trọng Ngọc Hồ." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Manrope"', '"Inter"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/solution.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060A14] dark:text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950 transition-colors duration-300">
+
+  <!-- Sticky Navigation with 3-Unit Quick Switcher -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav bg-white/90 dark:bg-[#060A14]/90 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html#solutions" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-cyan-400 transition-colors shrink-0">
+        <img src="assets/portrait-goz.jpg" alt="Lê Trọng Ngọc Hồ" class="w-7 h-7 rounded-full object-cover object-top ring-2 ring-sky-500/40 dark:ring-cyan-400/60 shrink-0" />
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-i18n="sol_back" class="hidden sm:inline">Quay lại Giải pháp</span>
+      </a>
+
+      <!-- 3-Unit Quick Switcher -->
+      <nav id="unitSwitcher" class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 no-print" aria-label="Switch solution unit">
+        <a href="solution.html?id=vihat" data-unit="vihat" class="unit-tab px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition-colors">ViHAT</a>
+        <a href="solution.html?id=vgs" data-unit="vgs" class="unit-tab px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition-colors">VGS</a>
+        <a href="solution.html?id=vcc" data-unit="vcc" class="unit-tab px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition-colors">VCC</a>
+      </nav>
+
+      <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200 shrink-0">
+        <button id="printSolBtn" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer no-print">
+          <i data-lucide="printer" class="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400" aria-hidden="true"></i>
+          <span data-i18n="sol_print">In Hồ sơ Giải pháp</span>
+        </button>
+        <button id="langToggle" type="button" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer no-print" aria-label="Switch language">
+          EN
+        </button>
+        <button id="themeToggle" type="button" aria-pressed="true" class="p-2 rounded-lg text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer no-print" aria-label="Toggle theme">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <article id="solutionRoot" class="space-y-10">
+      <!-- Rendered by js/solution.js -->
+    </article>
+
+    <nav id="otherSolutionsNav" class="grid sm:grid-cols-2 gap-4 mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 no-print" aria-label="Other solutions">
+      <!-- Rendered by js/solution.js -->
+    </nav>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060A14] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <p>© <span id="yearNow">2026</span> Lê Trọng Ngọc Hồ · <span class="font-semibold text-slate-700 dark:text-slate-300">letrongngocho.cv</span></p>
+      <p data-i18n="footer_right">Lê Trọng Ngọc Hồ · Personal Company Profile · letrongngocho.cv</p>
+    </div>
+  </footer>
+
+  <!-- Floating 1-Tap Conversion CTAs (Call + Zalo) -->
+  <div id="floatingCta" class="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5 no-print" aria-label="Quick Contact Actions">
+    <a href="https://zalo.me/0868645346" target="_blank" rel="noopener noreferrer" class="floating-cta-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-xl ring-2 ring-white/20 transition-all">
+      <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+      <span data-i18n="float_zalo">Zalo</span>
+    </a>
+    <a href="tel:0868645346" class="floating-cta-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-xl ring-2 ring-white/20 transition-all">
+      <i data-lucide="phone-call" class="w-4 h-4" aria-hidden="true"></i>
+      <span data-i18n="float_call">Gọi ngay</span>
+    </a>
+  </div>
+
+  <!-- Lightbox Modal for Proposal Visuals -->
+  <div id="solLightboxModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="solLightboxTitle">
+    <div class="modal-panel relative max-w-5xl w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+      <button id="closeSolLightboxBtn" type="button" class="absolute top-3 right-3 z-10 p-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-white border border-slate-700 transition-colors cursor-pointer" aria-label="Close lightbox">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+      <div class="bg-slate-950 flex items-center justify-center max-h-[78vh] overflow-hidden p-2">
+        <img id="solLightboxImg" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded-lg" />
+      </div>
+      <div class="p-4 sm:p-5 bg-slate-900 border-t border-slate-800">
+        <span id="solLightboxTag" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-500/30 mb-1.5"></span>
+        <h3 id="solLightboxTitle" class="text-base sm:text-lg font-bold text-white"></h3>
+        <p id="solLightboxCaption" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-28 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-bold shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-slate-950" aria-hidden="true"></i>
+    <span id="toastText">Đã sao chép</span>
+  </div>
+</body>
+</html>

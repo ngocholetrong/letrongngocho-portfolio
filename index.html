@@ -1,939 +1,464 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lê Trọng Ngọc Hồ — B2B Sales Leader &amp; Business Development Portfolio</title>
-  <meta name="description" content="Portfolio chính thức của Lê Trọng Ngọc Hồ (letrongngocho.cv) — Sales Leader &amp; Business Development Manager trong lĩnh vực B2B MarTech, Digital Marketing và Xuất khẩu F&amp;B." />
+  <title>Lê Trọng Ngọc Hồ — Hồ sơ Năng lực Cá nhân · ViHAT · VGS · VCC</title>
+  <meta name="description" content="Hồ sơ năng lực cá nhân (Personal Company Profile) của Lê Trọng Ngọc Hồ — B2B Sales Leader tại ViHAT Solutions, Business Development tại VietGlobal Supply &amp; VietCold Chain." />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lê Trọng Ngọc Hồ — Hồ sơ Năng lực Cá nhân (Personal Company Profile)" />
+  <meta property="og:description" content="Đồng hành doanh nghiệp tăng trưởng B2B, chuyển đổi số đa kênh &amp; mở rộng phân phối." />
+  <meta property="og:url" content="https://letrongngocho.cv" />
+  <meta property="og:image" content="assets/portrait-goz.jpg" />
+
+  <!-- Portrait Favicon & Touch Icon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#fff1f2',
-              100: '#ffe4e6',
-              500: '#ef4444',
-              600: '#dc2626',
-              700: '#b91c1c',
-            },
-            amberbrand: {
-              500: '#E38F2A',
-              600: '#ED7D31',
-            }
+            sans: ['"Manrope"', '"Inter"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
           }
         }
       }
     };
   </script>
-  <style>
-    body {
-      font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
-    }
-    .glass-nav {
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .grid-pattern {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-    .dark .grid-pattern {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.10) 1px, transparent 1px);
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeInUp 0.35s ease-out forwards;
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-red-600 selection:text-white transition-colors duration-300">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060A14] dark:text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950 transition-colors duration-300">
 
-  <!-- Navigation -->
-  <header class="fixed top-0 inset-x-0 z-40 glass-nav bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+  <!-- Sticky Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav bg-white/90 dark:bg-[#060A14]/90 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 group shrink-0">
-        <span class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-extrabold text-sm flex items-center justify-center tracking-tight shadow-sm group-hover:bg-red-600 dark:group-hover:bg-red-500 dark:group-hover:text-white transition-colors">
-          NH
-        </span>
+        <img src="assets/avatar.jpg" alt="Lê Trọng Ngọc Hồ" class="w-9 h-9 rounded-full object-cover object-top ring-2 ring-sky-500/40 dark:ring-cyan-400/60 group-hover:ring-cyan-400 transition-all shrink-0 shadow-sm" />
         <div class="leading-tight">
-          <span class="block font-bold text-sm tracking-tight">Lê Trọng Ngọc Hồ</span>
-          <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">letrongngocho.cv</span>
+          <span class="block font-bold text-sm tracking-tight text-slate-900 dark:text-white">Lê Trọng Ngọc Hồ</span>
+          <span class="block text-[11px] font-medium text-slate-500 dark:text-cyan-400/90">letrongngocho.cv</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#about" class="hover:text-red-600 dark:hover:text-red-400 transition-colors" data-i18n="nav_about">Giới thiệu</a>
-        <a href="#experience" class="hover:text-red-600 dark:hover:text-red-400 transition-colors" data-i18n="nav_experience">Kinh nghiệm</a>
-        <a href="#projects" class="hover:text-red-600 dark:hover:text-red-400 transition-colors" data-i18n="nav_projects">Dự án tiêu biểu</a>
-        <a href="#skills" class="hover:text-red-600 dark:hover:text-red-400 transition-colors" data-i18n="nav_skills">Năng lực</a>
-        <a href="#contact" class="hover:text-red-600 dark:hover:text-red-400 transition-colors" data-i18n="nav_contact">Liên hệ</a>
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-slate-600 dark:text-slate-300" aria-label="Primary Navigation">
+        <a href="#solutions" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_solutions">Giải pháp</a>
+        <a href="#case-studies" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_cases">Dự án tiêu biểu</a>
+        <a href="#credibility" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_credibility">Kinh nghiệm</a>
+        <a href="#social-proof" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_proof">Đối tác</a>
+        <a href="#contact" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_contact">Liên hệ</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button id="langToggle" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Switch language">
+      <div class="flex items-center gap-2 shrink-0 text-slate-800 dark:text-slate-100">
+        <button type="button" class="print-cv-btn hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+          <i data-lucide="file-down" class="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400" aria-hidden="true"></i>
+          <span data-i18n="btn_download_cv">Tải Hồ sơ (PDF)</span>
+        </button>
+        <button id="langToggle" type="button" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Switch language">
           EN
         </button>
-        <button id="themeToggle" type="button" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle theme">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        <button id="themeToggle" type="button" aria-pressed="true" class="p-2 rounded-lg text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Toggle theme">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400" aria-hidden="true"></i>
         </button>
-        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Open menu">
-          <i data-lucide="menu" class="w-4 h-4"></i>
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Open menu">
+          <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Nav Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
-      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_about">Giới thiệu</a>
-      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_experience">Kinh nghiệm</a>
-      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_projects">Dự án tiêu biểu</a>
-      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_skills">Năng lực</a>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060A14] px-4 py-3 space-y-1">
+      <a href="#solutions" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_solutions">Giải pháp</a>
+      <a href="#case-studies" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_cases">Dự án tiêu biểu</a>
+      <a href="#credibility" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_credibility">Kinh nghiệm</a>
+      <a href="#social-proof" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_proof">Đối tác</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_contact">Liên hệ</a>
+      <button type="button" class="print-cv-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-sky-600 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-900 cursor-pointer" data-i18n="btn_download_cv">Tải Hồ sơ (PDF)</button>
     </div>
   </header>
 
   <main id="top" class="pt-16">
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden grid-pattern border-b border-slate-200/80 dark:border-slate-800/80">
-      <div class="absolute -top-24 -right-24 w-80 h-80 bg-red-500/10 dark:bg-red-500/15 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/10 dark:bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- =====================================================================
+         KHỐI 1 · HERO SECTION & TRUST BAR
+         ===================================================================== -->
+    <section class="relative overflow-hidden hero-grid-pattern border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden no-print">
+        <img src="assets/hero-bg.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-15 dark:opacity-20" />
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-50/90 via-slate-50/80 to-slate-50/95 dark:from-[#060A14]/90 dark:via-[#060A14]/85 dark:to-[#060A14]/95"></div>
+      </div>
 
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 relative">
-        <div class="grid lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-8 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-semibold text-slate-700 dark:text-slate-300">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span data-i18n="hero_badge">Sẵn sàng kết nối hợp tác B2B, Digital &amp; Xuất khẩu</span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 relative">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left: Positioning Headline, Sub-headline & Direct CTAs -->
+          <div class="lg:col-span-7 space-y-5 min-w-0">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#0D1424]/95 border border-slate-200 dark:border-cyan-500/30 shadow-sm text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-cyan-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="hero_badge">HỒ SƠ NĂNG LỰC CÁ NHÂN · B2B EXECUTIVE PROFILE</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-white">
-              Lê Trọng Ngọc Hồ
-              <span class="block text-xl sm:text-3xl font-bold mt-2 bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 bg-clip-text text-transparent" data-i18n="hero_role">
-                B2B Sales Leader · Business Development · Export Growth
-              </span>
+            <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.16] text-slate-900 dark:text-white" data-i18n="hero_headline">
+              Đồng hành doanh nghiệp tăng trưởng B2B, chuyển đổi số &amp; mở rộng phân phối
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed" data-i18n="hero_summary">
-              Tập trung tăng trưởng doanh thu bền vững qua 3 trụ cột: Giải pháp Chuyển đổi số &amp; Chăm sóc khách hàng đa kênh (Zalo, SMS, AI Call Center), Chiến lược Digital Marketing thực chiến và Phát triển kênh phân phối – xuất khẩu nông sản Việt.
+            <p class="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed" data-i18n="hero_subheadline">
+              Kết hợp tư vấn giải pháp chăm sóc khách hàng đa kênh (Zalo, OMICall, eSMS), chiến lược Digital Marketing thực chiến và phát triển chuỗi cung ứng lạnh – xuất khẩu.
             </p>
 
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-semibold text-sm hover:bg-red-600 dark:hover:bg-red-500 dark:hover:text-white transition-all shadow-sm">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                <span data-i18n="cta_contact">Liên hệ hợp tác</span>
+            <!-- Primary CTA (Zalo / Call) + Secondary CTA (Case Studies) -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://zalo.me/0868645346" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 font-bold text-sm hover:bg-sky-700 dark:hover:bg-cyan-300 transition-all shadow-sm">
+                <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-i18n="cta_zalo">Nhắn Zalo ngay</span>
               </a>
-              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-sm hover:border-slate-400 dark:hover:border-slate-600 transition-all">
-                <i data-lucide="briefcase" class="w-4 h-4"></i>
-                <span data-i18n="cta_projects">Xem dự án nổi bật</span>
+              <a href="tel:0868645346" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all shadow-sm">
+                <i data-lucide="phone-call" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-i18n="cta_call">Gọi 0868 645 346</span>
               </a>
-              <button id="copyDomainBtn" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 transition-colors">
-                <i data-lucide="globe" class="w-4 h-4 text-red-500"></i>
-                <span>letrongngocho.cv</span>
-              </button>
+              <a href="#case-studies" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/95 dark:bg-[#0D1424]/95 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold text-sm hover:border-sky-500 dark:hover:border-cyan-400 transition-all">
+                <i data-lucide="folder-kanban" class="w-4 h-4 text-sky-600 dark:text-cyan-400" aria-hidden="true"></i>
+                <span data-i18n="cta_cases">Xem dự án tiêu biểu</span>
+              </a>
             </div>
           </div>
 
-          <!-- Profile Summary Card -->
-          <div class="lg:col-span-4">
-            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
-              <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-red-700 text-white flex items-center justify-center font-extrabold text-2xl tracking-tight shrink-0 shadow-inner">
-                  NH
+          <!-- Right: Sharp Portrait + Continuous Solution Orbit Showcase -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="hero-orbit-card rounded-3xl bg-white/95 dark:bg-[#0D1424]/95 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xl max-w-md mx-auto">
+              <div class="hero-orbit-stage relative h-[320px] sm:h-[380px] rounded-2xl overflow-hidden bg-[#060A14] border border-slate-800/90 flex items-center justify-center">
+                <img src="assets/ecosystem-orbit-bg.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
+                <div class="absolute inset-0 bg-radial from-cyan-500/10 via-transparent to-[#060A14]/90 pointer-events-none"></div>
+
+                <!-- Decorative Concentric Ring Guides -->
+                <div class="absolute w-[184px] h-[184px] sm:w-[224px] sm:h-[224px] rounded-full border border-dashed border-cyan-400/25 pointer-events-none"></div>
+                <div class="absolute w-[264px] h-[264px] sm:w-[316px] sm:h-[316px] rounded-full border border-slate-700/60 pointer-events-none"></div>
+
+                <!-- Inner Orbit Ring (4 Tech / ViHAT Solution Icons) -->
+                <div class="orbit-track-inner absolute inset-0 pointer-events-none">
+                  <div class="orbit-node-pos-inner" style="--deg: 0deg;">
+                    <div class="orbit-counter-inner flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-sky-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
+                      <span class="w-4 h-4 rounded-full bg-[#0068FF] text-white text-[9px] font-black flex items-center justify-center">Z</span>
+                      <span class="text-[10px] font-bold text-white">Zalo OA</span>
+                    </div>
+                  </div>
+                  <div class="orbit-node-pos-inner" style="--deg: 90deg;">
+                    <div class="orbit-counter-inner flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-cyan-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
+                      <i data-lucide="phone-call" class="w-3.5 h-3.5 text-cyan-300" aria-hidden="true"></i>
+                      <span class="text-[10px] font-bold text-white">OMICall AI</span>
+                    </div>
+                  </div>
+                  <div class="orbit-node-pos-inner" style="--deg: 180deg;">
+                    <div class="orbit-counter-inner flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-emerald-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
+                      <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300" aria-hidden="true"></i>
+                      <span class="text-[10px] font-bold text-white">eSMS</span>
+                    </div>
+                  </div>
+                  <div class="orbit-node-pos-inner" style="--deg: 270deg;">
+                    <div class="orbit-counter-inner flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-indigo-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
+                      <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-300" aria-hidden="true"></i>
+                      <span class="text-[10px] font-bold text-white">CRM SaaS</span>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <p class="font-bold text-base text-slate-900 dark:text-white">Lê Trọng Ngọc Hồ</p>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-1">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-500"></i>
-                    <span data-i18n="location_text">TP. Hồ Chí Minh, Việt Nam</span>
-                  </p>
+
+                <!-- Outer Orbit Ring (4 Digital / KOC / Export Icons) -->
+                <div class="orbit-track-outer absolute inset-0 pointer-events-none">
+                  <div class="orbit-node-pos-outer" style="--deg: 45deg;">
+                    <div class="orbit-counter-outer flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-blue-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
+                      <span class="w-4 h-4 rounded-full bg-[#1877F2] text-white text-[10px] font-black flex items-center justify-center">f</span>
+                      <span class="text-[10px] font-bold text-white">Facebook</span>
+                    </div>
+                  </div>
+                  <div class="orbit-node-pos-outer" style="--deg: 135deg;">
+                    <div class="orbit-counter-outer flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-amber-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
+                      <i data-lucide="users" class="w-3.5 h-3.5 text-amber-300" aria-hidden="true"></i>
+                      <span class="text-[10px] font-bold text-white">KOL / KOC</span>
+                    </div>
+                  </div>
+                  <div class="orbit-node-pos-outer" style="--deg: 225deg;">
+                    <div class="orbit-counter-outer flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-rose-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
+                      <i data-lucide="megaphone" class="w-3.5 h-3.5 text-rose-300" aria-hidden="true"></i>
+                      <span class="text-[10px] font-bold text-white">Digital MKT</span>
+                    </div>
+                  </div>
+                  <div class="orbit-node-pos-outer" style="--deg: 315deg;">
+                    <div class="orbit-counter-outer flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-emerald-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
+                      <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-300" aria-hidden="true"></i>
+                      <span class="text-[10px] font-bold text-white">Nông sản</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Center Sharp Executive Portrait -->
+                <div class="relative z-10 flex flex-col items-center">
+                  <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-sky-500 to-emerald-400 shadow-[0_0_32px_rgba(34,211,238,0.35)]">
+                    <img src="assets/avatar.jpg" alt="Lê Trọng Ngọc Hồ" class="w-full h-full rounded-full object-cover object-top bg-slate-900" />
+                  </div>
+                  <div class="mt-2.5 px-3 py-1 rounded-full bg-slate-950/90 border border-white/15 backdrop-blur-md text-center shadow-lg">
+                    <p class="text-xs sm:text-sm font-extrabold text-white leading-tight">Lê Trọng Ngọc Hồ</p>
+                    <p class="text-[10px] font-semibold text-cyan-300" data-i18n="hero_card_role">Sales Leader (ViHAT) · BD Manager (VGS &amp; VCC)</p>
+                  </div>
                 </div>
               </div>
 
-              <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3 text-sm">
-                <div class="flex items-start gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                    <i data-lucide="cpu" class="w-4 h-4"></i>
-                  </span>
-                  <div>
-                    <p class="font-semibold text-xs text-slate-900 dark:text-white">ViHAT Solutions</p>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Sales Leader — TEAM 1 (PKD WAO)</p>
-                  </div>
-                </div>
-                <div class="flex items-start gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
-                    <i data-lucide="megaphone" class="w-4 h-4"></i>
-                  </span>
-                  <div>
-                    <p class="font-semibold text-xs text-slate-900 dark:text-white">Viet Global Supply (VGS Digital)</p>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Business Development Manager</p>
-                  </div>
-                </div>
-                <div class="flex items-start gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                    <i data-lucide="package-check" class="w-4 h-4"></i>
-                  </span>
-                  <div>
-                    <p class="font-semibold text-xs text-slate-900 dark:text-white">Viet Cold Chain (VCC)</p>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">BD Manager &amp; Export Sales Leader</p>
-                  </div>
-                </div>
+              <div class="grid grid-cols-3 gap-2 mt-3.5 text-center">
+                <a href="#solutions" data-jump-solution="vihat" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500 dark:hover:border-cyan-400 px-2 py-2 transition-colors">
+                  <span class="block text-[11px] font-extrabold text-sky-700 dark:text-cyan-400">ViHAT</span>
+                  <span class="block text-[10px] text-slate-500 dark:text-slate-400 truncate">Zalo · AI CX</span>
+                </a>
+                <a href="#solutions" data-jump-solution="vgs" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-amber-500 dark:hover:border-amber-400 px-2 py-2 transition-colors">
+                  <span class="block text-[11px] font-extrabold text-amber-700 dark:text-amber-400">VGS</span>
+                  <span class="block text-[10px] text-slate-500 dark:text-slate-400 truncate">Digital · Supply</span>
+                </a>
+                <a href="#solutions" data-jump-solution="vcc" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-400 px-2 py-2 transition-colors">
+                  <span class="block text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400">VCC</span>
+                  <span class="block text-[10px] text-slate-500 dark:text-slate-400 truncate">Cold · Export</span>
+                </a>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- 3-Metric Trust Bar -->
+        <div id="trustBarGrid" class="grid sm:grid-cols-3 gap-4 mt-8">
+          <!-- Rendered by js/app.js -->
         </div>
       </div>
     </section>
 
-    <!-- About / Value Pillars -->
-    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="max-w-2xl mb-10">
-        <p class="text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400 mb-2" data-i18n="about_kicker">Định vị giá trị</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="about_title">Kết nối Giải pháp Công nghệ, Truyền thông &amp; Thương mại</h2>
+    <!-- =====================================================================
+         KHỐI 2 · LĨNH VỰC HỢP TÁC & GIẢI PHÁP (SOLUTIONS - 3 CỘT NGANG NHAU)
+         ===================================================================== -->
+    <section id="solutions" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 reveal">
+      <div class="max-w-3xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-cyan-400 mb-2" data-i18n="sol_kicker">Khối 02 · Lĩnh vực Hợp tác &amp; Giải pháp</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="sol_title">Giải pháp đồng hành cùng doanh nghiệp &amp; đối tác</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="sol_subtitle"></p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
-          <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
-            <i data-lucide="message-square-code" class="w-5 h-5"></i>
+      <div id="solutionsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Rendered by js/app.js -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         KHỐI 3 · DỰ ÁN TIÊU BIỂU (CASE STUDIES)
+         ===================================================================== -->
+    <section id="case-studies" class="bg-white dark:bg-[#0D1424]/45 border-y border-slate-200/80 dark:border-slate-800/80 py-16 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-cyan-400 mb-2" data-i18n="case_kicker">Khối 03 · Dự án Tiêu biểu (Case Studies)</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="case_title">5 Dự án &amp; Thành tích Đã Triển khai Thực tế</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2" data-i18n="case_subtitle"></p>
           </div>
-          <h3 class="font-bold text-lg mb-2" data-i18n="pillar1_title">B2B MarTech &amp; Omnichannel</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="pillar1_desc">
-            Tư vấn và triển khai giải pháp Zalo OA, ZBS, Zalo Mini App, SMS Brandname và Tổng đài AI giúp doanh nghiệp tối ưu chi phí vận hành và nâng cao tỷ lệ chuyển đổi.
-          </p>
+
+          <div id="projectFilters" class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filter case studies">
+            <button type="button" data-filter="all" data-i18n="case_filter_all">Tất cả (5)</button>
+            <button type="button" data-filter="martech" data-i18n="case_filter_martech">ViHAT · MarTech</button>
+            <button type="button" data-filter="digital" data-i18n="case_filter_digital">VGS · Digital</button>
+            <button type="button" data-filter="export" data-i18n="case_filter_export">VCC &amp; B2B</button>
+          </div>
         </div>
 
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
-          <div class="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center mb-4">
-            <i data-lucide="trending-up" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-lg mb-2" data-i18n="pillar2_title">Digital Marketing Thực chiến</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="pillar2_desc">
-            Xây dựng đề xuất chiến lược Social Outreach (KOC/Hot Fanpage cho F&amp;B &amp; FMCG), UGC Marketing và hệ thống nội dung Always-on bám sát xu hướng cho doanh nghiệp.
-          </p>
-        </div>
-
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
-          <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
-            <i data-lucide="ship" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-lg mb-2" data-i18n="pillar3_title">Xuất khẩu &amp; Kênh phân phối</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="pillar3_desc">
-            Phát triển thị trường xuất khẩu và mở rộng hệ thống NPP, đại lý, CTV nội địa cho các dòng nông sản sấy công nghệ cao và giải pháp quà tặng doanh nghiệp.
-          </p>
+        <div id="caseStudiesGrid" class="grid lg:grid-cols-2 gap-6">
+          <!-- Rendered by js/app.js -->
         </div>
       </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80 py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-10">
-          <p class="text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400 mb-2" data-i18n="exp_kicker">Vai trò &amp; Trách nhiệm</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="exp_title">Kinh nghiệm Quản lý &amp; Phát triển Kinh doanh</h2>
+    <!-- =====================================================================
+         KHỐI 4 · VỀ TÔI, KINH NGHIỆM & KỸ NĂNG (CREDIBILITY)
+         ===================================================================== -->
+    <section id="credibility" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 reveal">
+      <div class="max-w-2xl mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-cyan-400 mb-2" data-i18n="cred_kicker">Khối 04 · Về tôi, Kinh nghiệm &amp; Kỹ năng</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="cred_title">Nền tảng Thực chiến &amp; Phong cách Đồng hành</h2>
+      </div>
+
+      <!-- About Card -->
+      <div class="rounded-3xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 mb-10 shadow-sm print-card">
+        <div class="flex flex-col md:flex-row md:items-center gap-6">
+          <img src="assets/avatar.jpg" alt="Lê Trọng Ngọc Hồ" class="w-20 h-20 rounded-full object-cover object-top ring-4 ring-slate-100 dark:ring-slate-800 shrink-0" />
+          <div class="space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white" data-i18n="cred_about_title">Triết lý Làm việc Với Đối tác</h3>
+            <blockquote id="credAboutText" class="relative border-l-4 border-sky-500 dark:border-cyan-400 pl-4 sm:pl-5 py-1 italic text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></blockquote>
+          </div>
         </div>
+      </div>
 
-        <div class="space-y-6">
-          <!-- Role 1 -->
-          <article class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7">
-            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-              <div>
-                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 mb-2">B2B MarTech &amp; Telecom</span>
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Sales Leader — TEAM 1 (PKD WAO)</h3>
-                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">ViHAT Solutions</p>
-              </div>
-              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" data-i18n="status_active">Đang đảm nhiệm</span>
-            </div>
-            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
-              <li data-i18n="exp1_b1">Dẫn dắt đội ngũ kinh doanh B2B (TEAM 1 - PKD WAO) tư vấn giải pháp truyền thông và chăm sóc khách hàng doanh nghiệp.</li>
-              <li data-i18n="exp1_b2">Triển khai danh mục sản phẩm trọng tâm: Zalo OA, ZBS, Zalo Mini App, SMS Brandname và Tổng đài AI (AI Call Center).</li>
-              <li data-i18n="exp1_b3">Xây dựng quy trình theo dõi chỉ số bán hàng (metric-driven sales analysis) và tối ưu tỷ lệ chốt hợp đồng doanh nghiệp.</li>
-            </ul>
-          </article>
+      <!-- 4 Key Experience Roles (Newest First) -->
+      <div class="mb-10">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="cred_exp_title">Hành trình Công việc Nổi bật</h3>
+        <div id="experienceGrid" class="grid md:grid-cols-2 gap-5 mb-4"></div>
 
-          <!-- Role 2 -->
-          <article class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7">
-            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-              <div>
-                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 mb-2">Digital Marketing &amp; Agency</span>
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Business Development Manager</h3>
-                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Viet Global Supply (VGS Digital)</p>
-              </div>
-              <a href="https://digital.vietglobalsupply.vn/services" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-red-500 text-slate-700 dark:text-slate-200 transition-colors">
-                <span>digital.vietglobalsupply.vn</span>
-                <i data-lucide="external-link" class="w-3 h-3"></i>
-              </a>
-            </div>
-            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
-              <li data-i18n="exp2_b1">Phát triển khách hàng doanh nghiệp cho các gói giải pháp Digital Marketing tích hợp giai đoạn 2026–2027.</li>
-              <li data-i18n="exp2_b2">Chủ trì thiết kế bộ Hồ sơ năng lực &amp; Đề xuất dịch vụ song ngữ (Việt/Anh) nhấn mạnh Social Outreach (KOC/Hot Fanpage cho F&amp;B, FMCG), UGC Marketing và Social Always-on Content.</li>
-              <li data-i18n="exp2_b3">Tích hợp giải pháp Zalo &amp; SMS vào phễu truyền thông để gia tăng hiệu quả giữ chân và chuyển đổi khách hàng.</li>
-            </ul>
-          </article>
-
-          <!-- Role 3 -->
-          <article class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7">
-            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-              <div>
-                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 mb-2">Export &amp; F&amp;B Distribution</span>
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Business Development Manager &amp; Export Sales Leader</h3>
-                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Viet Cold Chain (VCC)</p>
-              </div>
-              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" data-i18n="exp3_scope">Xuất khẩu &amp; Nội địa</span>
-            </div>
-            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
-              <li data-i18n="exp3_b1">Phụ trách phát triển đối tác xuất khẩu và triển khai kế hoạch mở rộng kênh bán lẻ, CTV/Đại lý, Nhà phân phối nội địa (Phase 1).</li>
-              <li data-i18n="exp3_b2">Quản lý danh mục 15 SKU sản phẩm sấy (trái cây sấy, sữa chua sấy thăng hoa, Đẳng Sâm Ngọc Linh) cùng bộ quà tặng Tết An Khang &amp; Phú Quý 2027.</li>
-              <li data-i18n="exp3_b3">Hoàn thiện Catalogue xuất khẩu tiếng Anh 16 trang chuẩn hóa hình ảnh sản phẩm thực tế và xây dựng hệ thống bảng giá chiết khấu theo bậc sản lượng.</li>
-            </ul>
-          </article>
+        <div id="earlierToggleWrap" class="no-print">
+          <button id="toggleEarlierRolesBtn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 hover:border-cyan-400 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"></button>
         </div>
+        <div id="earlierRolesGrid" class="hidden grid md:grid-cols-3 gap-4 mt-4"></div>
+      </div>
+
+      <!-- 3 Core Skill Groups (No percentage bars) -->
+      <div>
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="cred_skills_title">3 Nhóm Kỹ năng Cốt lõi</h3>
+        <div id="skillGroupsGrid" class="grid md:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
-    <!-- Featured Projects Section -->
-    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <!-- =====================================================================
+         KHỐI 5 · BẰNG CHỨNG XÃ HỘI (SOCIAL PROOF)
+         ===================================================================== -->
+    <section id="social-proof" class="bg-white dark:bg-[#0D1424]/45 border-y border-slate-200/80 dark:border-slate-800/80 py-16 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-8">
+          <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-cyan-400 mb-2" data-i18n="proof_kicker">Khối 05 · Bằng chứng Xã hội &amp; Đối tác</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="proof_title">Đơn vị Đồng hành &amp; Hình ảnh Thực tế</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2" data-i18n="proof_subtitle"></p>
+        </div>
+
+        <!-- Partner / Brand Wall -->
+        <div id="partnerWallGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10"></div>
+
+        <!-- Field & Event Photos -->
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400 mb-2" data-i18n="proj_kicker">Hồ sơ dự án</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="proj_title">Dự án &amp; Ấn phẩm Tiêu biểu</h2>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="proof_photos_title">Khoảnh khắc Hiện trường &amp; Hội thảo B2B</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 no-print">
+              <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-cyan-500" aria-hidden="true"></i>
+              <span data-i18n="proof_zoom_hint">Nhấn vào ảnh để xem rõ hơn</span>
+            </p>
+          </div>
+          <div id="fieldPhotosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4"></div>
         </div>
 
-        <!-- Filter Tabs -->
-        <div id="projectFilters" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-950 transition-colors" data-i18n="filter_all">Tất cả</button>
-          <button type="button" data-filter="martech" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-400 transition-colors">MarTech &amp; B2B</button>
-          <button type="button" data-filter="digital" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-400 transition-colors">Digital Marketing</button>
-          <button type="button" data-filter="export" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-400 transition-colors" data-i18n="filter_export">Xuất khẩu &amp; F&amp;B</button>
-        </div>
-      </div>
-
-      <div id="projectGrid" class="grid md:grid-cols-3 gap-6">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80 py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-10">
-          <p class="text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400 mb-2" data-i18n="skills_kicker">Năng lực cốt lõi</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="skills_title">Kỹ năng Chuyên môn &amp; Công cụ</h2>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
-            <h3 class="font-bold text-sm mb-3 flex items-center gap-2">
-              <i data-lucide="target" class="w-4 h-4 text-red-500"></i>
-              <span data-i18n="sk1_title">Quản trị Sales B2B</span>
-            </h3>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Team Leadership</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Consultative Selling</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Key Account</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Sales Funnel KPI</span>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
-            <h3 class="font-bold text-sm mb-3 flex items-center gap-2">
-              <i data-lucide="layers" class="w-4 h-4 text-blue-500"></i>
-              <span>MarTech &amp; Telecom</span>
-            </h3>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Zalo OA &amp; ZBS</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Zalo Mini App</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">SMS Brandname</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">AI Call Center</span>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
-            <h3 class="font-bold text-sm mb-3 flex items-center gap-2">
-              <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
-              <span>Digital &amp; Proposal</span>
-            </h3>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Social Outreach</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">KOC / UGC</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Always-on Content</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Bilingual Pitch Deck</span>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
-            <h3 class="font-bold text-sm mb-3 flex items-center gap-2">
-              <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-500"></i>
-              <span data-i18n="sk4_title">Phân phối &amp; Dữ liệu</span>
-            </h3>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Export Sales</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">NPP / CTV Policy</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Google Sheets BI</span>
-              <span class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Pricing Strategy</span>
-            </div>
-          </div>
+        <!-- Optional Testimonials (auto-hidden when empty in js/data.js) -->
+        <div id="testimonialsBlock" class="hidden mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800/80">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="proof_testimonials_title">Nhận xét Từ Đối tác &amp; Khách hàng</h3>
+          <div id="testimonialsGrid" class="grid md:grid-cols-3 gap-5"></div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-5 space-y-5">
-          <p class="text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400" data-i18n="contact_kicker">Kết nối trực tiếp</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="contact_title">Trao đổi về Cơ hội Hợp tác</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="contact_desc">
-            Nếu anh/chị đang tìm kiếm giải pháp Zalo/SMS/AI Call Center, chiến dịch Digital Marketing hoặc đối tác phân phối – xuất khẩu sản phẩm sấy của Viet Cold Chain, hãy gửi lời nhắn hoặc liên hệ trực tiếp qua email công việc bên dưới.
-          </p>
+    <!-- =====================================================================
+         KHỐI 6 · CHỐT LIÊN HỆ TỨC THÌ (CONVERSION FOOTER)
+         ===================================================================== -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 reveal">
+      <div class="rounded-3xl bg-slate-900 dark:bg-[#0D1424] border border-slate-800 p-7 sm:p-10 text-white shadow-xl relative overflow-hidden print-card">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none no-print"></div>
 
-          <div class="space-y-3 pt-2">
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="min-w-0">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">VGS Digital</p>
-                <a href="mailto:holtn@vietglobalsupply.vn" class="text-sm font-semibold hover:text-red-600 truncate block">holtn@vietglobalsupply.vn</a>
-              </div>
-              <button type="button" data-copy="holtn@vietglobalsupply.vn" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" data-i18n="btn_copy">Sao chép</button>
-            </div>
-
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="min-w-0">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Viet Cold Chain (Export &amp; BD)</p>
-                <a href="mailto:holtn@vietcoldchain.vn" class="text-sm font-semibold hover:text-red-600 truncate block">holtn@vietcoldchain.vn</a>
-              </div>
-              <button type="button" data-copy="holtn@vietcoldchain.vn" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" data-i18n="btn_copy">Sao chép</button>
-            </div>
-
-            <div class="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <i data-lucide="map-pin" class="w-4 h-4 text-red-500 shrink-0"></i>
-              <span class="text-sm text-slate-600 dark:text-slate-300" data-i18n="location_text">TP. Hồ Chí Minh, Việt Nam</span>
-            </div>
-          </div>
+        <div class="relative z-10 max-w-3xl mb-8">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-2" data-i18n="conv_kicker">Khối 06 · Chốt Liên hệ Tức thì</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white" data-i18n="conv_headline">
+            Trao đổi nhanh 15 phút về nhu cầu hợp tác hoặc giải pháp cho doanh nghiệp của bạn?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed" data-i18n="conv_sub"></p>
         </div>
 
-        <!-- Quick Message Form -->
-        <div class="lg:col-span-7">
-          <form id="contactForm" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
+        <!-- 1-Tap Primary Action Cards: Direct Call + Zalo -->
+        <div class="relative z-10 grid sm:grid-cols-2 gap-4 mb-6">
+          <a href="tel:0868645346" class="group rounded-2xl bg-emerald-600 hover:bg-emerald-500 p-5 flex items-center justify-between gap-4 transition-all shadow-lg">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+                <i data-lucide="phone-call" class="w-6 h-6 text-white" aria-hidden="true"></i>
+              </span>
               <div>
-                <label for="senderName" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="form_name">Họ và tên</label>
-                <input id="senderName" name="name" type="text" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-red-500" />
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-100" data-i18n="conv_call_title">Gọi điện trực tiếp</p>
+                <p class="text-xl font-extrabold text-white mt-0.5">0868 645 346</p>
+                <p class="text-xs text-emerald-100/90 mt-0.5" data-i18n="conv_call_sub">Trao đổi nhanh qua hotline cá nhân</p>
               </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true"></i>
+          </a>
+
+          <a href="https://zalo.me/0868645346" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-sky-600 hover:bg-sky-500 p-5 flex items-center justify-between gap-4 transition-all shadow-lg">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle" class="w-6 h-6 text-white" aria-hidden="true"></i>
+              </span>
               <div>
-                <label for="senderEmail" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="form_email">Email liên hệ</label>
-                <input id="senderEmail" name="email" type="email" required placeholder="ban@congty.vn" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-red-500" />
+                <p class="text-xs font-bold uppercase tracking-wider text-sky-100" data-i18n="conv_zalo_title">Nhắn tin Zalo (Ưu tiên B2B)</p>
+                <p class="text-xl font-extrabold text-white mt-0.5">zalo.me/0868645346</p>
+                <p class="text-xs text-sky-100/90 mt-0.5" data-i18n="conv_zalo_sub">Phản hồi nhanh tài liệu &amp; lịch hẹn</p>
               </div>
             </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true"></i>
+          </a>
+        </div>
 
+        <!-- Work Emails + Official Websites + Conditional LinkedIn -->
+        <div class="relative z-10 grid lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 rounded-2xl bg-white/5 border border-white/10 p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3" data-i18n="conv_email_title">Email Công việc Theo Lĩnh vực</p>
+            <div id="conversionEmailsList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col justify-between gap-4">
             <div>
-              <label for="topicSelect" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="form_topic">Chủ đề trao đổi</label>
-              <select id="topicSelect" name="topic" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-red-500">
-                <option value="martech" data-i18n="topic_martech">Giải pháp Zalo OA / ZBS / Mini App / SMS / AI Call Center (ViHAT)</option>
-                <option value="digital" data-i18n="topic_digital">Dịch vụ Digital Marketing &amp; Social Outreach (VGS Digital)</option>
-                <option value="export" data-i18n="topic_export">Hợp tác Xuất khẩu / NPP / CTV Sản phẩm sấy &amp; Quà Tết (VCC)</option>
-                <option value="other" data-i18n="topic_other">Kết nối hợp tác khác</option>
-              </select>
+              <p class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3" data-i18n="conv_websites_title">Hệ sinh thái Website Chính thức</p>
+              <div id="conversionWebsitesList" class="space-y-2"></div>
             </div>
-
-            <div>
-              <label for="senderMessage" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="form_message">Nội dung tin nhắn</label>
-              <textarea id="senderMessage" name="message" rows="4" required placeholder="Chia sẻ ngắn gọn nhu cầu hoặc lịch trao đổi phù hợp..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-red-500 resize-y"></textarea>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="form_note">Nhấn gửi để mở sẵn email điền đủ nội dung tới hộp thư phù hợp.</p>
-              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition-colors shadow-sm">
-                <i data-lucide="mail" class="w-4 h-4"></i>
-                <span data-i18n="form_submit">Gửi lời nhắn</span>
-              </button>
-            </div>
-          </form>
+            <div id="conversionSocialIcons" class="pt-3 border-t border-white/10"></div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060A14] py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
       <p>© <span id="yearNow">2026</span> Lê Trọng Ngọc Hồ · <span class="font-semibold text-slate-700 dark:text-slate-300">letrongngocho.cv</span></p>
-      <p data-i18n="footer_right">Triển khai miễn phí trên Vercel</p>
+      <div id="footerSocialIcons" class="flex flex-wrap items-center justify-center gap-2 no-print"></div>
+      <p data-i18n="footer_right">Lê Trọng Ngọc Hồ · Personal Company Profile · letrongngocho.cv</p>
     </div>
   </footer>
 
-  <!-- Project Detail Modal -->
-  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl animate-fade-in max-h-[88vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-4 mb-4">
-        <div>
-          <span id="modalBadge" class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-md mb-2"></span>
-          <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900 dark:text-white"></h3>
-          <p id="modalOrg" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5"></p>
-        </div>
-        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+  <!-- Floating 1-Tap Conversion CTAs (Call + Zalo) -->
+  <div id="floatingCta" class="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5 no-print" aria-label="Quick Contact Actions">
+    <a href="https://zalo.me/0868645346" target="_blank" rel="noopener noreferrer" class="floating-cta-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-xl ring-2 ring-white/20 transition-all">
+      <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+      <span data-i18n="float_zalo">Zalo</span>
+    </a>
+    <a href="tel:0868645346" class="floating-cta-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-xl ring-2 ring-white/20 transition-all">
+      <i data-lucide="phone-call" class="w-4 h-4" aria-hidden="true"></i>
+      <span data-i18n="float_call">Gọi ngay</span>
+    </a>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-panel relative max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+      <button id="closeLightboxBtn" type="button" class="absolute top-3 right-3 z-10 p-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-white border border-slate-700 transition-colors cursor-pointer" aria-label="Close lightbox">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+      <div class="bg-slate-950 flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
       </div>
-      <p id="modalSummary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4"></p>
-      <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" data-i18n="modal_highlights">Điểm nổi bật &amp; Hạng mục triển khai</h4>
-      <ul id="modalBullets" class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5 mb-5"></ul>
-      <div id="modalTags" class="flex flex-wrap gap-1.5 mb-5"></div>
-      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <a id="modalExternalLink" href="#contact" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition-colors">
-          <span data-i18n="modal_visit">Xem trang dịch vụ</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
-        <button id="modalContactBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-bold hover:bg-red-600 dark:hover:bg-red-500 dark:hover:text-white transition-colors" data-i18n="modal_discuss">Trao đổi dự án này</button>
+      <div class="p-4 sm:p-5 bg-slate-900 border-t border-slate-800">
+        <span id="lightboxTag" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-500/30 mb-1.5"></span>
+        <h3 id="lightboxTitle" class="text-base sm:text-lg font-bold text-white"></h3>
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold shadow-lg flex items-center gap-2">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+  <!-- Toast Notification (positioned clear of Floating CTAs) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-28 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-bold shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-slate-950" aria-hidden="true"></i>
     <span id="toastText">Đã sao chép</span>
   </div>
-
-  <script>
-    const I18N = {
-      vi: {
-        nav_about: 'Giới thiệu',
-        nav_experience: 'Kinh nghiệm',
-        nav_projects: 'Dự án tiêu biểu',
-        nav_skills: 'Năng lực',
-        nav_contact: 'Liên hệ',
-        hero_badge: 'Sẵn sàng kết nối hợp tác B2B, Digital & Xuất khẩu',
-        hero_role: 'B2B Sales Leader · Business Development · Export Growth',
-        hero_summary: 'Tập trung tăng trưởng doanh thu bền vững qua 3 trụ cột: Giải pháp Chuyển đổi số & Chăm sóc khách hàng đa kênh (Zalo, SMS, AI Call Center), Chiến lược Digital Marketing thực chiến và Phát triển kênh phân phối – xuất khẩu nông sản Việt.',
-        cta_contact: 'Liên hệ hợp tác',
-        cta_projects: 'Xem dự án nổi bật',
-        location_text: 'TP. Hồ Chí Minh, Việt Nam',
-        about_kicker: 'Định vị giá trị',
-        about_title: 'Kết nối Giải pháp Công nghệ, Truyền thông & Thương mại',
-        pillar1_title: 'B2B MarTech & Omnichannel',
-        pillar1_desc: 'Tư vấn và triển khai giải pháp Zalo OA, ZBS, Zalo Mini App, SMS Brandname và Tổng đài AI giúp doanh nghiệp tối ưu chi phí vận hành và nâng cao tỷ lệ chuyển đổi.',
-        pillar2_title: 'Digital Marketing Thực chiến',
-        pillar2_desc: 'Xây dựng đề xuất chiến lược Social Outreach (KOC/Hot Fanpage cho F&B & FMCG), UGC Marketing và hệ thống nội dung Always-on bám sát xu hướng cho doanh nghiệp.',
-        pillar3_title: 'Xuất khẩu & Kênh phân phối',
-        pillar3_desc: 'Phát triển thị trường xuất khẩu và mở rộng hệ thống NPP, đại lý, CTV nội địa cho các dòng nông sản sấy công nghệ cao và giải pháp quà tặng doanh nghiệp.',
-        exp_kicker: 'Vai trò & Trách nhiệm',
-        exp_title: 'Kinh nghiệm Quản lý & Phát triển Kinh doanh',
-        status_active: 'Đang đảm nhiệm',
-        exp1_b1: 'Dẫn dắt đội ngũ kinh doanh B2B (TEAM 1 - PKD WAO) tư vấn giải pháp truyền thông và chăm sóc khách hàng doanh nghiệp.',
-        exp1_b2: 'Triển khai danh mục sản phẩm trọng tâm: Zalo OA, ZBS, Zalo Mini App, SMS Brandname và Tổng đài AI (AI Call Center).',
-        exp1_b3: 'Xây dựng quy trình theo dõi chỉ số bán hàng (metric-driven sales analysis) và tối ưu tỷ lệ chốt hợp đồng doanh nghiệp.',
-        exp2_b1: 'Phát triển khách hàng doanh nghiệp cho các gói giải pháp Digital Marketing tích hợp giai đoạn 2026–2027.',
-        exp2_b2: 'Chủ trì thiết kế bộ Hồ sơ năng lực & Đề xuất dịch vụ song ngữ (Việt/Anh) nhấn mạnh Social Outreach (KOC/Hot Fanpage cho F&B, FMCG), UGC Marketing và Social Always-on Content.',
-        exp2_b3: 'Tích hợp giải pháp Zalo & SMS vào phễu truyền thông để gia tăng hiệu quả giữ chân và chuyển đổi khách hàng.',
-        exp3_scope: 'Xuất khẩu & Nội địa',
-        exp3_b1: 'Phụ trách phát triển đối tác xuất khẩu và triển khai kế hoạch mở rộng kênh bán lẻ, CTV/Đại lý, Nhà phân phối nội địa (Phase 1).',
-        exp3_b2: 'Quản lý danh mục 15 SKU sản phẩm sấy (trái cây sấy, sữa chua sấy thăng hoa, Đẳng Sâm Ngọc Linh) cùng bộ quà tặng Tết An Khang & Phú Quý 2027.',
-        exp3_b3: 'Hoàn thiện Catalogue xuất khẩu tiếng Anh 16 trang chuẩn hóa hình ảnh sản phẩm thực tế và xây dựng hệ thống bảng giá chiết khấu theo bậc sản lượng.',
-        proj_kicker: 'Hồ sơ dự án',
-        proj_title: 'Dự án & Ấn phẩm Tiêu biểu',
-        filter_all: 'Tất cả',
-        filter_export: 'Xuất khẩu & F&B',
-        skills_kicker: 'Năng lực cốt lõi',
-        skills_title: 'Kỹ năng Chuyên môn & Công cụ',
-        sk1_title: 'Quản trị Sales B2B',
-        sk4_title: 'Phân phối & Dữ liệu',
-        contact_kicker: 'Kết nối trực tiếp',
-        contact_title: 'Trao đổi về Cơ hội Hợp tác',
-        contact_desc: 'Nếu anh/chị đang tìm kiếm giải pháp Zalo/SMS/AI Call Center, chiến dịch Digital Marketing hoặc đối tác phân phối – xuất khẩu sản phẩm sấy của Viet Cold Chain, hãy gửi lời nhắn hoặc liên hệ trực tiếp qua email công việc bên dưới.',
-        btn_copy: 'Sao chép',
-        form_name: 'Họ và tên',
-        form_email: 'Email liên hệ',
-        form_topic: 'Chủ đề trao đổi',
-        topic_martech: 'Giải pháp Zalo OA / ZBS / Mini App / SMS / AI Call Center (ViHAT)',
-        topic_digital: 'Dịch vụ Digital Marketing & Social Outreach (VGS Digital)',
-        topic_export: 'Hợp tác Xuất khẩu / NPP / CTV Sản phẩm sấy & Quà Tết (VCC)',
-        topic_other: 'Kết nối hợp tác khác',
-        form_message: 'Nội dung tin nhắn',
-        form_note: 'Nhấn gửi để mở sẵn email điền đủ nội dung tới hộp thư phù hợp.',
-        form_submit: 'Gửi lời nhắn',
-        footer_right: 'Triển khai miễn phí trên Vercel',
-        modal_highlights: 'Điểm nổi bật & Hạng mục triển khai',
-        modal_visit: 'Xem trang dịch vụ',
-        modal_discuss: 'Trao đổi dự án này',
-        view_detail: 'Xem chi tiết',
-        toast_copied: 'Đã sao chép:',
-        toast_mail: 'Đã mở ứng dụng email với nội dung sẵn sàng!'
-      },
-      en: {
-        nav_about: 'About',
-        nav_experience: 'Experience',
-        nav_projects: 'Projects',
-        nav_skills: 'Skills',
-        nav_contact: 'Contact',
-        hero_badge: 'Open to B2B, Digital & Export Partnerships',
-        hero_role: 'B2B Sales Leader · Business Development · Export Growth',
-        hero_summary: 'Driving sustainable revenue growth across three pillars: Omnichannel MarTech & Telecom solutions (Zalo, SMS, AI Call Center), performance-oriented Digital Marketing, and Vietnam dried agricultural export & distribution channels.',
-        cta_contact: 'Get in Touch',
-        cta_projects: 'Featured Projects',
-        location_text: 'Ho Chi Minh City, Vietnam',
-        about_kicker: 'Value Proposition',
-        about_title: 'Bridging Technology, Digital Media & Commercial Growth',
-        pillar1_title: 'B2B MarTech & Omnichannel',
-        pillar1_desc: 'Advising enterprises on Zalo OA, ZBS, Zalo Mini App, SMS Brandname, and AI Call Center deployments to streamline operations and lift conversion rates.',
-        pillar2_title: 'Practical Digital Marketing',
-        pillar2_desc: 'Crafting strategic proposals for Social Outreach (KOC/Hot Fanpage booking for F&B & FMCG), UGC Marketing, and trend-responsive Always-on Content.',
-        pillar3_title: 'Export & Channel Distribution',
-        pillar3_desc: 'Expanding export partnerships alongside domestic retail, agent, and distributor networks for freeze-dried produce and corporate gifting.',
-        exp_kicker: 'Roles & Leadership',
-        exp_title: 'Sales Leadership & Business Development',
-        status_active: 'Current',
-        exp1_b1: 'Leading B2B sales team (TEAM 1 - PKD WAO) consulting enterprise clients on omnichannel customer engagement.',
-        exp1_b2: 'Managing core product portfolio: Zalo OA, ZBS, Zalo Mini App, SMS Brandname, and AI Call Center.',
-        exp1_b3: 'Implementing metric-driven sales tracking to improve pipeline velocity and deal conversion.',
-        exp2_b1: 'Driving enterprise client acquisition for integrated 2026–2027 Digital Marketing packages.',
-        exp2_b2: 'Spearheading bilingual (VI/EN) service proposals highlighting Social Outreach (F&B/FMCG KOC & Hot Fanpages), UGC Marketing, and Always-on Social Content.',
-        exp2_b3: 'Integrating Zalo and SMS retention workflows into digital campaign funnels.',
-        exp3_scope: 'Export & Domestic',
-        exp3_b1: 'Leading export outreach and Phase 1 domestic channel expansion across retail, agents, and distributors.',
-        exp3_b2: 'Managing 15 dried product SKUs (dried fruits, freeze-dried yogurt, Ngoc Linh ginseng) and Tết 2027 gift box collections.',
-        exp3_b3: 'Delivered the 16-page English Export Dried Products Catalogue and structured tiered volume-discount pricing sheets.',
-        proj_kicker: 'Selected Work',
-        proj_title: 'Featured Projects & Deliverables',
-        filter_all: 'All',
-        filter_export: 'Export & F&B',
-        skills_kicker: 'Core Competencies',
-        skills_title: 'Expertise & Commercial Toolkit',
-        sk1_title: 'B2B Sales Leadership',
-        sk4_title: 'Distribution & BI',
-        contact_kicker: 'Direct Contact',
-        contact_title: 'Let’s Discuss Collaboration',
-        contact_desc: 'Looking for Zalo/SMS/AI Call Center solutions, a Digital Marketing campaign, or dried product export & distribution with Viet Cold Chain? Send a message or reach out directly below.',
-        btn_copy: 'Copy',
-        form_name: 'Full Name',
-        form_email: 'Email Address',
-        form_topic: 'Topic',
-        topic_martech: 'Zalo OA / ZBS / Mini App / SMS / AI Call Center (ViHAT)',
-        topic_digital: 'Digital Marketing & Social Outreach (VGS Digital)',
-        topic_export: 'Export / Distributor / Gift Box Partnership (VCC)',
-        topic_other: 'Other Business Inquiry',
-        form_message: 'Message',
-        form_note: 'Submitting opens your email client pre-filled to the matching work inbox.',
-        form_submit: 'Send Message',
-        footer_right: 'Hosted free on Vercel',
-        modal_highlights: 'Key Highlights & Deliverables',
-        modal_visit: 'Visit Service Page',
-        modal_discuss: 'Discuss This Project',
-        view_detail: 'View details',
-        toast_copied: 'Copied:',
-        toast_mail: 'Opened email draft ready to send!'
-      }
-    };
-
-    const PROJECTS = [
-      {
-        id: 'vihat-omnichannel',
-        category: 'martech',
-        badgeClass: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
-        badge: 'MarTech & B2B',
-        org: 'ViHAT Solutions · TEAM 1 - PKD WAO',
-        topic: 'martech',
-        vi: {
-          title: 'Hệ sinh thái Chăm sóc Khách hàng Đa kênh B2B',
-          summary: 'Tư vấn kiến trúc truyền thông và CSKH tự động trên nền tảng Zalo, SMS và Tổng đài AI cho doanh nghiệp đa ngành.',
-          bullets: [
-            'Triển khai Zalo OA, thông báo giao dịch ZBS và ứng dụng Zalo Mini App tối ưu trải nghiệm mua lặp lại.',
-            'Tích hợp SMS Brandname đảm bảo tỷ lệ tiếp cận tin nhắn xác thực và chăm sóc khách hàng.',
-            'Ứng dụng Tổng đài AI (AI Call Center) tự động hóa cuộc gọi xác nhận đơn, nhắc lịch và khảo sát.'
-          ]
-        },
-        en: {
-          title: 'B2B Omnichannel Customer Engagement Suite',
-          summary: 'Enterprise consulting for automated communication across Zalo, SMS Brandname, and AI Call Center platforms.',
-          bullets: [
-            'Deploying Zalo OA, transactional ZBS messaging, and Zalo Mini App to lift repeat customer engagement.',
-            'Integrating SMS Brandname for reliable authentication and customer notifications.',
-            'Applying AI Call Center automation for order confirmations, reminders, and feedback surveys.'
-          ]
-        },
-        tags: ['Zalo OA', 'ZBS', 'Zalo Mini App', 'SMS Brandname', 'AI Call Center']
-      },
-      {
-        id: 'vgs-proposal-2027',
-        category: 'digital',
-        badgeClass: 'bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300',
-        badge: 'Digital Marketing',
-        org: 'Viet Global Supply (VGS Digital)',
-        topic: 'digital',
-        link: 'https://digital.vietglobalsupply.vn/services',
-        vi: {
-          title: 'Hồ sơ Năng lực & Giải pháp Digital Marketing 2026–2027',
-          summary: 'Bộ đề xuất dịch vụ 18 trang song ngữ (Việt/Anh) định vị thế mạnh Social Outreach, UGC và tích hợp Zalo/SMS.',
-          bullets: [
-            'Phát triển gói Social Outreach: booking KOC, Hot Fanpage chuyên sâu ngành F&B/FMCG và UGC Marketing.',
-            'Chuẩn hóa dịch vụ Social Always-on Content bắt nhịp xu hướng cho hệ thống đa fanpage doanh nghiệp.',
-            'Phát hành phiên bản HTML (Light/Dark mode, tối ưu dung lượng WebP) và PDF 18 trang tích hợp giải pháp Zalo & SMS.'
-          ]
-        },
-        en: {
-          title: 'VGS Digital Marketing Proposal 2026–2027',
-          summary: '18-page bilingual (VI/EN) service proposal spotlighting Social Outreach, UGC Marketing, and Zalo/SMS integration.',
-          bullets: [
-            'Structured Social Outreach packages: KOC & Hot Fanpage booking for F&B/FMCG alongside UGC Marketing.',
-            'Standardized trend-catching Always-on Social Content workflows for multi-fanpage corporate brands.',
-            'Delivered both lightweight HTML (Light/Dark mode) and 18-page PDF editions with integrated Zalo & SMS offerings.'
-          ]
-        },
-        tags: ['Social Outreach', 'KOC / UGC', 'Always-on Content', 'Bilingual Proposal']
-      },
-      {
-        id: 'vcc-export-catalogue',
-        category: 'export',
-        badgeClass: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300',
-        badge: 'Export & F&B',
-        org: 'Viet Cold Chain (VCC)',
-        topic: 'export',
-        vi: {
-          title: 'Catalogue Xuất khẩu 16 Trang & Ra mắt Kênh Phân phối 2026–2027',
-          summary: 'Ấn phẩm thương mại tiếng Anh cho 15 SKU nông sản sấy và chiến lược mở rộng kênh bán lẻ, NPP, CTV cùng bộ quà Tết 2027.',
-          bullets: [
-            'Hoàn thiện Catalogue tiếng Anh 16 trang chuẩn A4 với 100% hình ảnh sản phẩm và nhà máy thực tế.',
-            'Quản lý danh mục 15 SKU: trái cây sấy, sữa chua sấy thăng hoa, Đẳng Sâm Ngọc Linh và 2 hộp quà Tết An Khang & Phú Quý 2027.',
-            'Xây dựng bảng giá chiết khấu bậc thang trên Google Sheets cho hệ thống CTV, Đại lý và Nhà phân phối.'
-          ]
-        },
-        en: {
-          title: '16-Page Export Catalogue & 2026–2027 Channel Launch',
-          summary: 'English B2B catalogue for 15 dried product SKUs paired with Phase 1 domestic distributor expansion and Tết 2027 gift boxes.',
-          bullets: [
-            'Finalized the 16-page A4 English Dried Products Catalogue featuring 100% real factory and product photography.',
-            'Covers 15 SKUs including dried fruits, freeze-dried yogurt, Ngoc Linh ginseng, plus two Tết 2027 gift box combos.',
-            'Built tiered volume-discount pricing spreadsheets for agents, CTVs, and domestic/export distributors.'
-          ]
-        },
-        tags: ['16-Page Catalogue', '15 SKUs', 'Export Sales', 'Tết 2027 Gift Box']
-      }
-    ];
-
-    let currentLang = 'vi';
-    let currentFilter = 'all';
-    let activeProject = null;
-    let toastTimer = null;
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toastText');
-      toastText.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    function copyText(text) {
-      const done = () => showToast(`${I18N[currentLang].toast_copied} ${text}`);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else {
-        fallbackCopy(text, done);
-      }
-    }
-
-    function fallbackCopy(text, cb) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      cb();
-    }
-
-    function renderProjects() {
-      const grid = document.getElementById('projectGrid');
-      const list = currentFilter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === currentFilter);
-      grid.innerHTML = list.map(p => {
-        const content = p[currentLang];
-        return `
-          <article class="flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md ${p.badgeClass}">${p.badge}</span>
-                <span class="text-[11px] font-medium text-slate-400 truncate">${p.org}</span>
-              </div>
-              <h3 class="font-bold text-lg text-slate-900 dark:text-white leading-snug mb-2">${content.title}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${content.summary}</p>
-            </div>
-            <div>
-              <div class="flex flex-wrap gap-1.5 mb-4">
-                ${p.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
-              </div>
-              <button type="button" data-project-id="${p.id}" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-bold text-red-600 dark:text-red-400 hover:underline">
-                <span>${I18N[currentLang].view_detail}</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function openProjectModal(projectId) {
-      const p = PROJECTS.find(item => item.id === projectId);
-      if (!p) return;
-      activeProject = p;
-      const content = p[currentLang];
-      const badge = document.getElementById('modalBadge');
-      badge.className = `inline-block text-[11px] font-bold px-2.5 py-1 rounded-md mb-2 ${p.badgeClass}`;
-      badge.textContent = p.badge;
-      document.getElementById('modalTitle').textContent = content.title;
-      document.getElementById('modalOrg').textContent = p.org;
-      document.getElementById('modalSummary').textContent = content.summary;
-      document.getElementById('modalBullets').innerHTML = content.bullets.map(b => `<li>${b}</li>`).join('');
-      document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('');
-      const extLink = document.getElementById('modalExternalLink');
-      if (p.link) {
-        extLink.href = p.link;
-        extLink.classList.remove('hidden');
-      } else {
-        extLink.classList.add('hidden');
-      }
-      document.getElementById('projectModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeProjectModal() {
-      document.getElementById('projectModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      document.getElementById('langToggle').textContent = lang === 'vi' ? 'EN' : 'VI';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
-      renderProjects();
-      if (activeProject && !document.getElementById('projectModal').classList.contains('hidden')) {
-        openProjectModal(activeProject.id);
-      }
-      try { localStorage.setItem('portfolio_lang', lang); } catch (e) {}
-    }
-
-    function applyTheme(theme) {
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      try { localStorage.setItem('portfolio_theme', theme); } catch (e) {}
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('yearNow').textContent = new Date().getFullYear();
-
-      // Init theme & language safely
-      let savedTheme = 'light';
-      let savedLang = 'vi';
-      try {
-        savedTheme = localStorage.getItem('portfolio_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        savedLang = localStorage.getItem('portfolio_lang') || 'vi';
-      } catch (e) {}
-      applyTheme(savedTheme);
-      applyLanguage(savedLang);
-
-      // Theme toggle
-      document.getElementById('themeToggle').addEventListener('click', () => {
-        const isDark = document.documentElement.classList.contains('dark');
-        applyTheme(isDark ? 'light' : 'dark');
-      });
-
-      // Language toggle
-      document.getElementById('langToggle').addEventListener('click', () => {
-        applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
-      });
-
-      // Mobile menu
-      const mobileMenu = document.getElementById('mobileMenu');
-      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-      });
-
-      // Project filters
-      document.getElementById('projectFilters').addEventListener('click', (e) => {
-        const btn = e.target.closest('.filter-btn');
-        if (!btn) return;
-        currentFilter = btn.getAttribute('data-filter');
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          const active = b === btn;
-          b.className = active
-            ? 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-950 transition-colors'
-            : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-400 transition-colors';
-        });
-        renderProjects();
-      });
-
-      // Project modal delegation
-      document.getElementById('projectGrid').addEventListener('click', (e) => {
-        const btn = e.target.closest('.open-project-btn');
-        if (btn) openProjectModal(btn.getAttribute('data-project-id'));
-      });
-      document.getElementById('closeModalBtn').addEventListener('click', closeProjectModal);
-      document.getElementById('projectModal').addEventListener('click', (e) => {
-        if (e.target.id === 'projectModal') closeProjectModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeProjectModal();
-      });
-      document.getElementById('modalContactBtn').addEventListener('click', () => {
-        if (activeProject) {
-          document.getElementById('topicSelect').value = activeProject.topic;
-        }
-        closeProjectModal();
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      // Copy buttons
-      document.getElementById('copyDomainBtn').addEventListener('click', () => copyText('https://letrongngocho.cv'));
-      document.querySelectorAll('.copy-btn').forEach(btn => {
-        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy')));
-      });
-
-      // Contact form -> mailto
-      document.getElementById('contactForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('senderName').value.trim();
-        const email = document.getElementById('senderEmail').value.trim();
-        const topic = document.getElementById('topicSelect').value;
-        const message = document.getElementById('senderMessage').value.trim();
-        const targetEmail = topic === 'export' ? 'holtn@vietcoldchain.vn' : 'holtn@vietglobalsupply.vn';
-        const subject = encodeURIComponent(`[letrongngocho.cv] Liên hệ từ ${name}`);
-        const body = encodeURIComponent(`Họ tên: ${name}\nEmail: ${email}\nChủ đề: ${topic}\n\nNội dung:\n${message}`);
-        showToast(I18N[currentLang].toast_mail);
-        window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-      });
-
-      if (window.lucide) lucide.createIcons();
-    });
-  </script>
 </body>
 </html>
