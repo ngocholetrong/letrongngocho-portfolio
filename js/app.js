@@ -694,10 +694,6 @@
       applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
     });
 
-    document.querySelectorAll('.print-cv-btn').forEach((btn) => {
-      btn.addEventListener('click', () => window.print());
-    });
-
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const toggleMobileMenu = (forceClose = false) => {

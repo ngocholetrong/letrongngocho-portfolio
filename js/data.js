@@ -27,10 +27,9 @@ window.PORTFOLIO_DATA = {
     phone: '0868645346',
     phoneDisplay: '0868 645 346',
     zaloUrl: 'https://zalo.me/0868645346',
-    whatsappUrl: 'https://wa.me/84868645346',
-    // Paste your exact personal Facebook & LinkedIn profile URLs below when desired
-    facebookUrl: 'https://www.facebook.com/',
-    linkedinUrl: 'https://www.linkedin.com/',
+    whatsappUrl: 'https://wa.me/84868645346?s=p',
+    facebookUrl: 'https://www.facebook.com/ltn.ho07',
+    linkedinUrl: 'https://www.linkedin.com/in/ltn-ho21',
     primaryEmail: 'Holtn@vihatgroup.com',
     websites: [
       {
@@ -1200,8 +1199,8 @@ window.PORTFOLIO_DATA = {
 
   credibility: {
     about: {
-      vi: 'Tốt nghiệp chuyên ngành Quản trị Kinh doanh (ĐH Công nghiệp TP.HCM) với hơn 5 năm thực chiến qua cả 3 mảng: Công nghệ B2B, Digital Marketing và Xuất khẩu/Chuỗi cung ứng. Tôi làm việc theo nguyên tắc lấy số liệu phễu làm thước đo, chẩn đoán đúng bài toán trước khi đề xuất giải pháp và cam kết đồng hành xuyên suốt từ giai đoạn tư vấn đến triển khai thực tế.',
-      en: 'Graduated in Business Administration (Industrial University of HCMC) with 5+ years of hands-on execution across B2B Technology, Digital Marketing, and Export Supply Chains. I work by measurable funnel metrics, diagnose real operational bottlenecks before proposing solutions, and stay committed from consultation through execution.'
+      vi: 'Với hơn 5 năm thực chiến qua cả 3 mảng: Công nghệ B2B, Digital Marketing và Xuất khẩu/Chuỗi cung ứng. Tôi làm việc theo nguyên tắc lấy số liệu phễu làm thước đo, chẩn đoán đúng bài toán trước khi đề xuất giải pháp và cam kết đồng hành xuyên suốt từ giai đoạn tư vấn đến triển khai thực tế.',
+      en: 'With 5+ years of hands-on execution across B2B Technology, Digital Marketing, and Export Supply Chains, I work by measurable funnel metrics, diagnose real operational bottlenecks before proposing solutions, and stay committed from consultation through execution.'
     },
     experience: [
       {

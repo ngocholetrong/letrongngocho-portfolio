@@ -481,9 +481,6 @@
       applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
     });
 
-    const printBtn = document.getElementById('printSolBtn');
-    if (printBtn) printBtn.addEventListener('click', () => window.print());
-
     const closeBtn = document.getElementById('closeSolLightboxBtn');
     const modal = document.getElementById('solLightboxModal');
     if (closeBtn) closeBtn.addEventListener('click', closeLightbox);

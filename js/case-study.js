@@ -239,7 +239,5 @@
     document.getElementById('langToggle').addEventListener('click', () => {
       applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
     });
-
-    document.getElementById('printCsBtn').addEventListener('click', () => window.print());
   });
 })();
