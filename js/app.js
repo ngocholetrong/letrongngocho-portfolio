@@ -458,48 +458,10 @@
     refreshIcons();
   }
 
-  // Block 6 · Conversion Footer Channels (1-tap Email / Copy / Gmail / Websites / 6-Icon Social Bar)
+  // Block 6 · Conversion Footer Channels (6-Icon Direct Contact Bar)
   function renderConversionFooter() {
-    const emailSlot = document.getElementById('conversionEmailsList');
-    const siteSlot = document.getElementById('conversionWebsitesList');
     const convSocialSlot = document.getElementById('conversionSocialIcons');
     const footerSocialSlot = document.getElementById('footerSocialIcons');
-
-    if (emailSlot && DATA.profile.emails) {
-      emailSlot.innerHTML = DATA.profile.emails
-        .map((em) => {
-          const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(em.address)}`;
-          return `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-950/60 border border-white/10">
-              <div class="min-w-0">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${em.label}</p>
-                <a href="mailto:${em.address}" class="text-sm font-bold text-white hover:text-cyan-300 truncate block">${em.address}</a>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0 no-print">
-                <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 border border-cyan-400/30 transition-colors">${t('conv_gmail_btn')}</a>
-                <button type="button" data-copy="${em.address}" class="copy-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">${t('conv_copy_btn')}</button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    if (siteSlot && DATA.profile.websites) {
-      siteSlot.innerHTML = DATA.profile.websites
-        .map(
-          (w) => `
-          <a href="${w.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-white/10 hover:border-cyan-400/50 transition-colors">
-            <div>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${w.label}</p>
-              <span class="text-xs font-bold text-white">${w.display}</span>
-            </div>
-            <i data-lucide="external-link" class="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true"></i>
-          </a>
-        `
-        )
-        .join('');
-    }
 
     const socialChannels = [
       {
@@ -555,12 +517,12 @@
     if (convSocialSlot) {
       const quickTitle = currentLang === 'en' ? 'Quick Multi-Channel Connect' : 'Kết nối Nhanh Đa kênh';
       convSocialSlot.innerHTML = `
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">${quickTitle}</p>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3">${quickTitle}</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           ${socialChannels
             .map(
               (ch) => `
-              <a href="${ch.href}" ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${ch.label}" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl border text-[11px] font-bold transition-colors ${ch.bg} [&>svg]:shrink-0">
+              <a href="${ch.href}" ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${ch.label}" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl border text-xs font-bold transition-colors ${ch.bg} [&>svg]:shrink-0">
                 ${ch.svg}
                 <span>${ch.label}</span>
               </a>
@@ -652,7 +614,7 @@
     renderConversionFooter();
 
     try {
-      localStorage.setItem('portfolio_lang', lang);
+      sessionStorage.setItem('portfolio_lang', lang);
     } catch (e) {}
   }
 
@@ -662,7 +624,7 @@
     const themeToggle = document.getElementById('themeToggle');
     if (themeToggle) themeToggle.setAttribute('aria-pressed', String(isDark));
     try {
-      localStorage.setItem('portfolio_theme', theme);
+      sessionStorage.setItem('portfolio_theme', theme);
     } catch (e) {}
   }
 
@@ -716,8 +678,8 @@
     let savedTheme = 'dark';
     let savedLang = 'vi';
     try {
-      savedTheme = localStorage.getItem('portfolio_theme') || 'dark';
-      savedLang = localStorage.getItem('portfolio_lang') || 'vi';
+      savedTheme = sessionStorage.getItem('portfolio_theme') === 'light' ? 'light' : 'dark';
+      savedLang = sessionStorage.getItem('portfolio_lang') === 'en' ? 'en' : 'vi';
     } catch (e) {}
 
     applyTheme(savedTheme);

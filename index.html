@@ -20,7 +20,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -46,10 +46,10 @@
   <!-- Sticky Navigation -->
   <header class="fixed top-0 inset-x-0 z-40 glass-nav bg-white/90 dark:bg-[#060A14]/90 border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
-        <img src="assets/avatar.jpg" alt="Lê Trọng Ngọc Hồ" class="w-9 h-9 rounded-full object-cover object-top ring-2 ring-sky-500/40 dark:ring-cyan-400/60 group-hover:ring-cyan-400 transition-all shrink-0 shadow-sm" />
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <img src="assets/avatar.jpg" alt="Lê Trọng Ngọc Hồ" class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-sky-500/50 dark:ring-cyan-400/70 group-hover:ring-cyan-400 transition-all shrink-0 shadow-sm" />
         <div class="leading-tight">
-          <span class="block font-bold text-sm tracking-tight text-slate-900 dark:text-white">Lê Trọng Ngọc Hồ</span>
+          <span class="block font-youthful font-bold text-[15px] sm:text-base tracking-tight text-slate-900 dark:text-white" data-i18n="brand_greeting">Xin chào, mình là Ngọc Hồ</span>
           <span class="block text-[11px] font-medium text-slate-500 dark:text-cyan-400/90">letrongngocho.cv</span>
         </div>
       </a>
@@ -138,94 +138,118 @@
           <!-- Right: Sharp Portrait + Continuous Solution Orbit Showcase -->
           <div class="lg:col-span-5 min-w-0">
             <div class="hero-orbit-card rounded-3xl bg-white/95 dark:bg-[#0D1424]/95 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xl max-w-md mx-auto">
-              <div class="hero-orbit-stage relative h-[320px] sm:h-[380px] rounded-2xl overflow-hidden bg-[#060A14] border border-slate-800/90 flex items-center justify-center">
+              <div class="hero-orbit-stage relative h-[340px] sm:h-[390px] rounded-2xl overflow-hidden bg-[#060A14] border border-slate-800/90 flex items-center justify-center">
                 <img src="assets/ecosystem-orbit-bg.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
                 <div class="absolute inset-0 bg-radial from-cyan-500/10 via-transparent to-[#060A14]/90 pointer-events-none"></div>
 
                 <!-- Decorative Concentric Ring Guides -->
-                <div class="absolute w-[184px] h-[184px] sm:w-[224px] sm:h-[224px] rounded-full border border-dashed border-cyan-400/25 pointer-events-none"></div>
-                <div class="absolute w-[264px] h-[264px] sm:w-[316px] sm:h-[316px] rounded-full border border-slate-700/60 pointer-events-none"></div>
+                <div class="absolute w-[160px] h-[160px] sm:w-[192px] sm:h-[192px] rounded-full border border-dashed border-cyan-400/30 pointer-events-none"></div>
+                <div class="absolute w-[244px] h-[244px] sm:w-[292px] sm:h-[292px] rounded-full border border-slate-700/60 pointer-events-none"></div>
 
-                <!-- Inner Orbit Ring (4 Tech / ViHAT Solution Icons) -->
+                <!-- Inner Orbit Ring (4 Tech / ViHAT Circular Orbs) -->
                 <div class="orbit-track-inner absolute inset-0 pointer-events-none">
                   <div class="orbit-node-pos-inner" style="--deg: 0deg;">
-                    <div class="orbit-counter-inner flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-sky-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
-                      <span class="w-4 h-4 rounded-full bg-[#0068FF] text-white text-[9px] font-black flex items-center justify-center">Z</span>
-                      <span class="text-[10px] font-bold text-white">Zalo OA</span>
+                    <div class="orbit-counter-inner">
+                      <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/95 border-2 border-sky-400/70 shadow-[0_0_16px_rgba(56,189,248,0.35)] flex items-center justify-center">
+                        <span class="w-6 h-6 rounded-full bg-[#0068FF] text-white text-xs font-black flex items-center justify-center">Z</span>
+                      </span>
+                      <span class="mt-1 px-1.5 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[9px] font-bold text-slate-100 leading-none whitespace-nowrap shadow">Zalo OA</span>
                     </div>
                   </div>
                   <div class="orbit-node-pos-inner" style="--deg: 90deg;">
-                    <div class="orbit-counter-inner flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-cyan-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
-                      <i data-lucide="phone-call" class="w-3.5 h-3.5 text-cyan-300" aria-hidden="true"></i>
-                      <span class="text-[10px] font-bold text-white">OMICall AI</span>
+                    <div class="orbit-counter-inner">
+                      <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/95 border-2 border-cyan-400/70 shadow-[0_0_16px_rgba(34,211,238,0.35)] flex items-center justify-center">
+                        <i data-lucide="phone-call" class="w-4 h-4 text-cyan-300" aria-hidden="true"></i>
+                      </span>
+                      <span class="mt-1 px-1.5 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[9px] font-bold text-slate-100 leading-none whitespace-nowrap shadow">OMICall AI</span>
                     </div>
                   </div>
                   <div class="orbit-node-pos-inner" style="--deg: 180deg;">
-                    <div class="orbit-counter-inner flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-emerald-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
-                      <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300" aria-hidden="true"></i>
-                      <span class="text-[10px] font-bold text-white">eSMS</span>
+                    <div class="orbit-counter-inner">
+                      <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/95 border-2 border-emerald-400/70 shadow-[0_0_16px_rgba(52,211,153,0.35)] flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300" aria-hidden="true"></i>
+                      </span>
+                      <span class="mt-1 px-1.5 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[9px] font-bold text-slate-100 leading-none whitespace-nowrap shadow">eSMS</span>
                     </div>
                   </div>
                   <div class="orbit-node-pos-inner" style="--deg: 270deg;">
-                    <div class="orbit-counter-inner flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-indigo-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
-                      <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-300" aria-hidden="true"></i>
-                      <span class="text-[10px] font-bold text-white">CRM SaaS</span>
+                    <div class="orbit-counter-inner">
+                      <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/95 border-2 border-indigo-400/70 shadow-[0_0_16px_rgba(129,140,248,0.35)] flex items-center justify-center">
+                        <i data-lucide="layers" class="w-4 h-4 text-indigo-300" aria-hidden="true"></i>
+                      </span>
+                      <span class="mt-1 px-1.5 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[9px] font-bold text-slate-100 leading-none whitespace-nowrap shadow">CRM SaaS</span>
                     </div>
                   </div>
                 </div>
 
-                <!-- Outer Orbit Ring (4 Digital / KOC / Export Icons) -->
+                <!-- Outer Orbit Ring (4 Digital / KOC / Export Circular Orbs) -->
                 <div class="orbit-track-outer absolute inset-0 pointer-events-none">
                   <div class="orbit-node-pos-outer" style="--deg: 45deg;">
-                    <div class="orbit-counter-outer flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-blue-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
-                      <span class="w-4 h-4 rounded-full bg-[#1877F2] text-white text-[10px] font-black flex items-center justify-center">f</span>
-                      <span class="text-[10px] font-bold text-white">Facebook</span>
+                    <div class="orbit-counter-outer">
+                      <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/95 border-2 border-blue-400/70 shadow-[0_0_16px_rgba(96,165,250,0.35)] flex items-center justify-center">
+                        <span class="w-6 h-6 rounded-full bg-[#1877F2] text-white text-xs font-black flex items-center justify-center">f</span>
+                      </span>
+                      <span class="mt-1 px-1.5 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[9px] font-bold text-slate-100 leading-none whitespace-nowrap shadow">Facebook</span>
                     </div>
                   </div>
                   <div class="orbit-node-pos-outer" style="--deg: 135deg;">
-                    <div class="orbit-counter-outer flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-amber-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
-                      <i data-lucide="users" class="w-3.5 h-3.5 text-amber-300" aria-hidden="true"></i>
-                      <span class="text-[10px] font-bold text-white">KOL / KOC</span>
+                    <div class="orbit-counter-outer">
+                      <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/95 border-2 border-amber-400/70 shadow-[0_0_16px_rgba(251,191,36,0.35)] flex items-center justify-center">
+                        <i data-lucide="users" class="w-4 h-4 text-amber-300" aria-hidden="true"></i>
+                      </span>
+                      <span class="mt-1 px-1.5 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[9px] font-bold text-slate-100 leading-none whitespace-nowrap shadow">KOL / KOC</span>
                     </div>
                   </div>
                   <div class="orbit-node-pos-outer" style="--deg: 225deg;">
-                    <div class="orbit-counter-outer flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-rose-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
-                      <i data-lucide="megaphone" class="w-3.5 h-3.5 text-rose-300" aria-hidden="true"></i>
-                      <span class="text-[10px] font-bold text-white">Digital MKT</span>
+                    <div class="orbit-counter-outer">
+                      <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/95 border-2 border-rose-400/70 shadow-[0_0_16px_rgba(251,113,133,0.35)] flex items-center justify-center">
+                        <i data-lucide="megaphone" class="w-4 h-4 text-rose-300" aria-hidden="true"></i>
+                      </span>
+                      <span class="mt-1 px-1.5 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[9px] font-bold text-slate-100 leading-none whitespace-nowrap shadow">Digital MKT</span>
                     </div>
                   </div>
                   <div class="orbit-node-pos-outer" style="--deg: 315deg;">
-                    <div class="orbit-counter-outer flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/95 border border-emerald-400/50 shadow-lg backdrop-blur-md whitespace-nowrap">
-                      <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-300" aria-hidden="true"></i>
-                      <span class="text-[10px] font-bold text-white">Nông sản</span>
+                    <div class="orbit-counter-outer">
+                      <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/95 border-2 border-emerald-400/70 shadow-[0_0_16px_rgba(52,211,153,0.35)] flex items-center justify-center">
+                        <i data-lucide="leaf" class="w-4 h-4 text-emerald-300" aria-hidden="true"></i>
+                      </span>
+                      <span class="mt-1 px-1.5 py-0.5 rounded-full bg-slate-950/90 border border-white/15 text-[9px] font-bold text-slate-100 leading-none whitespace-nowrap shadow">Nông sản</span>
                     </div>
                   </div>
                 </div>
 
                 <!-- Center Sharp Executive Portrait -->
                 <div class="relative z-10 flex flex-col items-center">
-                  <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-sky-500 to-emerald-400 shadow-[0_0_32px_rgba(34,211,238,0.35)]">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-sky-500 to-emerald-400 shadow-[0_0_32px_rgba(34,211,238,0.35)]">
                     <img src="assets/avatar.jpg" alt="Lê Trọng Ngọc Hồ" class="w-full h-full rounded-full object-cover object-top bg-slate-900" />
-                  </div>
-                  <div class="mt-2.5 px-3 py-1 rounded-full bg-slate-950/90 border border-white/15 backdrop-blur-md text-center shadow-lg">
-                    <p class="text-xs sm:text-sm font-extrabold text-white leading-tight">Lê Trọng Ngọc Hồ</p>
-                    <p class="text-[10px] font-semibold text-cyan-300" data-i18n="hero_card_role">Sales Leader (ViHAT) · BD Manager (VGS &amp; VCC)</p>
                   </div>
                 </div>
               </div>
 
+              <!-- Centered Executive Nameplate Below Orbit -->
+              <div class="mt-3 text-center">
+                <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">Lê Trọng Ngọc Hồ</p>
+                <p class="text-[11px] font-semibold text-sky-600 dark:text-cyan-400 mt-0.5" data-i18n="hero_card_role">Sales Leader (ViHAT) · BD Manager (VGS &amp; VCC)</p>
+              </div>
+
               <div class="grid grid-cols-3 gap-2 mt-3.5 text-center">
-                <a href="#solutions" data-jump-solution="vihat" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500 dark:hover:border-cyan-400 px-2 py-2 transition-colors">
-                  <span class="block text-[11px] font-extrabold text-sky-700 dark:text-cyan-400">ViHAT</span>
-                  <span class="block text-[10px] text-slate-500 dark:text-slate-400 truncate">Zalo · AI CX</span>
+                <a href="#solutions" data-jump-solution="vihat" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500 dark:hover:border-cyan-400 p-2 transition-colors">
+                  <span class="h-10 w-full rounded-lg bg-white px-2 py-1.5 flex items-center justify-center border border-slate-200/80 shadow-sm mb-1.5">
+                    <img src="assets/logos/vihat.png" alt="ViHAT Solutions" class="max-h-7 max-w-full w-auto object-contain" />
+                  </span>
+                  <span class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Zalo · AI CX</span>
                 </a>
-                <a href="#solutions" data-jump-solution="vgs" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-amber-500 dark:hover:border-amber-400 px-2 py-2 transition-colors">
-                  <span class="block text-[11px] font-extrabold text-amber-700 dark:text-amber-400">VGS</span>
-                  <span class="block text-[10px] text-slate-500 dark:text-slate-400 truncate">Digital · Supply</span>
+                <a href="#solutions" data-jump-solution="vgs" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-amber-500 dark:hover:border-amber-400 p-2 transition-colors">
+                  <span class="h-10 w-full rounded-lg bg-white px-2 py-1.5 flex items-center justify-center border border-slate-200/80 shadow-sm mb-1.5">
+                    <img src="assets/logos/vgs.png" alt="VietGlobal Supply" class="max-h-7 max-w-full w-auto object-contain" />
+                  </span>
+                  <span class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Digital · Supply</span>
                 </a>
-                <a href="#solutions" data-jump-solution="vcc" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-400 px-2 py-2 transition-colors">
-                  <span class="block text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400">VCC</span>
-                  <span class="block text-[10px] text-slate-500 dark:text-slate-400 truncate">Cold · Export</span>
+                <a href="#solutions" data-jump-solution="vcc" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-400 p-2 transition-colors">
+                  <span class="h-10 w-full rounded-lg bg-white px-2 py-1.5 flex items-center justify-center border border-slate-200/80 shadow-sm mb-1.5">
+                    <img src="assets/logos/vcc.png" alt="VietCold Chain" class="max-h-7 max-w-full w-auto object-contain" />
+                  </span>
+                  <span class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Cold · Export</span>
                 </a>
               </div>
             </div>
@@ -398,21 +422,8 @@
           </a>
         </div>
 
-        <!-- Work Emails + Official Websites + Conditional LinkedIn -->
-        <div class="relative z-10 grid lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 rounded-2xl bg-white/5 border border-white/10 p-5">
-            <p class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3" data-i18n="conv_email_title">Email Công việc Theo Lĩnh vực</p>
-            <div id="conversionEmailsList" class="space-y-2.5"></div>
-          </div>
-
-          <div class="lg:col-span-5 rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col justify-between gap-4">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3" data-i18n="conv_websites_title">Hệ sinh thái Website Chính thức</p>
-              <div id="conversionWebsitesList" class="space-y-2"></div>
-            </div>
-            <div id="conversionSocialIcons" class="pt-3 border-t border-white/10"></div>
-          </div>
-        </div>
+        <!-- 6-Icon Direct Social & Contact Channels -->
+        <div id="conversionSocialIcons" class="relative z-10 rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5"></div>
       </div>
     </section>
   </main>
@@ -425,18 +436,6 @@
       <p data-i18n="footer_right">Lê Trọng Ngọc Hồ · Personal Company Profile · letrongngocho.cv</p>
     </div>
   </footer>
-
-  <!-- Floating 1-Tap Conversion CTAs (Call + Zalo) -->
-  <div id="floatingCta" class="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5 no-print" aria-label="Quick Contact Actions">
-    <a href="https://zalo.me/0868645346" target="_blank" rel="noopener noreferrer" class="floating-cta-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-xl ring-2 ring-white/20 transition-all">
-      <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
-      <span data-i18n="float_zalo">Zalo</span>
-    </a>
-    <a href="tel:0868645346" class="floating-cta-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-xl ring-2 ring-white/20 transition-all">
-      <i data-lucide="phone-call" class="w-4 h-4" aria-hidden="true"></i>
-      <span data-i18n="float_call">Gọi ngay</span>
-    </a>
-  </div>
 
   <!-- Gallery Lightbox Modal -->
   <div id="lightboxModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
@@ -456,7 +455,7 @@
   </div>
 
   <!-- Toast Notification (positioned clear of Floating CTAs) -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-28 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-bold shadow-lg flex items-center gap-2">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-bold shadow-lg flex items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-slate-950" aria-hidden="true"></i>
     <span id="toastText">Đã sao chép</span>
   </div>

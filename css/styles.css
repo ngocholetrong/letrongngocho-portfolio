@@ -46,6 +46,10 @@ body {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+.font-youthful {
+  font-family: 'Quicksand', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
 /* Focus rings for WCAG 2.2 keyboard accessibility */
 a:focus-visible,
 button:focus-visible,
@@ -132,14 +136,14 @@ button:focus-visible,
 }
 
 .hero-orbit-stage {
-  --orbit-r-inner: 112px;
-  --orbit-r-outer: 158px;
+  --orbit-r-inner: 96px;
+  --orbit-r-outer: 146px;
 }
 
 @media (max-width: 639px) {
   .hero-orbit-stage {
-    --orbit-r-inner: 92px;
-    --orbit-r-outer: 132px;
+    --orbit-r-inner: 80px;
+    --orbit-r-outer: 122px;
   }
 }
 
@@ -153,32 +157,40 @@ button:focus-visible,
   animation-play-state: running !important;
 }
 
-.orbit-node-pos-inner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  transform: rotate(var(--deg)) translateX(var(--orbit-r-inner)) rotate(calc(-1 * var(--deg)));
-}
-
+.orbit-node-pos-inner,
 .orbit-node-pos-outer {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 0;
-  height: 0;
-  transform: rotate(var(--deg)) translateX(var(--orbit-r-outer)) rotate(calc(-1 * var(--deg)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  height: max-content;
+}
+
+.orbit-node-pos-inner {
+  transform: translate(-50%, -50%) rotate(var(--deg)) translateX(var(--orbit-r-inner)) rotate(calc(-1 * var(--deg)));
+}
+
+.orbit-node-pos-outer {
+  transform: translate(-50%, -50%) rotate(var(--deg)) translateX(var(--orbit-r-outer)) rotate(calc(-1 * var(--deg)));
 }
 
 .orbit-counter-inner {
-  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: center center;
   animation: heroOrbitCcw 12s linear infinite;
   animation-play-state: running !important;
 }
 
 .orbit-counter-outer {
-  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: center center;
   animation: heroOrbitCw 18s linear infinite;
   animation-play-state: running !important;
 }

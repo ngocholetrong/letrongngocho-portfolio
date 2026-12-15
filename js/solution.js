@@ -444,7 +444,7 @@
     });
     renderSolution();
     try {
-      localStorage.setItem('portfolio_lang', lang);
+      sessionStorage.setItem('portfolio_lang', lang);
     } catch (e) {}
   }
 
@@ -454,7 +454,7 @@
     const themeToggle = document.getElementById('themeToggle');
     if (themeToggle) themeToggle.setAttribute('aria-pressed', String(isDark));
     try {
-      localStorage.setItem('portfolio_theme', theme);
+      sessionStorage.setItem('portfolio_theme', theme);
     } catch (e) {}
   }
 
@@ -465,8 +465,8 @@
     let savedTheme = 'dark';
     let savedLang = 'vi';
     try {
-      savedTheme = localStorage.getItem('portfolio_theme') || 'dark';
-      savedLang = localStorage.getItem('portfolio_lang') || 'vi';
+      savedTheme = sessionStorage.getItem('portfolio_theme') === 'light' ? 'light' : 'dark';
+      savedLang = sessionStorage.getItem('portfolio_lang') === 'en' ? 'en' : 'vi';
     } catch (e) {}
 
     applyTheme(savedTheme);

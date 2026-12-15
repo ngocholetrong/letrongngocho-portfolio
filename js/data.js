@@ -71,6 +71,7 @@ window.PORTFOLIO_DATA = {
   i18n: {
     vi: {
       // Navigation (5 links)
+      brand_greeting: 'Xin chào, mình là Ngọc Hồ',
       nav_solutions: 'Giải pháp',
       nav_cases: 'Dự án tiêu biểu',
       nav_credibility: 'Kinh nghiệm',
@@ -182,6 +183,7 @@ window.PORTFOLIO_DATA = {
     },
     en: {
       // Navigation
+      brand_greeting: "Hi, I'm Ngoc Ho",
       nav_solutions: 'Solutions',
       nav_cases: 'Case Studies',
       nav_credibility: 'Credibility',
@@ -1203,18 +1205,18 @@ window.PORTFOLIO_DATA = {
     },
     experience: [
       {
-        role: 'Sales Leader — TEAM 1 (PKD WAO)',
+        role: 'Sales Leader',
         company: 'ViHAT Solutions (ViHAT Group)',
         period: { vi: '05/2025 – Hiện tại', en: '05/2025 – Present' },
         accent: 'sky',
         bullets: {
           vi: [
-            'Thăng tiến từ Solutions Sales Executive lên Sales Leader (03/2026), dẫn dắt Team 1 tư vấn hệ sinh thái Zalo OA/ZBS/Mini App, OMICall AI & eSMS.',
+            'Thăng tiến từ Solutions Sales Executive lên Sales Leader (03/2026), dẫn dắt đội ngũ tư vấn hệ sinh thái Zalo OA/ZBS/Mini App, OMICall AI & eSMS.',
             'Xây dựng Framework tư vấn Zalo OA 5 tầng cho Webinar 2026 và chuẩn hóa bộ Sales Kit theo 7+ ngành (Giáo dục, Bán lẻ, F&B, B2B...).',
             'Áp dụng quản trị phễu 6 chặng (Leads → SQL → Meeting → Deal → PU → DTCS) kết hợp Coaching 1:1 và nghiên cứu AI Lead Hunter.'
           ],
           en: [
-            'Promoted from Solutions Sales Executive to Sales Leader (03/2026), leading Team 1 across Zalo OA/ZBS/Mini App, OMICall AI & eSMS.',
+            'Promoted from Solutions Sales Executive to Sales Leader (03/2026), leading the sales team across Zalo OA/ZBS/Mini App, OMICall AI & eSMS.',
             'Authored the 5-layer Zalo OA 2026 Webinar Framework and verticalized Sales Kits across 7+ industries.',
             'Implemented 6-stage funnel governance (Leads → SQL → Meeting → Deal → PU → Revenue) paired with 1:1 rep coaching.'
           ]
