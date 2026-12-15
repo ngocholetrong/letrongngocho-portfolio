@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Lê Trọng Ngọc Hồ — Personal Company Profile
+   Theme: Dark Technology (default) + Minimalist Executive (light mode)
+   ========================================================================== */
+
+:root {
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F1F5F9;
+  --color-primary: #0F172A;
+  --color-secondary: #475569;
+  --color-muted: #64748B;
+  --color-accent: #0284C7;
+  --color-accent-2: #0369A1;
+  --color-gold: #B45309;
+  --color-border: #E2E8F0;
+  --color-ring: #0284C7;
+}
+
+.dark {
+  --color-bg: #060A14;
+  --color-surface: #0D1424;
+  --color-subtle: #152036;
+  --color-primary: #F8FAFC;
+  --color-secondary: #CBD5E1;
+  --color-muted: #94A3B8;
+  --color-accent: #22D3EE;
+  --color-accent-2: #0EA5E9;
+  --color-gold: #F59E0B;
+  --color-border: #1E293B;
+  --color-ring: #22D3EE;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  font-family: 'Manrope', 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-family: 'Manrope', 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Focus rings for WCAG 2.2 keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Sticky glassmorphic navigation */
+.glass-nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Architectural grid backdrop for hero */
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+}
+
+/* Active nav indicator */
+.nav-link {
+  position: relative;
+}
+
+.nav-link.is-active {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating CTA gentle lift */
+.floating-cta-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Solution card subtle elevation */
+.solution-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px -16px rgba(14, 165, 233, 0.22);
+}
+
+/* ==========================================================================
+   Hero Continuous Orbit Showcase (NEVER pauses on hover)
+   ========================================================================== */
+@keyframes heroOrbitCw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes heroOrbitCcw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.hero-orbit-stage {
+  --orbit-r-inner: 112px;
+  --orbit-r-outer: 158px;
+}
+
+@media (max-width: 639px) {
+  .hero-orbit-stage {
+    --orbit-r-inner: 92px;
+    --orbit-r-outer: 132px;
+  }
+}
+
+.orbit-track-inner {
+  animation: heroOrbitCw 12s linear infinite;
+  animation-play-state: running !important;
+}
+
+.orbit-track-outer {
+  animation: heroOrbitCcw 18s linear infinite;
+  animation-play-state: running !important;
+}
+
+.orbit-node-pos-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--deg)) translateX(var(--orbit-r-inner)) rotate(calc(-1 * var(--deg)));
+}
+
+.orbit-node-pos-outer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--deg)) translateX(var(--orbit-r-outer)) rotate(calc(-1 * var(--deg)));
+}
+
+.orbit-counter-inner {
+  transform: translate(-50%, -50%);
+  animation: heroOrbitCcw 12s linear infinite;
+  animation-play-state: running !important;
+}
+
+.orbit-counter-outer {
+  transform: translate(-50%, -50%);
+  animation: heroOrbitCw 18s linear infinite;
+  animation-play-state: running !important;
+}
+
+.hero-orbit-card:hover .orbit-track-inner,
+.hero-orbit-card:hover .orbit-track-outer,
+.hero-orbit-card:hover .orbit-counter-inner,
+.hero-orbit-card:hover .orbit-counter-outer,
+.orbit-track-inner:hover,
+.orbit-track-outer:hover {
+  animation-play-state: running !important;
+}
+
+/* Modal animation */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-panel {
+  animation: modalFadeIn 0.24s ease-out forwards;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .reveal.is-visible,
+  .modal-panel,
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+  }
+}
+
+/* Clean A4 Executive Profile Print Mode */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+  }
+
+  header,
+  footer,
+  #mobileMenu,
+  #floatingCta,
+  #solutionFilters,
+  #projectFilters,
+  #earlierToggleWrap,
+  #toast,
+  #lightboxModal,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  section {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    border: none !important;
+    background: #ffffff !important;
+    break-inside: avoid-page;
+  }
+
+  article,
+  .print-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  #earlierRolesGrid {
+    display: grid !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

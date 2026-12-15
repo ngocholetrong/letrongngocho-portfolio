@@ -1,0 +1,1442 @@
+/**
+ * ============================================================================
+ * PERSONAL COMPANY PROFILE (js/data.js)
+ * Single source of truth for index.html and case-study.html
+ * Structured into 6 B2B Conversion Blocks:
+ *   01. Hero & Trust Bar
+ *   02. Solutions (ViHAT Solutions · VGS Digital · VietCold Chain)
+ *   03. Case Studies (5 strongest verified projects)
+ *   04. Credibility (About · 4 Key Roles · 3 Skill Groups)
+ *   05. Social Proof (Verified Organizations · 3 Field Photos · Optional Testimonials)
+ *   06. Conversion Footer & Floating CTA (1-tap Call / Zalo / Email)
+ * ============================================================================
+ */
+window.PORTFOLIO_DATA = {
+  profile: {
+    fullName: 'Lê Trọng Ngọc Hồ',
+    fullNameUpper: 'LE TRONG NGOC HO',
+    initials: 'NH',
+    domain: 'letrongngocho.cv',
+    domainUrl: 'https://letrongngocho.cv',
+    portraitUrl: 'assets/avatar.jpg',
+    speakingAvatarUrl: 'assets/avatar.jpg',
+    location: {
+      vi: 'TP. Hồ Chí Minh, Việt Nam',
+      en: 'Ho Chi Minh City, Vietnam'
+    },
+    phone: '0868645346',
+    phoneDisplay: '0868 645 346',
+    zaloUrl: 'https://zalo.me/0868645346',
+    whatsappUrl: 'https://wa.me/84868645346',
+    // Paste your exact personal Facebook & LinkedIn profile URLs below when desired
+    facebookUrl: 'https://www.facebook.com/',
+    linkedinUrl: 'https://www.linkedin.com/',
+    primaryEmail: 'Holtn@vihatgroup.com',
+    websites: [
+      {
+        label: 'ViHAT Solutions',
+        display: 'vihatsolutions.com',
+        url: 'https://vihatsolutions.com/'
+      },
+      {
+        label: 'VietGlobal Supply',
+        display: 'vietglobalsupply.vn',
+        url: 'https://vietglobalsupply.vn/'
+      },
+      {
+        label: 'VietCold Chain',
+        display: 'vietcoldchain.vn',
+        url: 'https://www.vietcoldchain.vn/'
+      }
+    ],
+    emails: [
+      {
+        id: 'vihat',
+        label: 'ViHAT Solutions · MarTech & Zalo',
+        address: 'Holtn@vihatgroup.com'
+      },
+      {
+        id: 'vgs',
+        label: 'VietGlobal Supply · Digital & Supply',
+        address: 'holtn@vietglobalsupply.vn'
+      },
+      {
+        id: 'vcc',
+        label: 'VietCold Chain · Cold Chain & Export',
+        address: 'holtn@vietcoldchain.vn'
+      }
+    ]
+  },
+
+  i18n: {
+    vi: {
+      // Navigation (5 links)
+      nav_solutions: 'Giải pháp',
+      nav_cases: 'Dự án tiêu biểu',
+      nav_credibility: 'Kinh nghiệm',
+      nav_proof: 'Đối tác',
+      nav_contact: 'Liên hệ',
+      btn_download_cv: 'Tải Hồ sơ (PDF)',
+
+      // Block 1 · Hero
+      hero_badge: 'HỒ SƠ NĂNG LỰC CÁ NHÂN · B2B EXECUTIVE PROFILE',
+      hero_headline: 'Đồng hành doanh nghiệp tăng trưởng B2B, chuyển đổi số & mở rộng phân phối',
+      hero_subheadline:
+        'Kết hợp tư vấn giải pháp chăm sóc khách hàng đa kênh (Zalo, OMICall, eSMS), chiến lược Digital Marketing thực chiến và phát triển chuỗi cung ứng lạnh – xuất khẩu.',
+      cta_zalo: 'Nhắn Zalo ngay',
+      cta_call: 'Gọi 0868 645 346',
+      cta_cases: 'Xem dự án tiêu biểu',
+      hero_card_role: 'Sales Leader (ViHAT) · BD Manager (VGS & VCC)',
+
+      // Block 2 · Solutions
+      sol_kicker: 'Khối 02 · Lĩnh vực Hợp tác & Giải pháp',
+      sol_title: 'Giải pháp đồng hành cùng doanh nghiệp & đối tác',
+      sol_subtitle:
+        'Ba trụ cột hợp tác chọn lọc từ hồ sơ năng lực chính thức: Công nghệ CSKH Đa kênh (ViHAT), Truyền thông Số & KOC (VGS Digital) và Nguồn hàng Xuất khẩu (VietColdChain).',
+      sol_for_label: 'Dành cho:',
+      sol_problem_label: 'Bài toán giải quyết:',
+      sol_items_label: 'Hạng mục triển khai:',
+      sol_benefit_label: 'Lợi ích mang lại:',
+      sol_call_short: 'Gọi',
+      sol_detail_btn: 'Xem chi tiết Proposal',
+      sol_back: 'Quay lại Giải pháp',
+      sol_print: 'In Hồ sơ Giải pháp',
+      sol_pillars_title: 'Danh mục Giải pháp & Hạng mục Triển khai',
+      sol_highlights_title: 'Điểm mạnh Khác biệt & Tiêu chuẩn',
+      sol_cases_title: 'Minh chứng Triển khai Thực tế (Proposal Showcase)',
+      sol_gallery_title: 'Tài liệu & Hình ảnh Thực tế từ Proposal',
+      sol_gallery_hint: 'Nhấn vào ảnh để phóng to xem chi tiết',
+      sol_process_title: 'Quy trình Triển khai & Hợp tác',
+      sol_partners_title: 'Khách hàng & Đối tác Tiêu biểu',
+      sol_contact_kicker: 'Đầu mối phụ trách trực tiếp',
+
+      // Block 3 · Case Studies
+      case_kicker: 'Khối 03 · Dự án Tiêu biểu (Case Studies)',
+      case_title: '5 Dự án & Thành tích Đã Triển khai Thực tế',
+      case_subtitle:
+        'Mỗi dự án tóm tắt rõ Bối cảnh, Vai trò & Giải pháp, và Kết quả định lượng. Nhấn "Đọc chi tiết Case Study" để xem bản đầy đủ.',
+      case_filter_all: 'Tất cả (5)',
+      case_filter_martech: 'ViHAT · MarTech',
+      case_filter_digital: 'VGS · Digital',
+      case_filter_export: 'VCC & B2B',
+      case_problem_label: 'Bối cảnh & Bài toán',
+      case_solution_label: 'Vai trò & Giải pháp',
+      case_result_label: 'Kết quả định lượng',
+      case_read_more: 'Đọc chi tiết Case Study',
+
+      // Block 4 · Credibility
+      cred_kicker: 'Khối 04 · Về tôi, Kinh nghiệm & Kỹ năng',
+      cred_title: 'Nền tảng Thực chiến & Phong cách Đồng hành',
+      cred_about_title: 'Triết lý Làm việc Với Đối tác',
+      cred_exp_title: 'Hành trình Công việc Nổi bật',
+      cred_earlier_show: 'Xem thêm các vị trí nền tảng (2021–2024)',
+      cred_earlier_hide: 'Thu gọn vị trí nền tảng',
+      cred_skills_title: '3 Nhóm Kỹ năng Cốt lõi',
+
+      // Block 5 · Social Proof
+      proof_kicker: 'Khối 05 · Bằng chứng Xã hội & Đối tác',
+      proof_title: 'Đơn vị Đồng hành & Hình ảnh Thực tế',
+      proof_subtitle:
+        'Các tổ chức, đối tác doanh nghiệp đã trực tiếp công tác, tư vấn giải pháp và triển khai dự án cùng đội ngũ.',
+      proof_photos_title: 'Khoảnh khắc Hiện trường & Hội thảo B2B',
+      proof_zoom_hint: 'Nhấn vào ảnh để xem rõ hơn',
+      proof_testimonials_title: 'Nhận xét Từ Đối tác & Khách hàng',
+
+      // Block 6 · Conversion Footer & Floating CTA
+      conv_kicker: 'Khối 06 · Chốt Liên hệ Tức thì',
+      conv_headline: 'Trao đổi nhanh 15 phút về nhu cầu hợp tác hoặc giải pháp cho doanh nghiệp của bạn?',
+      conv_sub:
+        'Không cần điền biểu mẫu phức tạp — chọn kênh kết nối trực tiếp bên dưới để trao đổi ngay về giải pháp ViHAT, chiến dịch VGS Digital hoặc hợp tác VCC.',
+      conv_call_title: 'Gọi điện trực tiếp',
+      conv_call_sub: 'Trao đổi nhanh qua hotline cá nhân',
+      conv_zalo_title: 'Nhắn tin Zalo (Ưu tiên B2B)',
+      conv_zalo_sub: 'Phản hồi nhanh tài liệu & lịch hẹn',
+      conv_email_title: 'Email Công việc Theo Lĩnh vực',
+      conv_gmail_btn: 'Soạn Gmail',
+      conv_copy_btn: 'Sao chép',
+      conv_websites_title: 'Hệ sinh thái Website Chính thức',
+      conv_linkedin_btn: 'Kết nối LinkedIn',
+      float_call: 'Gọi ngay',
+      float_zalo: 'Zalo',
+      footer_right: 'Lê Trọng Ngọc Hồ · Personal Company Profile · letrongngocho.cv',
+      toast_copied: 'Đã sao chép:',
+
+      // Case Study Page
+      cs_back: 'Quay lại Hồ sơ',
+      cs_print: 'In Case Study',
+      cs_overview: '01 · Tổng quan dự án (Overview)',
+      cs_challenge: '02 · Bài toán đặt ra (Business Challenge)',
+      cs_role: '03 · Vai trò của tôi (My Role)',
+      cs_strategy: '04 · Phương án thực hiện (Strategy)',
+      cs_execution: '05 · Cách triển khai (Execution)',
+      cs_results: '06 · Kết quả & Giá trị (Results)',
+      cs_takeaways: '07 · Kinh nghiệm rút ra (Key Takeaways)',
+      cs_workflow: 'Kiến trúc & Luồng xử lý',
+      cs_scope_label: 'Ghi chú phạm vi:',
+      cs_cta_title: 'Bạn đang có bài toán tương tự cho doanh nghiệp?',
+      cs_cta_btn: 'Nhắn Zalo trao đổi ngay',
+      cs_cta_contact: 'Xem kênh liên hệ',
+      cs_prev: 'Case Study trước',
+      cs_next: 'Case Study tiếp theo',
+      modal_visit: 'Xem trang dịch vụ'
+    },
+    en: {
+      // Navigation
+      nav_solutions: 'Solutions',
+      nav_cases: 'Case Studies',
+      nav_credibility: 'Credibility',
+      nav_proof: 'Partners',
+      nav_contact: 'Contact',
+      btn_download_cv: 'Download Profile (PDF)',
+
+      // Block 1 · Hero
+      hero_badge: 'PERSONAL COMPANY PROFILE · B2B EXECUTIVE',
+      hero_headline: 'Driving B2B Revenue Growth, Digital CX & Channel Distribution',
+      hero_subheadline:
+        'Combining omnichannel customer engagement (Zalo, OMICall, eSMS), performance Digital Marketing, and cold-chain export operations.',
+      cta_zalo: 'Chat on Zalo',
+      cta_call: 'Call 0868 645 346',
+      cta_cases: 'View Case Studies',
+      hero_card_role: 'Sales Leader (ViHAT) · BD Manager (VGS & VCC)',
+
+      // Block 2 · Solutions
+      sol_kicker: 'Block 02 · Solutions & Partnerships',
+      sol_title: 'Solutions for Enterprises & Strategic Partners',
+      sol_subtitle:
+        'Three focused partnership tracks grounded in official credentials: Omnichannel CX & AI (ViHAT), Digital Growth & KOC (VGS Digital), and Export Dried Produce (VietColdChain).',
+      sol_for_label: 'Best for:',
+      sol_problem_label: 'Problem Solved:',
+      sol_items_label: 'Key Deliverables:',
+      sol_benefit_label: 'Business Outcome:',
+      sol_call_short: 'Call',
+      sol_detail_btn: 'View Proposal Details',
+      sol_back: 'Back to Solutions',
+      sol_print: 'Print Proposal',
+      sol_pillars_title: 'Solution Architecture & Core Capabilities',
+      sol_highlights_title: 'Competitive Edge & Standards',
+      sol_cases_title: 'Verified Execution Showcase',
+      sol_gallery_title: 'Real Proposal Visuals & Proof',
+      sol_gallery_hint: 'Click any image to zoom',
+      sol_process_title: 'Execution & Collaboration Process',
+      sol_partners_title: 'Notable Clients & Partners',
+      sol_contact_kicker: 'Direct Account Lead',
+
+      // Block 3 · Case Studies
+      case_kicker: 'Block 03 · Proven Case Studies',
+      case_title: '5 Verified Projects & Commercial Results',
+      case_subtitle:
+        'Each project breaks down Context & Challenge, Role & Solution, and Quantified Results. Open any card for the full Case Study.',
+      case_filter_all: 'All (5)',
+      case_filter_martech: 'ViHAT · MarTech',
+      case_filter_digital: 'VGS · Digital',
+      case_filter_export: 'VCC & B2B',
+      case_problem_label: 'Context & Challenge',
+      case_solution_label: 'Role & Solution',
+      case_result_label: 'Quantified Result',
+      case_read_more: 'Read Full Case Study',
+
+      // Block 4 · Credibility
+      cred_kicker: 'Block 04 · About, Experience & Skills',
+      cred_title: 'Commercial Background & Execution Approach',
+      cred_about_title: 'Partner Collaboration Philosophy',
+      cred_exp_title: 'Key Leadership & Commercial Roles',
+      cred_earlier_show: 'View foundational roles (2021–2024)',
+      cred_earlier_hide: 'Hide foundational roles',
+      cred_skills_title: '3 Core Capability Groups',
+
+      // Block 5 · Social Proof
+      proof_kicker: 'Block 05 · Social Proof & Partners',
+      proof_title: 'Organizations & Real-World Field Presence',
+      proof_subtitle:
+        'Companies and public engagements where I have directly led sales, solution consulting, and commercial partnerships.',
+      proof_photos_title: 'Events, Team & Enterprise Presence',
+      proof_zoom_hint: 'Click any photo to enlarge',
+      proof_testimonials_title: 'Partner & Client Testimonials',
+
+      // Block 6 · Conversion Footer & Floating CTA
+      conv_kicker: 'Block 06 · Instant Conversion',
+      conv_headline: 'Book a quick 15-minute call to discuss your business growth or solution needs?',
+      conv_sub:
+        'Skip lengthy forms—use the 1-tap channels below to connect directly on ViHAT tech solutions, VGS Digital campaigns, or VCC cold-chain & export.',
+      conv_call_title: 'Direct Phone Call',
+      conv_call_sub: 'Instant voice discussion',
+      conv_zalo_title: 'Zalo Message (Fastest for B2B)',
+      conv_zalo_sub: 'Quick proposals & meeting scheduling',
+      conv_email_title: 'Work Emails by Unit',
+      conv_gmail_btn: 'Gmail',
+      conv_copy_btn: 'Copy',
+      conv_websites_title: 'Official Ecosystem Websites',
+      conv_linkedin_btn: 'Connect on LinkedIn',
+      float_call: 'Call',
+      float_zalo: 'Zalo',
+      footer_right: 'Le Trong Ngoc Ho · Personal Company Profile · letrongngocho.cv',
+      toast_copied: 'Copied:',
+
+      // Case Study Page
+      cs_back: 'Back to Profile',
+      cs_print: 'Print Case Study',
+      cs_overview: '01 · Overview',
+      cs_challenge: '02 · Business Challenge',
+      cs_role: '03 · My Role',
+      cs_strategy: '04 · Strategy',
+      cs_execution: '05 · Execution',
+      cs_results: '06 · Results & Impact',
+      cs_takeaways: '07 · Key Takeaways',
+      cs_workflow: 'Architecture & Workflow',
+      cs_scope_label: 'Scope Note:',
+      cs_cta_title: 'Facing a similar challenge in your business?',
+      cs_cta_btn: 'Message on Zalo Now',
+      cs_cta_contact: 'All Contact Channels',
+      cs_prev: 'Previous Case Study',
+      cs_next: 'Next Case Study',
+      modal_visit: 'Visit Service Page'
+    }
+  },
+
+  trustBar: [
+    {
+      value: '5+ năm',
+      valueEn: '5+ Years',
+      accent: 'sky',
+      vi: 'Kinh nghiệm Kinh doanh & Giải pháp B2B (2021–2026)',
+      en: 'B2B Sales, Marketing & Solution Consulting (2021–2026)'
+    },
+    {
+      value: '3 hệ sinh thái',
+      valueEn: '3 Ecosystems',
+      accent: 'amber',
+      vi: 'Công nghệ ViHAT · Digital VGS · Chuỗi lạnh VCC',
+      en: 'ViHAT Tech · VGS Digital · VCC Cold Chain'
+    },
+    {
+      value: '200+ khách hàng',
+      valueEn: '200+ Clients',
+      accent: 'emerald',
+      vi: 'Doanh nghiệp & đối tác B2B đã tư vấn, đồng hành triển khai',
+      en: 'B2B enterprises & partners advised and supported'
+    }
+  ],
+
+  solutions: [
+    {
+      id: 'vihat',
+      num: '01',
+      accent: 'sky',
+      icon: 'cpu',
+      image: 'assets/service-martech.jpg',
+      website: 'https://vihatsolutions.com/',
+      websiteLabel: 'vihatsolutions.com',
+      email: 'Holtn@vihatgroup.com',
+      stats: [
+        { value: '10.000+', valueEn: '10,000+', vi: 'DN tin dùng', en: 'Enterprises' },
+        { value: '200+', valueEn: '200+', vi: 'Đối tác CN', en: 'Tech Partners' },
+        { value: "Sao Khuê '23", valueEn: "Sao Khue '23", vi: "& Zalo '25", en: "& Zalo '25" }
+      ],
+      featureTiles: [
+        { icon: 'message-square', vi: 'Zalo OA / ZNS / MiniApp', en: 'Zalo OA / ZNS / MiniApp' },
+        { icon: 'shield-check', vi: 'SMS & Voice Brandname', en: 'SMS & Voice Brandname' },
+        { icon: 'phone-call', vi: 'OMICall & AI Callbot', en: 'OMICall & AI Callbot' },
+        { icon: 'workflow', vi: 'VHTSFlow & MiniCRM', en: 'VHTSFlow & MiniCRM' }
+      ],
+      vi: {
+        shortTitle: 'ViHAT Solutions',
+        tag: 'Công nghệ CSKH & AI',
+        title: 'Chuyển đổi số CSKH & Hệ sinh thái Zalo / AI',
+        tagline: 'Tự động hóa giao tiếp đa kênh, giảm chi phí vận hành tổng đài và giữ chân khách hàng trên Zalo.',
+        outcomeChip: 'Chuẩn hóa quy trình CSKH từ Lead đến Mua lại (10+ năm kinh nghiệm).',
+        ctaLabel: 'Tư vấn Zalo & AI'
+      },
+      en: {
+        shortTitle: 'ViHAT Solutions',
+        tag: 'CX Tech & AI',
+        title: 'Digital CX Transformation & Zalo / AI Ecosystem',
+        tagline: 'Automate omnichannel engagement, reduce manual call costs, and retain customers on Zalo.',
+        outcomeChip: 'Standardized end-to-end CX from Lead to Repeat Purchase (10+ yrs).',
+        ctaLabel: 'Consult Zalo & AI'
+      },
+      detail: {
+        vi: {
+          roleLabel: 'Sales Leader — ViHAT Solutions',
+          officeAddress: '140 – 142 Đường Số 2 (Vạn Phúc City), P. Hiệp Bình Phước, TP. Thủ Đức, TP.HCM',
+          heroSummary:
+            'Kế thừa nền tảng eSMS từ 2013 và chính thức ra mắt 20/06/2024, ViHAT Solutions tiên phong cung cấp hệ sinh thái giải pháp "đo ni đóng giày" giúp hơn 10.000 doanh nghiệp tự động hóa giao tiếp, chăm sóc khách hàng đa kênh và tối ưu doanh thu bền vững.',
+          kpis: [
+            { value: '10.000+', label: 'Doanh nghiệp tin dùng', icon: 'building-2' },
+            { value: '200+', label: 'Đối tác công nghệ & CRM', icon: 'network' },
+            { value: '10+ năm', label: 'Kinh nghiệm nền tảng từ 2013', icon: 'award' },
+            { value: '4 Trụ cột', label: 'Hệ sinh thái Giải pháp Toàn diện', icon: 'layers' }
+          ],
+          pillars: [
+            {
+              icon: 'message-circle',
+              title: '01 · Giao tiếp Khách hàng Đa kênh',
+              items: ['SMS Brandname', 'Zalo OA / ZNS', 'Omni Channel Contact Center', 'Viber Business', 'Zalo Cloud Connect (ZCC)', 'Voice Brandname']
+            },
+            {
+              icon: 'megaphone',
+              title: '02 · Marketing & Thương hiệu',
+              items: ['Marketing Automation (VHTSFlow)', 'Giải pháp Zalo OA 5 Sao', 'Giải pháp QR Lead', 'AI Chatbot', 'Callbot / Autocall', 'Zalo Mini App']
+            },
+            {
+              icon: 'bar-chart-3',
+              title: '03 · Quản trị Trải nghiệm Khách hàng',
+              items: ['MiniCRM', 'AI Chấm điểm cuộc gọi', 'Quản lý vận hành chiến dịch MKT', 'Hệ thống Ticket CSKH']
+            },
+            {
+              icon: 'plug-zap',
+              title: '04 · Dịch vụ & Giải pháp Tích hợp',
+              items: ['API (SMS OTP / Voice OTP / Zalo OTP)', 'Gamification', 'Modeli', 'Topup (Trao thưởng tự động)']
+            }
+          ],
+          highlights: [
+            { badge: '2021', title: 'eSMS Best Solutions Awards', desc: 'Vượt qua hàng nghìn doanh nghiệp nhận giải thưởng Best Solutions Awards 2021.' },
+            { badge: '2023', title: 'Giải thưởng Sao Khuê', desc: 'Hệ thống SMS Quảng cáo & CSKH đạt giải thưởng danh giá do VINASA công nhận.' },
+            { badge: '2023', title: 'eSMS Prime Solutions', desc: 'Ghi nhận cam kết đổi mới liên tục trong lĩnh vực truyền thông và tiếp thị số.' },
+            { badge: '2025', title: 'Zalo Outstanding Growth Partner', desc: 'Đối tác tăng trưởng xuất sắc do Zalo Business Solutions vinh danh tại Z Connect Night.' }
+          ],
+          showcases: [
+            {
+              brand: 'California Fitness & Yoga',
+              image: 'assets/solutions/vihat-case-california.jpg',
+              challenge: 'Thông báo lịch tập, thanh toán và kích cầu hội viên mới nhanh chóng theo thời gian thực.',
+              solution: 'Ứng dụng ZNS hành trình tự động: Đặt lịch tập → Đăng ký thành viên → Nhắc thanh toán → Tăng lịch tập.'
+            },
+            {
+              brand: 'ROUTINE & 5S Fashion',
+              image: 'assets/solutions/vihat-case-routine.jpg',
+              challenge: 'Tăng tỷ lệ quan tâm Zalo OA, remarketing định kỳ và thu thập đánh giá khách hàng tại từng chi nhánh.',
+              solution: 'Kết hợp Quảng cáo Zalo OA, ZNS ưu đãi sinh nhật/nâng hạng thành viên, SMS & ZNS khảo sát chất lượng.'
+            },
+            {
+              brand: 'SCTV & Hoàng Phúc International',
+              image: 'assets/solutions/vihat-case-sctv.jpg',
+              challenge: 'Gửi thông báo cước định kỳ, tối ưu thanh toán trực tuyến và mở rộng tệp khách hàng sale.',
+              solution: 'ZNS thông báo cước tích hợp ZNS Payment (ZaloPay, MoMo, Vietcombank) và tin nhắn QC SMS/MMS.'
+            }
+          ],
+          clients: [
+            'Vinamilk', 'Unilever', 'PepsiCo', 'Heineken', 'MoMo', 'MB Bank', 'Sacombank', 'SSI',
+            'Ahamove', 'Giao Hàng Nhanh', 'Be', 'Futa Group', 'California Fitness', 'Hasaki', 'Yody', 'Coolmate', 'ROUTINE', '5S Fashion', 'SCTV', 'Hoàng Phúc'
+          ],
+          gallery: [
+            { src: 'assets/solutions/vihat-diagram.jpg', tag: 'Sơ đồ Giải pháp', title: 'Kiến trúc 4 Trụ cột ViHAT Solutions', caption: 'Giao tiếp khách hàng, Marketing & Thương hiệu, Quản trị trải nghiệm và Giải pháp tích hợp API/MiniApp.' },
+            { src: 'assets/solutions/vihat-awards.jpg', tag: 'Thành tựu', title: '4 Giải thưởng Uy tín 2021–2025', caption: 'Best Solutions 2021, Sao Khuê 2023, Prime Solutions 2023 và Zalo Outstanding Growth Partner 2025.' },
+            { src: 'assets/solutions/vihat-clients.jpg', tag: 'Khách hàng', title: 'Hơn 10.000+ Doanh nghiệp Tin dùng', caption: 'Phủ rộng các ngành Logistics, Sức khỏe – Làm đẹp, Bán lẻ, FMCG và Tài chính.' },
+            { src: 'assets/solutions/vihat-case-california.jpg', tag: 'Case Study', title: 'California Fitness & Yoga · ZNS Hành trình', caption: 'Tự động hóa nhắc lịch tập, xác nhận hợp đồng và kích cầu dịch vụ qua Zalo ZNS.' },
+            { src: 'assets/solutions/vihat-case-routine.jpg', tag: 'Case Study', title: 'ROUTINE · Zalo OA & ZNS Chăm sóc Thành viên', caption: 'Kết nối MiniApp, nâng hạng thành viên và gửi ưu đãi sinh nhật tự động.' },
+            { src: 'assets/solutions/vihat-case-sctv.jpg', tag: 'Case Study', title: 'SCTV · ZNS Thông báo & Thanh toán', caption: 'Gửi thông báo gia hạn đóng trước kèm nút Thanh toán ngay qua ZaloPay, MoMo và ngân hàng.' }
+          ]
+        },
+        en: {
+          roleLabel: 'Sales Leader — ViHAT Solutions',
+          officeAddress: '140–142 Street No. 2 (Van Phuc City), Thu Duc City, Ho Chi Minh City',
+          heroSummary:
+            'Originating from eSMS in 2013 and officially launched on June 20, 2024, ViHAT Solutions delivers tailor-made omnichannel CX and automation platforms trusted by over 10,000 enterprises.',
+          kpis: [
+            { value: '10,000+', label: 'Enterprise Clients', icon: 'building-2' },
+            { value: '200+', label: 'Tech & CRM Partners', icon: 'network' },
+            { value: '10+ Years', label: 'Foundation Since 2013', icon: 'award' },
+            { value: '4 Pillars', label: 'Integrated CX Ecosystem', icon: 'layers' }
+          ],
+          pillars: [
+            {
+              icon: 'message-circle',
+              title: '01 · Customer Communication',
+              items: ['SMS Brandname', 'Zalo OA / ZNS', 'Omni Channel Contact Center', 'Viber Business', 'Zalo Cloud Connect (ZCC)', 'Voice Brandname']
+            },
+            {
+              icon: 'megaphone',
+              title: '02 · Marketing & Branding',
+              items: ['Marketing Automation (VHTSFlow)', '5-Star Zalo OA Setup', 'QR Lead Capture', 'AI Chatbot', 'Callbot / Autocall', 'Zalo Mini App']
+            },
+            {
+              icon: 'bar-chart-3',
+              title: '03 · Customer Experience Management',
+              items: ['MiniCRM', 'AI Call Scoring', 'Marketing Campaign Ops', 'CSKH Ticket System']
+            },
+            {
+              icon: 'plug-zap',
+              title: '04 · Integrated Services & APIs',
+              items: ['API (SMS OTP / Voice OTP / Zalo OTP)', 'Gamification', 'Modeli', 'Automated Topup Rewards']
+            }
+          ],
+          highlights: [
+            { badge: '2021', title: 'eSMS Best Solutions Awards', desc: 'Recognized among thousands of tech providers for customer messaging excellence.' },
+            { badge: '2023', title: 'Sao Khue Award', desc: 'Prestigious Vietnam IT award by VINASA for enterprise SMS & CX automation.' },
+            { badge: '2023', title: 'eSMS Prime Solutions', desc: 'Honored for continuous innovation in digital marketing and communication.' },
+            { badge: '2025', title: 'Zalo Outstanding Growth Partner', desc: 'Awarded by Zalo Business Solutions for top enterprise ZNS & OA rollout.' }
+          ],
+          showcases: [
+            {
+              brand: 'California Fitness & Yoga',
+              image: 'assets/solutions/vihat-case-california.jpg',
+              challenge: 'Real-time class reminders, billing notices, and member activation across clubs.',
+              solution: 'Automated ZNS lifecycle: Class booking → Membership confirmation → Payment reminder → Upsell.'
+            },
+            {
+              brand: 'ROUTINE & 5S Fashion',
+              image: 'assets/solutions/vihat-case-routine.jpg',
+              challenge: 'Grow Zalo OA followers, run periodic remarketing, and collect store-level CSAT.',
+              solution: 'Combined Zalo OA Ads, birthday/tier-upgrade ZNS, and automated SMS/ZNS satisfaction surveys.'
+            },
+            {
+              brand: 'SCTV & Hoang Phuc International',
+              image: 'assets/solutions/vihat-case-sctv.jpg',
+              challenge: 'Automate recurring billing notices with instant payment links and promotional reach.',
+              solution: 'ZNS billing alerts with in-message ZNS Payment (ZaloPay, MoMo, bank transfer) and SMS/MMS promos.'
+            }
+          ],
+          clients: [
+            'Vinamilk', 'Unilever', 'PepsiCo', 'Heineken', 'MoMo', 'MB Bank', 'Sacombank', 'SSI',
+            'Ahamove', 'Giao Hang Nhanh', 'Be', 'Futa Group', 'California Fitness', 'Hasaki', 'Yody', 'Coolmate', 'ROUTINE', '5S Fashion', 'SCTV', 'Hoang Phuc'
+          ],
+          gallery: [
+            { src: 'assets/solutions/vihat-diagram.jpg', tag: 'Architecture', title: 'ViHAT 4-Pillar Solution Map', caption: 'Customer communication, Marketing Automation, CX Management, and API/MiniApp integration.' },
+            { src: 'assets/solutions/vihat-awards.jpg', tag: 'Awards', title: 'Industry Recognition (2021–2025)', caption: 'Best Solutions 2021, Sao Khue 2023, Prime Solutions 2023, and Zalo Growth Partner 2025.' },
+            { src: 'assets/solutions/vihat-clients.jpg', tag: 'Clients', title: '10,000+ Enterprises Served', caption: 'Trusted across Logistics, Wellness, Retail, FMCG, and Finance.' },
+            { src: 'assets/solutions/vihat-case-california.jpg', tag: 'Case Study', title: 'California Fitness · ZNS Journey', caption: 'Automated class booking, membership onboarding, and renewal alerts.' },
+            { src: 'assets/solutions/vihat-case-routine.jpg', tag: 'Case Study', title: 'ROUTINE · Zalo OA & Loyalty ZNS', caption: 'Loyalty tier upgrades and birthday vouchers delivered directly on Zalo.' },
+            { src: 'assets/solutions/vihat-case-sctv.jpg', tag: 'Case Study', title: 'SCTV · ZNS Billing & Payment', caption: 'Direct payment buttons inside ZNS billing notifications.' }
+          ]
+        }
+      }
+    },
+    {
+      id: 'vgs',
+      num: '02',
+      accent: 'amber',
+      icon: 'megaphone',
+      image: 'assets/solutions/vgs-studio.jpg',
+      website: 'https://vietglobalsupply.vn/',
+      websiteLabel: 'vietglobalsupply.vn',
+      secondaryWebsite: 'https://digital.vietglobalsupply.vn/services',
+      secondaryWebsiteLabel: 'digital.vietglobalsupply.vn',
+      email: 'holtn@vietglobalsupply.vn',
+      stats: [
+        { value: '10+ năm', valueEn: '10+ Years', vi: 'Kinh nghiệm', en: 'Senior Team' },
+        { value: '20+', valueEn: '20+', vi: 'Đối tác lớn', en: 'Major Brands' },
+        { value: '12+ ĐV', valueEn: '12+ Units', vi: 'Hùng Hậu', en: 'Hung Hau' }
+      ],
+      featureTiles: [
+        { icon: 'users', vi: 'KOC & Hot Fanpage', en: 'KOC & Hot Fanpages' },
+        { icon: 'sparkles', vi: 'Always-on & AI Visual', en: 'Always-on & AI Visual' },
+        { icon: 'trending-up', vi: 'Media Performance', en: 'Media Performance' },
+        { icon: 'shopping-bag', vi: 'UGC & TikTok Shop', en: 'UGC & TikTok Shop' }
+      ],
+      vi: {
+        shortTitle: 'VGS Digital',
+        tag: 'Truyền thông & KOC',
+        title: 'Digital Marketing & Tăng trưởng Thương hiệu Số',
+        tagline: 'Boutique Agency tinh gọn dẫn dắt bởi 2 động cơ: Social Outreach (KOC/UGC) & Always-on Content.',
+        outcomeChip: 'Phủ nhận diện F&B/FMCG, giảm chi phí Ads và thúc đẩy đơn TikTok Shop.',
+        ctaLabel: 'Nhận Proposal VGS'
+      },
+      en: {
+        shortTitle: 'VGS Digital',
+        tag: 'Digital & KOC',
+        title: 'Digital Marketing & Brand Growth Agency',
+        tagline: 'Lean boutique agency powered by two growth engines: Social Outreach (KOC/UGC) & Always-on Content.',
+        outcomeChip: 'Drives F&B/FMCG reach, lowers ad spend, and converts on TikTok Shop.',
+        ctaLabel: 'Get VGS Proposal'
+      },
+      detail: {
+        vi: {
+          roleLabel: 'Business Development Manager — VGS Digital',
+          officeAddress: '99 Cộng Hòa, P. Tân Sơn Nhất, TP. Hồ Chí Minh (Văn phòng đại diện tại Selangor, Malaysia)',
+          heroSummary:
+            'VGS Digital (thành viên Viet Global Supply Corp.) là Digital Communication Agency tinh gọn được dẫn dắt bởi đội ngũ chuyên gia 10+ năm kinh nghiệm, kết hợp mạng lưới Social Outreach chi phí tối ưu, Always-on Content bắt trend và AI Visualization.',
+          kpis: [
+            { value: '10+ năm', label: 'Kinh nghiệm đội ngũ sáng lập', icon: 'award' },
+            { value: '20+', label: 'Đối tác lớn (CGV, Orion, Pigeon...)', icon: 'briefcase' },
+            { value: '12+ ĐV', label: 'Vận hành cho Hùng Hậu Holding', icon: 'building-2' },
+            { value: '6 Dịch vụ', label: 'Hệ sinh thái Tăng trưởng Khép kín', icon: 'layers' }
+          ],
+          pillars: [
+            {
+              icon: 'users',
+              title: '01 · Social Media & Influencer (Thế mạnh F&B/FMCG)',
+              items: ['Booking KOL/KOC & Hot Fanpage', 'UGC Marketing số lượng lớn video', 'Quản trị cộng đồng', 'Sự kiện KOC/KOL công chiếu']
+            },
+            {
+              icon: 'sparkles',
+              title: '02 · Content Production & AI Visualization',
+              items: ['Social Always-on Content bắt trend', 'Sản xuất chuỗi video ngắn trọn gói', 'Dựng ảnh & Motion từ mockup bao bì bằng AI']
+            },
+            {
+              icon: 'trending-up',
+              title: '03 · Media Performance Đa nền tảng',
+              items: ['Facebook, TikTok, LinkedIn, Google Search', 'Tối ưu Impressions, CTR, Engagement', 'Chiến dịch ngắn hạn 1 tuần & Retained dài hạn']
+            },
+            {
+              icon: 'shopping-bag',
+              title: '04 · Brand, SEO & Ecommerce TikTok Shop',
+              items: ['Chiến lược thương hiệu & Hội thảo B2B', 'SEO & Data Analytics thời gian thực', 'Video KOC/UGC gắn giỏ hàng TikTok Shop']
+            }
+          ],
+          highlights: [
+            { badge: 'BƯỚC 01', title: 'Khám phá & Định hướng', desc: 'Phân tích ngành hàng, ngân sách và mục tiêu (phủ nhận diện UGC hay tối ưu chuyển đổi).' },
+            { badge: 'BƯỚC 02', title: 'Đề xuất & Triển khai', desc: 'Chốt danh sách KOC/Hot Fanpage, lịch Always-on Content bắt trend và cấu trúc A/B Ads.' },
+            { badge: 'BƯỚC 03', title: 'Đo lường & Tối ưu', desc: 'Theo dõi sát hiệu suất từng video, cắt giảm chi phí kém hiệu quả và nhân rộng nội dung thắng.' },
+            { badge: 'AI LAB', title: 'AI Visualization từ Bao bì', desc: 'Tái tạo bối cảnh studio cao cấp từ mockup bao bì (NTPM, Orion), rút ngắn thời gian & chi phí chụp.' }
+          ],
+          showcases: [
+            {
+              brand: 'Hung Hau Holding (12+ Đơn vị)',
+              image: 'assets/solutions/vgs-hunghau.jpg',
+              challenge: 'Vận hành Media Performance đồng bộ cho hơn 12 công ty thành viên với chi phí tối ưu.',
+              solution: 'Retained Agency đa kênh: Facebook đạt +4.9K% tương tác, LinkedIn 33.54K Reach, Google Search CTR 7.78%–18.34%.'
+            },
+            {
+              brand: 'Guta Café · Series "Guta vui vẻ"',
+              image: 'assets/solutions/vgs-guta.jpg',
+              challenge: 'Tiếp cận tự nhiên khách hàng trẻ trên TikTok mà không phụ thuộc hoàn toàn vào ngân sách Ads.',
+              solution: 'Sản xuất trọn gói (kịch bản, talent, quay dựng) đạt 56.1K – 133.7K tim và 7.4K – 21.7K chia sẻ/video.'
+            },
+            {
+              brand: 'Orion Food Vina & CJ CGV Việt Nam',
+              image: 'assets/solutions/vgs-orion.jpg',
+              challenge: 'Tạo độ phủ sản phẩm FMCG (ChocoPie, C\'est Bon) và phim chiếu rạp (Hoppers, Send Help).',
+              solution: 'Video KOC Orion đạt 306.1K – 906.1K+ views (51.2K tim); CGV đạt 24.7K tim TikTok & sự kiện KOC tại rạp.'
+            },
+            {
+              brand: 'NTPM Premier, Pigeon & Temenos',
+              image: 'assets/solutions/vgs-ntpm-ai.jpg',
+              challenge: 'Tối ưu chi phí studio từ bao bì (NTPM), đẩy đơn TikTok Shop (Pigeon) và sự kiện B2B (Temenos).',
+              solution: 'Always-on AI Mockup cho NTPM; KOC Mẹ & Bé 1.67K+ tim gắn giỏ hàng Pigeon; Hội thảo Temenos 60+ RSVP.'
+            }
+          ],
+          clients: [
+            'CJ CGV Việt Nam', 'Orion Food Vina', 'Hung Hau Holding', 'Guta Café', 'NTPM (Premier / VinaTissue)',
+            'Pigeon Việt Nam', 'Jonzac Baby Care', 'Tổng Lãnh sự quán Đức', 'Temenos (Campuchia)'
+          ],
+          gallery: [
+            { src: 'assets/solutions/vgs-studio.jpg', tag: 'Agency', title: 'Đội ngũ Sản xuất Nội dung VGS Digital', caption: 'Mô hình boutique tinh gọn kết hợp quay dựng thực tế và AI Visualization.' },
+            { src: 'assets/solutions/vgs-hunghau.jpg', tag: 'Performance', title: 'Hung Hau Holding · +4.9K% FB & 18.34% CTR', caption: 'Báo cáo hiệu suất đa kênh Facebook, LinkedIn (33.54K Reach) và Google Search.' },
+            { src: 'assets/solutions/vgs-guta.jpg', tag: 'Short Video', title: 'Guta Café · 56.1K – 133.7K Tim Tự nhiên', caption: 'Chuỗi video giải trí bắt trend sản xuất trọn gói trên TikTok.' },
+            { src: 'assets/solutions/vgs-orion.jpg', tag: 'Social Outreach', title: 'Orion Food Vina · 306.1K – 906.1K+ Views', caption: 'Mạng lưới KOC review ChocoPie, C\'est Bon đạt 51.2K tim và 16.7K chia sẻ.' },
+            { src: 'assets/solutions/vgs-cgv.jpg', tag: 'Event & KOL', title: 'CJ CGV · Sự kiện Công chiếu Hoppers', caption: 'Điều phối check-in, phỏng vấn KOL/KOC và phủ sóng Hot Fanpage phim.' },
+            { src: 'assets/solutions/vgs-ntpm-ai.jpg', tag: 'AI Mockup', title: 'NTPM Premier · AI Visualization từ Bao bì', caption: 'Dựng hình ảnh studio từ file bao bì, tiết kiệm chi phí chụp ảnh truyền thống.' },
+            { src: 'assets/solutions/vgs-pigeon.jpg', tag: 'TikTok Shop', title: 'Pigeon Việt Nam · UGC Mẹ & Bé', caption: 'Video trải nghiệm bình sữa & sữa tắm gắn giỏ hàng chính hãng TikTok Shop.' },
+            { src: 'assets/solutions/vgs-temenos.jpg', tag: 'B2B Event', title: 'Temenos · Hội thảo Banks of Tomorrow', caption: 'Tổ chức trọn gói hội thảo B2B tại Campuchia với hơn 60 khách mời cấp cao.' }
+          ]
+        },
+        en: {
+          roleLabel: 'Business Development Manager — VGS Digital',
+          officeAddress: '99 Cong Hoa, Tan Son Nhat Ward, Ho Chi Minh City (Branch in Selangor, Malaysia)',
+          heroSummary:
+            'VGS Digital (part of Viet Global Supply Corp.) is a lean boutique agency led by 10+ year senior practitioners, combining cost-efficient KOC/UGC Social Outreach, trend-ready Always-on Content, and AI Visualization.',
+          kpis: [
+            { value: '10+ Years', label: 'Senior Leadership Experience', icon: 'award' },
+            { value: '20+ Brands', label: 'CGV, Orion, Pigeon & More', icon: 'briefcase' },
+            { value: '12+ Units', label: 'Hung Hau Retained Ops', icon: 'building-2' },
+            { value: '6 Services', label: 'Full-Funnel Digital Growth', icon: 'layers' }
+          ],
+          pillars: [
+            {
+              icon: 'users',
+              title: '01 · Social Media & Influencer (F&B/FMCG)',
+              items: ['KOL/KOC & Hot Fanpage Booking', 'High-volume UGC Video', 'Community Management', 'Premiere & Brand Events']
+            },
+            {
+              icon: 'sparkles',
+              title: '02 · Content Production & AI Visuals',
+              items: ['Trend-ready Always-on Content', 'Turnkey Short-form Video Series', 'AI Visualization from Packaging Mockups']
+            },
+            {
+              icon: 'trending-up',
+              title: '03 · Multi-Platform Media Performance',
+              items: ['Facebook, TikTok, LinkedIn, Google Search', 'Impressions, CTR & Engagement Optimization', '1-Week Sprints & Long-term Retainers']
+            },
+            {
+              icon: 'shopping-bag',
+              title: '04 · Brand Strategy, SEO & TikTok Shop',
+              items: ['Brand Positioning & B2B Seminars', 'SEO & Real-Time Data Analytics', 'Shoppable KOC/UGC Videos']
+            }
+          ],
+          highlights: [
+            { badge: 'STEP 01', title: 'Discovery & Direction', desc: 'Align on category, budget, and goal (UGC awareness or performance conversion).' },
+            { badge: 'STEP 02', title: 'Proposal & Execution', desc: 'Lock KOC/Fanpage roster, Always-on content calendar, and A/B ad structure.' },
+            { badge: 'STEP 03', title: 'Measure & Scale', desc: 'Track per-video metrics, cut wasted spend, and double down on winning creatives.' },
+            { badge: 'AI LAB', title: 'AI Packaging Visualization', desc: 'Generate studio-grade visuals directly from packaging files (NTPM, Orion).' }
+          ],
+          showcases: [
+            {
+              brand: 'Hung Hau Holding (12+ Units)',
+              image: 'assets/solutions/vgs-hunghau.jpg',
+              challenge: 'Run consistent, cost-efficient media performance across 12+ member companies.',
+              solution: 'Retained multi-channel ops: +4.9K% FB Engagement, 33.54K LinkedIn Reach, 7.78%–18.34% Search CTR.'
+            },
+            {
+              brand: 'Guta Café · Short Video Series',
+              image: 'assets/solutions/vgs-guta.jpg',
+              challenge: 'Build organic TikTok reach among young consumers without relying solely on paid ads.',
+              solution: 'Full-package entertainment series hitting 56.1K–133.7K likes and 7.4K–21.7K shares per video.'
+            },
+            {
+              brand: 'Orion Food Vina & CJ CGV',
+              image: 'assets/solutions/vgs-orion.jpg',
+              challenge: 'Drive FMCG product trials (ChocoPie, C\'est Bon) and theatrical launches (Hoppers, Send Help).',
+              solution: 'Orion KOC videos hit 306.1K–906.1K+ views (51.2K likes); CGV reached 24.7K TikTok likes & cinema events.'
+            },
+            {
+              brand: 'NTPM Premier, Pigeon & Temenos',
+              image: 'assets/solutions/vgs-ntpm-ai.jpg',
+              challenge: 'Cut studio costs (NTPM), drive TikTok Shop orders (Pigeon), and run B2B events (Temenos).',
+              solution: 'AI Packaging Visuals for NTPM; 1.67K+ like KOC reviews for Pigeon; 60+ executive RSVPs for Temenos.'
+            }
+          ],
+          clients: [
+            'CJ CGV Vietnam', 'Orion Food Vina', 'Hung Hau Holding', 'Guta Café', 'NTPM (Premier / VinaTissue)',
+            'Pigeon Vietnam', 'Jonzac Baby Care', 'German Consulate HCMC', 'Temenos (Cambodia)'
+          ],
+          gallery: [
+            { src: 'assets/solutions/vgs-studio.jpg', tag: 'Agency', title: 'VGS Digital Creative Studio', caption: 'Lean boutique model combining real production and AI visualization.' },
+            { src: 'assets/solutions/vgs-hunghau.jpg', tag: 'Performance', title: 'Hung Hau Holding · +4.9K% FB & 18.34% CTR', caption: 'Cross-channel reporting across Facebook, LinkedIn, and Google Search.' },
+            { src: 'assets/solutions/vgs-guta.jpg', tag: 'Short Video', title: 'Guta Café · 56.1K–133.7K Organic Likes', caption: 'End-to-end TikTok comedy & trend series.' },
+            { src: 'assets/solutions/vgs-orion.jpg', tag: 'Social Outreach', title: 'Orion Food Vina · 306.1K–906.1K+ Views', caption: 'KOC network driving 51.2K likes and 16.7K shares.' },
+            { src: 'assets/solutions/vgs-cgv.jpg', tag: 'Event & KOL', title: 'CJ CGV · Hoppers Premiere Event', caption: 'On-site KOL/KOC coordination and Hot Fanpage amplification.' },
+            { src: 'assets/solutions/vgs-ntpm-ai.jpg', tag: 'AI Mockup', title: 'NTPM Premier · AI Packaging Visuals', caption: 'Studio-grade imagery generated directly from packaging artwork.' },
+            { src: 'assets/solutions/vgs-pigeon.jpg', tag: 'TikTok Shop', title: 'Pigeon Vietnam · Baby Care UGC', caption: 'Shoppable KOC product reviews linked directly to TikTok Shop.' },
+            { src: 'assets/solutions/vgs-temenos.jpg', tag: 'B2B Event', title: 'Temenos · Banks of Tomorrow Seminar', caption: 'Turnkey B2B executive event in Cambodia with 60+ RSVPs.' }
+          ]
+        }
+      }
+    },
+    {
+      id: 'vcc',
+      num: '03',
+      accent: 'emerald',
+      icon: 'snowflake',
+      image: 'assets/solutions/vcc-mango-hero.jpg',
+      website: 'https://www.vietcoldchain.vn/',
+      websiteLabel: 'vietcoldchain.vn',
+      email: 'holtn@vietcoldchain.vn',
+      stats: [
+        { value: '4 Chuẩn', valueEn: '4 Standards', vi: 'HACCP·FDA·GACC·ISO', en: 'HACCP·FDA·GACC·ISO' },
+        { value: '26 SKU', valueEn: '26 SKUs', vi: 'Sấy dẻo·Giòn·FD', en: 'Soft·Crispy·FD' },
+        { value: "CIIE '26", valueEn: "CIIE '26", vi: '& Foodexpo', en: '& Foodexpo' }
+      ],
+      featureTiles: [
+        { icon: 'sun', vi: '8 SKU Sấy dẻo xuất khẩu', en: '8 Soft-Dried SKUs' },
+        { icon: 'package-check', vi: '6 SKU Sấy giòn & OEM', en: '6 Crispy Chips & OEM' },
+        { icon: 'snowflake', vi: 'Sầu riêng & Sữa chua FD', en: 'FD Durian & Yogurt' },
+        { icon: 'globe', vi: 'Xuất khẩu & NPP / Quà tặng', en: 'Export, NPP & Gifting' }
+      ],
+      vi: {
+        shortTitle: 'VietColdChain',
+        tag: 'Nông sản Sấy & Xuất khẩu',
+        title: 'Nguồn hàng Nông sản Sấy, Phân phối B2B & Xuất khẩu',
+        tagline: 'Nhà máy chuỗi cung ứng lạnh tại KCN Hải Sơn (Tây Ninh) cung ứng 4 dòng nông sản sấy & gia công OEM.',
+        outcomeChip: '4 chuẩn HACCP/FDA/GACC/ISO, cách cảng Cát Lái 50 phút, sẵn sàng xuất khẩu & NPP.',
+        ctaLabel: 'Nhận Catalogue VCC'
+      },
+      en: {
+        shortTitle: 'VietColdChain',
+        tag: 'Dried Produce & Export',
+        title: 'Export Dried Produce, B2B Supply & OEM/Private Label',
+        tagline: 'Integrated cold-chain & dehydration facility in Hai Son IP supplying 4 export-ready dried product lines.',
+        outcomeChip: 'HACCP, FDA, GACC & ISO certified · 50 mins from Cat Lai Port · Ready for OEM & Export.',
+        ctaLabel: 'Get VCC Catalogue'
+      },
+      detail: {
+        vi: {
+          roleLabel: 'Export Sales Leader — Viet ColdChain (VCC)',
+          officeAddress: 'Lô K1-K2-K3, Đường Số 10, KCN Hải Sơn – Đức Hòa Đông, Xã Mỹ Hạnh, Tỉnh Tây Ninh (Long An cũ)',
+          heroSummary:
+            'Hoạt động từ năm 2022, Viet ColdChain (VCC) vận hành nền tảng chuỗi cung ứng lạnh & chế biến nông sản khép kín từ vùng nguyên liệu ĐBSCL đến dây chuyền sấy nhiệt độ thấp, sấy chân không và sấy thăng hoa (Freeze-Dried) đạt chuẩn xuất khẩu toàn cầu.',
+          kpis: [
+            { value: 'Từ 2022', label: 'Chuỗi cung ứng lạnh khép kín', icon: 'calendar' },
+            { value: '4 Dòng · 26 SKU', label: 'Sấy dẻo · Giòn · Thăng hoa · Yogurt', icon: 'package' },
+            { value: '4 Chuẩn QT', label: 'HACCP · ISO · FDA · GACC', icon: 'shield-check' },
+            { value: '50 phút', label: 'Kết nối Cảng Cát Lái (40p TSN)', icon: 'truck' }
+          ],
+          pillars: [
+            {
+              icon: 'sun',
+              title: '3.1 · Trái cây Sấy dẻo (8 SKUs)',
+              items: ['Xoài sấy dẻo (Cát Chu / Keaw / Úc)', 'Xoài sấy dẻo Muối Ớt', 'Xoài nhúng Socola & Matcha', 'Thanh long Đỏ & Trắng', 'Dứa Queen & Chanh dây']
+            },
+            {
+              icon: 'package-check',
+              title: '3.2 · Trái cây & Rau củ Sấy giòn (6 SKUs)',
+              items: ['Mít sấy giòn', 'Xoài sấy giòn & Xoài vị Phô mai', 'Chuối sấy giòn', 'Khoai môn sấy giòn', 'Khoai lang vàng sấy giòn']
+            },
+            {
+              icon: 'snowflake',
+              title: '3.3 · Sấy thăng hoa & Phủ Socola (4 SKUs)',
+              items: ['Sầu riêng Ri6 / Monthong / Musang King sấy thăng hoa', 'Kem Sầu riêng sấy thăng hoa (40g)', 'Dâu tây sấy thăng hoa phủ Socola Trắng', 'Dâu tây phủ Socola Đen & Sữa']
+            },
+            {
+              icon: 'sparkles',
+              title: '3.4 · Sữa chua Sấy thăng hoa (8 Hương vị) & OEM',
+              items: ['Mixed Fruit, Original, Việt quất, Dâu', 'Dưa lưới, Kiwi, Đào, Chanh dây', 'Túi Zip bán lẻ 40g–250g / Bulk 1–5kg / Gia công OEM']
+            }
+          ],
+          highlights: [
+            { badge: 'LOGISTICS', title: 'Vị trí Cửa ngõ Xuất khẩu', desc: 'Cách Cao tốc Trung Lương–Mỹ Thuận 20 phút, Vành đai 3 (25 phút), Sân bay Tân Sơn Nhất & ICD Phước Long 40 phút, Cảng Cát Lái 50 phút.' },
+            { badge: '6 BƯỚC QC', title: 'Quy trình Nhà máy Khép kín', desc: 'Tiếp nhận & phân loại Brix → Rửa & gọt tự động → Cắt lát → Sấy & kiểm soát ẩm → Đóng gói phòng sạch → Kho lạnh xuất khẩu.' },
+            { badge: 'CIIE 2026', title: 'China International Import Expo', desc: 'Tháng 11/2026 tại Thượng Hải (Gian hàng Zone 8.1C4-01, Khu Thương mại Việt Nam 1.000 m²).' },
+            { badge: 'FOODEXPO', title: 'Vietnam Foodexpo 2026', desc: 'Ngày 11–14/11/2026 tại SECC Quận 7, TP.HCM (Gian hàng ANV 15 – ANV 17) kết nối 700+ gian hàng.' }
+          ],
+          showcases: [
+            {
+              brand: 'Nhà máy & Kho lạnh Chuẩn Quốc tế',
+              image: 'assets/solutions/vcc-facility.jpg',
+              challenge: 'Đảm bảo nguồn nguyên liệu ổn định quanh năm và giữ nguyên hương vị tự nhiên khi xuất khẩu.',
+              solution: 'Thu mua trực tiếp tại vườn ĐBSCL, dây chuyền sấy inox công nghiệp và hệ thống kho lạnh công suất lớn đạt HACCP, ISO, FDA, GACC.'
+            },
+            {
+              brand: 'Dòng Bao bì Bán lẻ Mới (100g – 250g)',
+              image: 'assets/solutions/vcc-retail-1.jpg',
+              challenge: 'Nhà phân phối và siêu thị cần bao bì bắt mắt, đủ thông tin dinh dưỡng và bảo quản 12 tháng.',
+              solution: 'Túi đứng khóa zip chống ẩm cho Xoài Keaw (250g), Xoài Úc Muối Ớt (250g), Chuối Giòn (100g) sẵn sàng lên kệ.'
+            },
+            {
+              brand: 'Dòng Sấy thăng hoa Cao cấp (40g)',
+              image: 'assets/solutions/vcc-retail-2.jpg',
+              challenge: 'Đáp ứng phân khúc quà tặng cao cấp và thị trường xuất khẩu ưa chuộng snack giòn tan tự nhiên.',
+              solution: 'Sầu riêng Ri6 nguyên múi, Kem Sầu riêng Musang King và Sữa chua sấy thăng hoa Mix 7 vị tiện lợi.'
+            },
+            {
+              brand: 'Triển lãm Quốc tế & Hợp tác OEM/NPP',
+              image: 'assets/solutions/vcc-exhibitions.jpg',
+              challenge: 'Mở rộng mạng lưới nhập khẩu B2B và đại lý nội địa với chính sách chiết khấu linh hoạt.',
+              solution: 'Hiện diện tại CIIE 2026 (Thượng Hải) & Vietnam Foodexpo 2026; hỗ trợ gia công Private Label (OEM) và báo giá FOB/CIF.'
+            }
+          ],
+          clients: [
+            'HACCP Certified', 'FDA Compliant', 'GACC Approved', 'ISO Certified',
+            'CIIE 2026 Shanghai', 'Vietnam Foodexpo 2026', 'OEM / Private Label', 'NPP & Quà tặng Doanh nghiệp'
+          ],
+          gallery: [
+            { src: 'assets/solutions/vcc-facility.jpg', tag: 'Nhà máy', title: 'Cơ sở Chế biến & Kho lạnh VietColdChain', caption: 'Thu mua tại vườn, dây chuyền sấy khép kín và kho lạnh bảo quản quanh năm.' },
+            { src: 'assets/solutions/vcc-portfolio.jpg', tag: 'Danh mục', title: '4 Dòng Sản phẩm Sấy Chuẩn Xuất khẩu', caption: 'Soft-Dried (8 SKUs), Crispy Chips (6 SKUs), Freeze-Dried (4 SKUs) & Yogurt Bites (8 vị).' },
+            { src: 'assets/solutions/vcc-process-certs.jpg', tag: 'Chứng nhận', title: 'Quy trình 6 Bước & 4 Chứng nhận Quốc tế', caption: 'Kiểm soát chất lượng nghiêm ngặt đạt HACCP, FDA, GACC và ISO.' },
+            { src: 'assets/solutions/vcc-retail-1.jpg', tag: 'Bao bì Mới', title: 'Dòng Túi Zip Bán lẻ 100g – 250g', caption: 'Xoài Keaw sấy dẻo, Xoài Úc muối ớt và Chuối sấy giòn hạn dùng 12 tháng.' },
+            { src: 'assets/solutions/vcc-retail-2.jpg', tag: 'Sấy Thăng Hoa', title: 'Sầu riêng Ri6, Musang King & Sữa chua 7 Vị', caption: 'Công nghệ thăng hoa giữ trọn 100% hương vị và cấu trúc tự nhiên.' },
+            { src: 'assets/solutions/vcc-exhibitions.jpg', tag: 'Hội chợ 2026', title: 'CIIE 2026 Thượng Hải & Vietnam Foodexpo 2026', caption: 'Kết nối trực tiếp đối tác nhập khẩu B2B và gia công OEM toàn cầu.' }
+          ]
+        },
+        en: {
+          roleLabel: 'Export Sales Leader — Viet ColdChain (VCC)',
+          officeAddress: 'Lot K1-K2-K3, Road No. 10, Hai Son – Duc Hoa Dong IP, Tay Ninh Province, Vietnam',
+          heroSummary:
+            'Operating since 2022, Viet ColdChain (VCC) runs an integrated cold-chain and agricultural processing platform uniting Mekong Delta orchard sourcing with modern dehydration, vacuum-crisping, and freeze-drying lines.',
+          kpis: [
+            { value: 'Since 2022', label: 'Integrated Cold-Chain Platform', icon: 'calendar' },
+            { value: '4 Lines · 26 SKUs', label: 'Soft · Crispy · FD · Yogurt', icon: 'package' },
+            { value: '4 Standards', label: 'HACCP · ISO · FDA · GACC', icon: 'shield-check' },
+            { value: '50 mins', label: 'To Cat Lai Port (40m TSN Airport)', icon: 'truck' }
+          ],
+          pillars: [
+            {
+              icon: 'sun',
+              title: '3.1 · Soft-Dried Fruits (8 SKUs)',
+              items: ['Soft-Dried Mango (Cat Chu / Keaw / Aus)', 'Chili Salt Mango', 'Chocolate & Matcha-Dipped Mango', 'Red & White Dragon Fruit', 'Pineapple & Passion Fruit']
+            },
+            {
+              icon: 'package-check',
+              title: '3.2 · Crispy Fruits & Root Chips (6 SKUs)',
+              items: ['Crispy Jackfruit', 'Crispy Mango & Cheese-Flavored Mango', 'Crispy Banana', 'Crispy Taro', 'Crispy Yellow Sweet Potato']
+            },
+            {
+              icon: 'snowflake',
+              title: '3.3 · Freeze-Dried & Coated (4 SKUs)',
+              items: ['Freeze-Dried Durian (Ri6 / Monthong / Musang King)', 'Freeze-Dried Durian Cream (40g)', 'White Chocolate-Coated Strawberries', 'Dark & Milk Chocolate Strawberries']
+            },
+            {
+              icon: 'sparkles',
+              title: '3.4 · Freeze-Dried Yogurt Bites (8 Flavors) & OEM',
+              items: ['Mixed Fruit, Original, Blueberry, Strawberry', 'Cantaloupe, Kiwi, Peach, Passion Fruit', '40g–250g Retail Pouches / 1–5kg Bulk / Private Label OEM']
+            }
+          ],
+          highlights: [
+            { badge: 'LOGISTICS', title: 'Southern Export Gateway', desc: '20m to Trung Luong–My Thuan Expy, 25m to Ring Road 3, 40m to Tan Son Nhat Airport & Phuoc Long ICD, 50m to Cat Lai Port.' },
+            { badge: '6-STEP QC', title: 'End-to-End Factory Workflow', desc: 'Orchard Brix Grading → Automated Washing → Uniform Slicing → Controlled Dehydration → Cleanroom Sealing → Cold Dispatch.' },
+            { badge: 'CIIE 2026', title: 'China International Import Expo', desc: 'Nov 5–10, 2026 in Shanghai (Booth Zone 8.1C4-01, Vietnam National Trade Pavilion).' },
+            { badge: 'FOODEXPO', title: 'Vietnam Foodexpo 2026', desc: 'Nov 11–14, 2026 at SECC District 7, HCMC (Booth ANV 15 – ANV 17) connecting global F&B buyers.' }
+          ],
+          showcases: [
+            {
+              brand: 'Modern Facility & Cold Storage',
+              image: 'assets/solutions/vcc-facility.jpg',
+              challenge: 'Maintain year-round raw material supply and preserve natural tropical aroma for export.',
+              solution: 'Direct Mekong Delta sourcing, stainless-steel dehydration lines, and high-bay cold storage certified HACCP, ISO, FDA & GACC.'
+            },
+            {
+              brand: 'New Retail Stand-up Zipper Pouches',
+              image: 'assets/solutions/vcc-retail-1.jpg',
+              challenge: 'Retailers and distributors need shelf-ready packaging with 12-month barrier protection.',
+              solution: '250g Keaw Mango, 250g Chili Salt Australian Mango, and 100g Crispy Banana resealable pouches.'
+            },
+            {
+              brand: 'Premium Freeze-Dried Range (40g)',
+              image: 'assets/solutions/vcc-retail-2.jpg',
+              challenge: 'Serve premium gifting and global healthy-snack buyers seeking 100% pure fruit texture.',
+              solution: 'Freeze-Dried Ri6 Durian Segments, Musang King Durian Cream, and 7-Flavor Yogurt Bites Mix.'
+            },
+            {
+              brand: 'Global Trade Shows & OEM Export',
+              image: 'assets/solutions/vcc-exhibitions.jpg',
+              challenge: 'Scale international B2B import partnerships and custom private-label programs.',
+              solution: 'Exhibiting at CIIE 2026 (Shanghai) & Vietnam Foodexpo 2026 with full FOB/CIF & OEM support.'
+            }
+          ],
+          clients: [
+            'HACCP Certified', 'FDA Compliant', 'GACC Approved', 'ISO Certified',
+            'CIIE 2026 Shanghai', 'Vietnam Foodexpo 2026', 'OEM / Private Label', 'B2B Distribution & Gifting'
+          ],
+          gallery: [
+            { src: 'assets/solutions/vcc-facility.jpg', tag: 'Facility', title: 'VietColdChain Processing & Cold Storage', caption: 'Direct orchard sourcing, modern dehydration lines, and climate-controlled warehousing.' },
+            { src: 'assets/solutions/vcc-portfolio.jpg', tag: 'Portfolio', title: '4 Export-Ready Dried Product Ranges', caption: 'Soft-Dried (8 SKUs), Crispy Chips (6 SKUs), Freeze-Dried (4 SKUs) & Yogurt Bites (8 Flavors).' },
+            { src: 'assets/solutions/vcc-process-certs.jpg', tag: 'Quality', title: '6-Step Production & 4 Global Certifications', caption: 'Full traceability certified under HACCP, FDA, GACC, and ISO.' },
+            { src: 'assets/solutions/vcc-retail-1.jpg', tag: 'Retail Line', title: 'Stand-up Zipper Pouches (100g–250g)', caption: 'Soft-Dried Keaw Mango, Chili Salt Mango, and Crispy Banana with 12-month shelf life.' },
+            { src: 'assets/solutions/vcc-retail-2.jpg', tag: 'Freeze-Dried', title: 'Ri6 Durian, Musang King & 7-Flavor Yogurt', caption: 'Sublimation freeze-drying locking in 100% authentic flavor and crispness.' },
+            { src: 'assets/solutions/vcc-exhibitions.jpg', tag: 'Trade Shows', title: 'CIIE 2026 Shanghai & Vietnam Foodexpo 2026', caption: 'Connecting directly with global B2B importers and private-label buyers.' }
+          ]
+        }
+      }
+    }
+  ],
+
+  projects: [
+    {
+      id: 'sentia-edu',
+      category: 'martech',
+      accent: 'sky',
+      image: 'assets/event-goz-team.jpg',
+      badge: 'ViHAT · EdTech',
+      org: 'SENTIA EDU · ViHAT Solutions',
+      topic: 'martech',
+      link: 'https://vihatsolutions.com/',
+      vi: {
+        title: 'SENTIA EDU – Tự động hóa Tiếp nhận & Chăm sóc Lead trên Zalo',
+        summary: 'Xây dựng luồng tiếp nhận tự động cho nguồn ~100 Lead/tháng từ quảng cáo Zalo.',
+        problem: 'Tiếp nhận ~100 Lead mới/tháng từ quảng cáo Zalo nhưng xử lý thủ công khiến phản hồi chậm và dễ bỏ sót phụ huynh quan tâm.',
+        solution: 'Trực tiếp khảo sát, thiết kế kiến trúc Quảng cáo Zalo → Zalo OA → Chatbot sàng lọc → ZBS xác nhận lịch hẹn và lập báo giá chi tiết.',
+        resultMetrics: 'Chuẩn hóa 100% luồng xử lý ~100 Lead/tháng, rút ngắn độ trễ phản hồi đầu tiên xuống tức thì.',
+        overview: 'Dự án tư vấn giải pháp công nghệ giáo dục nhằm tự động hóa khâu tiếp nhận, sàng lọc và chăm sóc phụ huynh/học viên từ quảng cáo Zalo.',
+        challenge: 'Khách hàng có nguồn ~100 Lead mới/tháng từ quảng cáo Zalo nhưng xử lý thủ công dễ bỏ sót cơ hội và phản hồi chậm.',
+        role: 'Solutions Sales / Consultant — phân tích nhu cầu, thiết kế hành trình và xây dựng đề xuất báo giá.',
+        strategy: 'Kết nối liền mạch Quảng cáo Zalo → Zalo OA → Chatbot sàng lọc tự động → ZBS xác nhận lịch hẹn tư vấn.',
+        workflow: ['Zalo Ads', 'Zalo OA', 'AI Chatbot', 'ZBS Confirm', 'CRM'],
+        execution: [
+          'Phân tích quy trình tiếp nhận ~100 Lead/tháng và các điểm rơi thông tin.',
+          'Thiết kế kịch bản tương tác tự động kết hợp Zalo OA, ZBS và Chatbot.',
+          'Chuẩn bị tài liệu giới thiệu giải pháp và báo giá chi tiết.'
+        ],
+        results: [
+          'Hoàn thiện phương án kiến trúc giải pháp phù hợp quy mô ~100 Lead/tháng của SENTIA EDU.',
+          'Giúp khách hàng hình dung rõ luồng chuyển đổi từ quảng cáo sang lịch hẹn thực tế.'
+        ],
+        takeaways: [
+          'Trong ngành Giáo dục, tốc độ phản hồi đầu tiên quyết định lớn đến tỷ lệ đặt lịch tư vấn.',
+          'Cần kết hợp Chatbot sàng lọc với ZBS xác nhận để giữ trải nghiệm chuyên nghiệp.'
+        ]
+      },
+      en: {
+        title: 'SENTIA EDU – Automated Zalo Lead Intake & Nurturing',
+        summary: 'Built an automated intake workflow for ~100 monthly Zalo Ads leads.',
+        problem: 'Handling ~100 new Zalo Ads leads/month manually caused slow first responses and missed parent inquiries.',
+        solution: 'Designed the end-to-end architecture connecting Zalo Ads → Zalo OA → AI Chatbot triage → ZBS appointment confirmation.',
+        resultMetrics: 'Standardized 100% of the ~100 leads/month intake pipeline with instant automated triage.',
+        overview: 'Technology consulting engagement optimizing admissions lead intake and parent communication.',
+        challenge: 'With ~100 new leads/month from Zalo Ads, manual handling risked slow responses and dropped prospects.',
+        role: 'Solutions Consultant — analyzed needs, mapped the customer journey, and prepared the proposal.',
+        strategy: 'Unified Zalo Ads → Zalo OA → AI Chatbot qualification → ZBS appointment confirmation.',
+        workflow: ['Zalo Ads', 'Zalo OA', 'AI Chatbot', 'ZBS Confirm', 'CRM'],
+        execution: [
+          'Audited the ~100 leads/month intake workflow and response gaps.',
+          'Designed an integrated Zalo OA + ZBS + Chatbot interaction flow.',
+          'Delivered tailored education solution documentation and pricing.'
+        ],
+        results: [
+          'Delivered a complete, scoped architecture aligned with SENTIA EDU’s ~100 leads/month volume.',
+          'Clarified the path from ad click to booked consultation.'
+        ],
+        takeaways: [
+          'Speed-to-lead is critical in Education admissions.',
+          'Combining Chatbot triage with ZBS confirmations elevates brand trust.'
+        ]
+      },
+      tags: ['Zalo OA + ZBS', 'Chatbot', '~100 Leads/mo']
+    },
+    {
+      id: 'vgs-digital-marketing',
+      category: 'digital',
+      accent: 'amber',
+      image: 'assets/service-digital.jpg',
+      badge: 'VGS · Digital MKT',
+      org: 'VietGlobal Supply · VGS Digital',
+      topic: 'digital',
+      link: 'https://digital.vietglobalsupply.vn/services',
+      vi: {
+        title: 'VGS Digital – Hồ sơ Năng lực 18 Trang Song ngữ & Gói Social Outreach',
+        summary: 'Đóng gói hệ thống dịch vụ Digital Marketing 2026–2027 cho doanh nghiệp F&B & FMCG.',
+        problem: 'Khách hàng doanh nghiệp cần một bộ đề xuất vừa chứng minh năng lực sáng tạo Social Outreach vừa gắn với phễu giữ chân khách hàng.',
+        solution: 'Chủ trì cấu trúc dịch vụ KOC/Hot Fanpage/UGC và nội dung Always-on, tích hợp phễu Zalo/SMS và phát hành bản HTML + PDF 18 trang song ngữ.',
+        resultMetrics: 'Hoàn thiện 100% bộ ấn phẩm 18 trang song ngữ Việt/Anh (Light/Dark HTML & PDF) sẵn sàng chào thầu B2B.',
+        overview: 'Phát triển bộ tài liệu định vị dịch vụ Digital Marketing giai đoạn 2026–2027 cho VGS Digital, hướng tới khách hàng doanh nghiệp F&B, FMCG và thương hiệu B2C.',
+        challenge: 'Khách hàng doanh nghiệp cần một bộ đề xuất vừa thể hiện năng lực sáng tạo Social vừa chứng minh được khả năng giữ chân và chuyển đổi khách hàng sau khi tiếp cận.',
+        role: 'Business Development Manager — chủ trì cấu trúc đề xuất dịch vụ, phối hợp hoàn thiện nội dung song ngữ và tư vấn khách hàng.',
+        strategy: 'Kết hợp gói Social Outreach (KOC, Hot Fanpage, UGC) với nội dung Always-on và tích hợp trực tiếp phễu chăm sóc Zalo & SMS.',
+        execution: [
+          'Chuẩn hóa gói Social Outreach chuyên sâu ngành F&B/FMCG và quy trình booking KOC/UGC.',
+          'Xây dựng đề xuất dịch vụ Social Always-on Content bắt nhịp xu hướng cho hệ thống đa fanpage.',
+          'Phát hành đồng thời phiên bản HTML (Light/Dark mode, tối ưu WebP) và PDF 18 trang song ngữ Việt/Anh.'
+        ],
+        results: [
+          'Hoàn thiện bộ hồ sơ năng lực 18 trang song ngữ sẵn sàng tiếp cận khách hàng doanh nghiệp.',
+          'Tạo cầu nối giữa dịch vụ Digital Agency và hệ sinh thái chăm sóc khách hàng Zalo/SMS.'
+        ],
+        takeaways: [
+          'Doanh nghiệp B2B đánh giá cao đề xuất gắn chặt truyền thông với chỉ số giữ chân và chuyển đổi.',
+          'Tài liệu song ngữ giúp mở rộng cơ hội làm việc với cả quản lý nội địa lẫn đối tác nước ngoài.'
+        ]
+      },
+      en: {
+        title: 'VGS Digital – 18-Page Bilingual Proposal & Social Outreach',
+        summary: 'Packaged 2026–2027 Digital Marketing offerings for F&B and FMCG brands.',
+        problem: 'Enterprise buyers needed a proposal connecting creator outreach directly to measurable lead capture and retention.',
+        solution: 'Led service packaging for KOC/Hot Fanpage/UGC and Always-on Content integrated with Zalo/SMS funnels in bilingual HTML & PDF formats.',
+        resultMetrics: 'Delivered a ready-to-pitch 18-page bilingual (VI/EN) capability deck across HTML (Light/Dark) and PDF.',
+        overview: 'Architected VGS Digital’s 2026–2027 integrated Digital Marketing capability deck targeting F&B, FMCG, and consumer brands.',
+        challenge: 'Enterprise buyers needed a proposal connecting social awareness directly to measurable lead capture and retention.',
+        role: 'Business Development Manager — led service architecture, bilingual messaging, and client pitching.',
+        strategy: 'Paired F&B/FMCG Social Outreach (KOC, Hot Fanpage, UGC) and Always-on Content with Zalo & SMS retention workflows.',
+        execution: [
+          'Structured verticalized F&B/FMCG KOC, Hot Fanpage, and UGC campaign packages.',
+          'Standardized trend-responsive Always-on Social Content workflows.',
+          'Delivered both lightweight HTML (Light/Dark mode, WebP) and 18-page bilingual PDF editions.'
+        ],
+        results: [
+          'Launched a ready-to-pitch 18-page bilingual corporate capability deck.',
+          'Bridged digital media execution with automated Zalo/SMS retention.'
+        ],
+        takeaways: [
+          'B2B clients respond strongly when creative outreach is tied to downstream conversion funnels.',
+          'Bilingual assets unlock both domestic and international stakeholder conversations.'
+        ]
+      },
+      tags: ['18-Page Bilingual', 'KOL / KOC / UGC', 'Always-on']
+    },
+    {
+      id: 'vcc-agricultural-export',
+      category: 'export',
+      accent: 'emerald',
+      image: 'assets/service-export.jpg',
+      badge: 'VCC · Export 15 SKUs',
+      org: 'VCC – VietCold Chain',
+      topic: 'export',
+      link: 'https://www.vietcoldchain.vn/',
+      vi: {
+        title: 'VietCold Chain – Catalogue Xuất khẩu 16 Trang (15 SKU) & Kênh Phân phối',
+        summary: 'Chuẩn hóa bộ chào hàng xuất khẩu tiếng Anh và chính sách giá NPP/Đại lý nội địa.',
+        problem: 'Cần chuẩn hóa hình ảnh thực tế cho đối tác nhập khẩu quốc tế đồng thời thiết lập chính sách chiết khấu rõ ràng để mở rộng kênh NPP/Đại lý nội địa.',
+        solution: 'Quản lý danh mục 15 SKU nông sản sấy & 2 hộp quà Tết 2027; hoàn thiện Catalogue A4 16 trang dùng 100% ảnh thật và bảng giá bậc thang.',
+        resultMetrics: 'Đóng gói trọn bộ 15 SKU trong Catalogue 16 trang tiếng Anh & bảng giá chiết khấu đa cấp cho Phase 1.',
+        overview: 'Mở rộng kênh thương mại xuất khẩu và hệ thống phân phối nội địa (NPP, Đại lý, CTV) song hành cùng hạ tầng kho lạnh 32.000 tấn của VietCold Chain.',
+        challenge: 'Cần chuẩn hóa hình ảnh sản phẩm thực tế cho đối tác xuất khẩu quốc tế đồng thời thiết lập chính sách chiết khấu minh bạch theo sản lượng cho kênh nội địa.',
+        role: 'BD Manager & Export Sales Leader — quản lý danh mục 15 SKU, xây dựng ấn phẩm xuất khẩu và chính sách kênh bán.',
+        strategy: 'Sử dụng 100% ảnh sản phẩm/nhà máy thực tế trong Catalogue A4 16 trang và cấu trúc bảng giá chiết khấu bậc thang trên Google Sheets.',
+        execution: [
+          'Hoàn thiện Catalogue xuất khẩu tiếng Anh 16 trang cho 15 SKU (trái cây sấy, sữa chua sấy thăng hoa, Đẳng Sâm Ngọc Linh).',
+          'Đóng gói danh mục 2 hộp quà Tết An Khang & Phú Quý 2027 phục vụ khách hàng doanh nghiệp.',
+          'Thiết lập bảng giá chiết khấu bậc thang cho CTV, Đại lý, Nhà phân phối và đối tác xuất khẩu.'
+        ],
+        results: [
+          'Chuẩn hóa hoàn chỉnh bộ công cụ bán hàng B2B cho cả thị trường xuất khẩu và Phase 1 nội địa.',
+          'Tạo nền tảng minh bạch để làm việc với nhà nhập khẩu và hệ thống phân phối.'
+        ],
+        takeaways: [
+          'Hình ảnh nhà máy và sản phẩm thực tế tạo niềm tin lớn hơn ảnh minh họa khi chào hàng xuất khẩu.',
+          'Cấu trúc giá theo bậc sản lượng giúp đẩy nhanh quá trình đàm phán với đại lý.'
+        ]
+      },
+      en: {
+        title: 'VietCold Chain – 16-Page Export Catalogue (15 SKUs) & Distribution',
+        summary: 'Standardized English export collateral and tiered distributor pricing.',
+        problem: 'Needed authentic export-grade product presentation paired with transparent volume-tiered margins for domestic distributors.',
+        solution: 'Managed the 15 dried produce SKUs & Tết 2027 gift boxes; produced a 16-page English A4 catalogue with real factory photos and tiered pricing.',
+        resultMetrics: 'Packaged all 15 SKUs into a 16-page English export catalogue plus Phase 1 NPP/Agent pricing tiers.',
+        overview: 'Developing export partnerships and Phase 1 domestic retail/distributor networks alongside VietCold Chain’s 32,000-ton cold storage hub.',
+        challenge: 'Needed authentic export-grade product presentation paired with transparent volume-tiered pricing for domestic partners.',
+        role: 'BD Manager & Export Sales Leader — managed the 15-SKU portfolio, export collateral, and channel pricing.',
+        strategy: 'Featured 100% authentic factory/product photography in a 16-page A4 catalogue backed by Google Sheets tiered pricing models.',
+        execution: [
+          'Completed the 16-page English Export Catalogue covering 15 SKUs (dried fruits, freeze-dried yogurt, Ngoc Linh ginseng).',
+          'Packaged An Khang & Phú Quý Tết 2027 corporate gift box offerings.',
+          'Built tiered volume-discount pricing sheets for agents, CTVs, and distributors.'
+        ],
+        results: [
+          'Standardized end-to-end B2B sales collateral for export and domestic channels.',
+          'Accelerated distributor onboarding with clear margin tiers.'
+        ],
+        takeaways: [
+          'Real factory and product photography outperforms generic renders in B2B export pitching.',
+          'Clear volume tiers remove friction in distributor negotiations.'
+        ]
+      },
+      tags: ['15 SKUs', '16-Page Catalogue', 'Cold Chain']
+    },
+    {
+      id: 'b2b-steel-triumph',
+      category: 'martech',
+      accent: 'indigo',
+      image: 'assets/event-goz-solo.jpg',
+      badge: 'ViHAT · CRM & ZBS',
+      org: 'B2B STEEL & TRIUMPH · ViHAT',
+      topic: 'martech',
+      link: 'https://vihatsolutions.com/',
+      vi: {
+        title: 'B2B STEEL & TRIUMPH – Quản trị Key Account (80/20) & ZBS Retention',
+        summary: 'Tư vấn CRM tập trung nhóm khách hàng trọng điểm và kịch bản kích hoạt mua lại qua ZBS.',
+        problem: 'Dữ liệu ~100 khách hàng trọng điểm (20% tạo ~80% doanh thu) phân tán giữa 4 nhân sự, hoặc kênh Zalo chỉ gửi tin khuyến mãi một chiều.',
+        solution: 'Phân tầng Pareto 80/20 vào quy trình CRM tập trung cho B2B STEEL và thiết kế phân nhóm + kịch bản chăm sóc sau mua ZBS cho TRIUMPH.',
+        resultMetrics: 'Chuẩn hóa quản trị 100% tệp ~100 Key Account (80/20) và lộ trình chuyển đổi sang ZBS Lifecycle.',
+        overview: 'Hai dự án tư vấn tiêu biểu về quản trị khách hàng trọng điểm B2B (CRM) và tối ưu giữ chân khách hàng bán lẻ trên Zalo (ZBS).',
+        challenge: 'Doanh nghiệp gặp tình trạng dữ liệu tương tác rời rạc giữa các bộ phận hoặc gửi tin khuyến mãi đại trà thiếu cá nhân hóa.',
+        role: 'Business Analyst & Solution Consultant — khảo sát quy trình, phân tầng tệp khách hàng và đề xuất giải pháp.',
+        strategy: 'Áp dụng quy tắc Pareto 80/20 cho CRM B2B và phân nhóm hành vi mua lại cho kịch bản ZBS.',
+        execution: [
+          'Phân tích cơ cấu ~100 khách hàng trọng điểm và phối hợp giữa 3 CSKH + 1 trưởng MKT tại B2B STEEL.',
+          'Thiết kế phân nhóm khách hàng và luồng chăm sóc tự động sau mua qua ZBS cho TRIUMPH.'
+        ],
+        results: [
+          'Xây dựng khung quản trị Key Account tập trung giảm rủi ro thất thoát thông tin.',
+          'Định hình lộ trình chăm sóc tự động theo vòng đời khách hàng trên Zalo.'
+        ],
+        takeaways: [
+          'CRM B2B hiệu quả nhất khi bám sát nhóm 20% khách hàng tạo 80% doanh thu.',
+          'Tin nhắn ZBS đúng ngữ cảnh mang lại tương tác vượt trội tin khuyến mãi đại trà.'
+        ]
+      },
+      en: {
+        title: 'B2B STEEL & TRIUMPH – 80/20 Key-Account CRM & ZBS Retention',
+        summary: 'Centralized key-account CRM architecture and segmented ZBS retention workflows.',
+        problem: 'Tracking for ~100 key accounts (top 20% driving ~80% revenue) was fragmented across 4 staff, or Zalo was limited to generic promo blasts.',
+        solution: 'Applied Pareto 80/20 tiering to B2B STEEL’s CRM workflow and built behavioral ZBS post-purchase triggers for TRIUMPH.',
+        resultMetrics: 'Structured governance for ~100 key B2B accounts (80/20) and a segmented ZBS lifecycle roadmap.',
+        overview: 'Two representative consulting engagements covering B2B key-account CRM and retail Zalo lifecycle retention.',
+        challenge: 'Fragmented interaction logs across service/marketing teams and unsegmented one-way promotional messaging.',
+        role: 'Business Analyst & Solution Consultant — audited workflows, segmented cohorts, and architected solutions.',
+        strategy: 'Combined Pareto 80/20 account prioritization in CRM with behavioral ZBS messaging.',
+        execution: [
+          'Mapped the 100-account structure and 4-person coordination workflow for B2B STEEL.',
+          'Designed segmented post-purchase ZBS triggers for TRIUMPH.'
+        ],
+        results: [
+          'Delivered a centralized Key Account CRM blueprint protecting customer knowledge.',
+          'Established a clear transition from mass promos to automated ZBS retention.'
+        ],
+        takeaways: [
+          'Lean B2B teams adopt CRM fastest when centered on the top 20% revenue accounts.',
+          'Contextual lifecycle messaging consistently outperforms generic discount blasts.'
+        ]
+      },
+      tags: ['CRM 80/20', 'ZBS Retention', 'Key Account']
+    },
+    {
+      id: 'customer-acquisition-b2b',
+      category: 'export',
+      accent: 'sky',
+      image: 'assets/case-b2b-growth.jpg',
+      badge: 'Sapo · Alibaba.com',
+      org: 'Sapo Technology · Alibaba.com Vietnam',
+      topic: 'other',
+      vi: {
+        title: 'Tăng trưởng Doanh số B2B (Top 10 Sapo TP.HCM & Alibaba.com)',
+        summary: 'Thành tích bán hàng SaaS đa kênh và phát triển tài khoản doanh nghiệp xuất khẩu B2B.',
+        problem: 'Chủ doanh nghiệp SME và nhà sản xuất ngại chi phí chuyển đổi đa sàn TMĐT hoặc thiếu dữ liệu ngành để tiếp cận người mua quốc tế.',
+        solution: 'Tư vấn dựa trên dữ liệu ngành hàng, chứng minh ROI bán hàng đa kênh (Sapo) và tối ưu gian hàng xuất khẩu B2B (Alibaba.com).',
+        resultMetrics: 'Top 10 Sales TP.HCM 2022 tại Sapo (1,1 tỷ VNĐ · 9% CVR data) & ký 02 hợp đồng DN Long An tại Alibaba.com.',
+        overview: 'Tổng hợp năng lực khai thác khách hàng mới, tư vấn giải pháp Omnichannel SaaS nội địa và phát triển tài khoản xuất khẩu B2B xuyên biên giới.',
+        challenge: 'Chủ cửa hàng và doanh nghiệp sản xuất thường e ngại chi phí chuyển đổi lên đa sàn TMĐT hoặc thiếu dữ liệu ngành để tiếp cận người mua quốc tế.',
+        role: 'Software Sales Executive (Sapo) & Account Manager (Alibaba.com Vietnam).',
+        strategy: 'Áp dụng tư vấn dựa trên dữ liệu ngành hàng, minh họa ROI thực tế của bán hàng đa kênh và bám sát kỷ luật phễu chuyển đổi.',
+        execution: [
+          'Khai thác khách hàng qua kênh thị trường, đối tác và giới thiệu; duy trì tỷ lệ chuyển đổi data 9% tại Sapo.',
+          'Tư vấn giải pháp Omnichannel (Shopee, TikTok, Lazada, Fanpage) & Website TMĐT.',
+          'Nghiên cứu dữ liệu ngành hàng, tối ưu gian hàng Alibaba.com và đàm phán ký mới hợp đồng khu vực.'
+        ],
+        results: [
+          'Đạt Top 10 nhân viên kinh doanh xuất sắc năm 2022 khu vực TP.HCM tại Sapo (doanh số 1,1 tỷ VNĐ).',
+          'Ký kết thành công 02 hợp đồng doanh nghiệp tại thị trường Long An khi phụ trách Alibaba.com.'
+        ],
+        takeaways: [
+          'Tỷ lệ chuyển đổi bền vững đến từ khâu sàng lọc nhu cầu (Discovery) chuẩn xác ngay từ cuộc gọi đầu.',
+          'Dữ liệu ngành là công cụ thuyết phục mạnh nhất với chủ doanh nghiệp sản xuất.'
+        ]
+      },
+      en: {
+        title: 'B2B Sales Growth (Top 10 Sapo HCMC & Alibaba.com)',
+        summary: 'Verified Omnichannel SaaS sales performance and cross-border B2B account growth.',
+        problem: 'SMEs and manufacturers hesitated on multi-marketplace adoption or lacked industry data to reach global buyers.',
+        solution: 'Led with vertical industry benchmarks, clear Omnichannel ROI (Sapo), and storefront data optimization (Alibaba.com).',
+        resultMetrics: 'Top 10 HCMC Sales 2022 at Sapo (1.1B VND · 9% data CVR) & 02 enterprise contracts in Long An at Alibaba.com.',
+        overview: 'Proven track record in outbound/partner prospecting, SaaS Omnichannel consulting, and cross-border B2B account acquisition.',
+        challenge: 'SMEs and manufacturers hesitated to adopt multi-marketplace tools or lacked industry data to reach global buyers.',
+        role: 'Software Sales Executive (Sapo) & Account Manager (Alibaba.com Vietnam).',
+        strategy: 'Led with industry data benchmarks, clear Omnichannel ROI, and disciplined funnel follow-up.',
+        execution: [
+          'Prospected SMEs via market channels, partners, and referrals with a 9% data conversion rate at Sapo.',
+          'Consulted on Omnichannel retail systems (Shopee, TikTok, Lazada, Fanpage) and e-commerce websites.',
+          'Researched industry data to optimize Alibaba.com storefronts and close regional contracts.'
+        ],
+        results: [
+          'Ranked Top 10 Sales Executive 2022 in Ho Chi Minh City at Sapo (1.1B VND revenue).',
+          'Signed 02 enterprise contracts in the Long An market at Alibaba.com Vietnam.'
+        ],
+        takeaways: [
+          'Consistent conversion starts with disciplined discovery qualification on the very first call.',
+          'Industry data is the strongest persuasion lever with traditional manufacturers.'
+        ]
+      },
+      tags: ['Top 10 · 1.1B VND', '9% Data CVR', 'Alibaba.com B2B']
+    }
+  ],
+
+  credibility: {
+    about: {
+      vi: 'Tốt nghiệp chuyên ngành Quản trị Kinh doanh (ĐH Công nghiệp TP.HCM) với hơn 5 năm thực chiến qua cả 3 mảng: Công nghệ B2B, Digital Marketing và Xuất khẩu/Chuỗi cung ứng. Tôi làm việc theo nguyên tắc lấy số liệu phễu làm thước đo, chẩn đoán đúng bài toán trước khi đề xuất giải pháp và cam kết đồng hành xuyên suốt từ giai đoạn tư vấn đến triển khai thực tế.',
+      en: 'Graduated in Business Administration (Industrial University of HCMC) with 5+ years of hands-on execution across B2B Technology, Digital Marketing, and Export Supply Chains. I work by measurable funnel metrics, diagnose real operational bottlenecks before proposing solutions, and stay committed from consultation through execution.'
+    },
+    experience: [
+      {
+        role: 'Sales Leader — TEAM 1 (PKD WAO)',
+        company: 'ViHAT Solutions (ViHAT Group)',
+        period: { vi: '05/2025 – Hiện tại', en: '05/2025 – Present' },
+        accent: 'sky',
+        bullets: {
+          vi: [
+            'Thăng tiến từ Solutions Sales Executive lên Sales Leader (03/2026), dẫn dắt Team 1 tư vấn hệ sinh thái Zalo OA/ZBS/Mini App, OMICall AI & eSMS.',
+            'Xây dựng Framework tư vấn Zalo OA 5 tầng cho Webinar 2026 và chuẩn hóa bộ Sales Kit theo 7+ ngành (Giáo dục, Bán lẻ, F&B, B2B...).',
+            'Áp dụng quản trị phễu 6 chặng (Leads → SQL → Meeting → Deal → PU → DTCS) kết hợp Coaching 1:1 và nghiên cứu AI Lead Hunter.'
+          ],
+          en: [
+            'Promoted from Solutions Sales Executive to Sales Leader (03/2026), leading Team 1 across Zalo OA/ZBS/Mini App, OMICall AI & eSMS.',
+            'Authored the 5-layer Zalo OA 2026 Webinar Framework and verticalized Sales Kits across 7+ industries.',
+            'Implemented 6-stage funnel governance (Leads → SQL → Meeting → Deal → PU → Revenue) paired with 1:1 rep coaching.'
+          ]
+        }
+      },
+      {
+        role: 'Business Development Manager & Export Sales Leader',
+        company: 'VietGlobal Supply (VGS) & VietCold Chain (VCC)',
+        period: { vi: 'Đang đồng hành', en: 'Active Partnership' },
+        accent: 'amber',
+        bullets: {
+          vi: [
+            'Chủ trì bộ Hồ sơ năng lực Digital Marketing 18 trang song ngữ (VGS Digital) tích hợp Social Outreach (KOL/KOC/UGC) và phễu Zalo/SMS.',
+            'Hoàn thiện Catalogue xuất khẩu tiếng Anh 16 trang cho 15 SKU nông sản sấy (VCC), bộ quà Tết B2B 2027 và bảng giá bậc thang NPP/Đại lý.',
+            'Phát triển đối tác thuê kho lạnh 32.000 tấn tại Long An, vận tải lạnh và xúc tiến thương mại xuyên biên giới.'
+          ],
+          en: [
+            'Spearheaded the 18-page bilingual VGS Digital capability deck uniting KOL/KOC/UGC outreach with Zalo/SMS funnels.',
+            'Delivered the 16-page English export catalogue for 15 dried produce SKUs (VCC), Tết 2027 gift boxes, and tiered NPP pricing.',
+            'Expanding partnerships across 32,000-ton cold storage leasing, cold transport, and cross-border supply.'
+          ]
+        }
+      },
+      {
+        role: 'Account Manager',
+        company: 'Alibaba.com (Vietnam)',
+        period: { vi: '08/2024 – 05/2025', en: '08/2024 – 05/2025' },
+        accent: 'emerald',
+        bullets: {
+          vi: [
+            'Ký kết thành công 02 hợp đồng doanh nghiệp xuất khẩu B2B tại thị trường Long An.',
+            'Nghiên cứu dữ liệu ngành hàng để tối ưu gian hàng B2B quốc tế và tư vấn giải pháp tiếp cận người mua toàn cầu.'
+          ],
+          en: [
+            'Closed 02 B2B exporter enterprise contracts in the Long An region.',
+            'Analyzed vertical trade data to optimize international B2B storefronts and global buyer outreach.'
+          ]
+        }
+      },
+      {
+        role: 'Software Sales Executive',
+        company: 'Sapo Technology JSC',
+        period: { vi: '11/2021 – 02/2024', en: '11/2021 – 02/2024' },
+        accent: 'indigo',
+        bullets: {
+          vi: [
+            'Đạt Top 10 nhân viên kinh doanh xuất sắc nhất năm 2022 khu vực TP.HCM với doanh số 1,1 tỷ VNĐ.',
+            'Duy trì tỷ lệ chuyển đổi data 9% khi tư vấn phần mềm bán hàng đa kênh Omnichannel và Website TMĐT.'
+          ],
+          en: [
+            'Ranked Top 10 Sales Executive 2022 in Ho Chi Minh City with 1.1B VND revenue.',
+            'Maintained a 9% data conversion rate consulting SMEs on Omnichannel SaaS and e-commerce websites.'
+          ]
+        }
+      }
+    ],
+    earlierRoles: [
+      {
+        role: 'Operations Manager',
+        company: 'Nguyen Gia Co., Ltd',
+        period: '03/2024 – 08/2024',
+        vi: 'Quản lý vận hành đa sàn TMĐT (TikTok, Shopee, Lazada, Website), kiểm soát tồn kho và tối ưu chi phí.',
+        en: 'Managed multi-marketplace operations (TikTok, Shopee, Lazada, Web), inventory, and operating costs.'
+      },
+      {
+        role: 'Real Estate Sales Executive',
+        company: 'Hung Vuong Corporation',
+        period: '07/2021 – 10/2021',
+        vi: 'Chốt thành công 02 hợp đồng đất nền tại Bình Phước từ nguồn khách hàng trực tuyến.',
+        en: 'Closed 02 land plot contracts in Binh Phuoc via digital lead generation.'
+      },
+      {
+        role: 'SEO Marketing Intern',
+        company: 'Quoc Duy Woodworking Machine',
+        period: '02/2021 – 05/2021',
+        vi: 'Nghiên cứu từ khóa ngành máy chế biến gỗ, triển khai SEO website và nội dung fanpage.',
+        en: 'Executed keyword research, on-page SEO, and fanpage content for industrial machinery.'
+      }
+    ],
+    skillGroups: [
+      {
+        id: 'bd',
+        icon: 'briefcase',
+        accent: 'sky',
+        vi: {
+          title: 'Kinh doanh & Phát triển Đối tác',
+          skills: [
+            'Tư vấn giải pháp B2B (Solution Selling)',
+            'Phát triển đối tác & Kênh NPP / Đại lý',
+            'Đàm phán & Chốt hợp đồng doanh nghiệp',
+            'Quản trị Key Account (Mô hình 80/20)',
+            'Phát triển thị trường & Xuất khẩu B2B'
+          ]
+        },
+        en: {
+          title: 'Business & Partnership Development',
+          skills: [
+            'B2B Solution Consulting',
+            'Partner & Distributor Channel Growth',
+            'Enterprise Negotiation & Closing',
+            'Key Account Governance (80/20)',
+            'Market Entry & B2B Export Sales'
+          ]
+        }
+      },
+      {
+        id: 'digital',
+        icon: 'cpu',
+        accent: 'amber',
+        vi: {
+          title: 'Công cụ & Nền tảng Số',
+          skills: [
+            'Zalo OA 5 sao, ZBS/ZNS & Zalo Mini App',
+            'Tổng đài AI OMICall, OmiFlow & eSMS OTP',
+            'CRM Đa kênh & Sàn TMĐT (Shopee, TikTok)',
+            'Meta / Google / TikTok Ads & KOL/KOC',
+            'Google Sheets BI, Apps Script & AI Workflow'
+          ]
+        },
+        en: {
+          title: 'Digital Platforms & Tools',
+          skills: [
+            '5-Star Zalo OA, ZBS/ZNS & Mini App',
+            'OMICall AI, OmiFlow & eSMS OTP',
+            'Omnichannel CRM & Marketplaces',
+            'Meta / Google / TikTok Ads & KOL/KOC',
+            'Google Sheets BI, Apps Script & AI Workflows'
+          ]
+        }
+      },
+      {
+        id: 'ops',
+        icon: 'users',
+        accent: 'emerald',
+        vi: {
+          title: 'Quản trị Dự án & Đội ngũ',
+          skills: [
+            'Quản trị KPI phễu 6 chặng & Dự báo doanh thu',
+            'Coaching 1:1 & Kèm cặp Meeting thực chiến',
+            'Chuẩn hóa Sales Playbook & Báo giá đa ngành',
+            'Thiết kế Proposal & Catalogue song ngữ',
+            'Điều phối chuỗi cung ứng lạnh & Đóng gói XK'
+          ]
+        },
+        en: {
+          title: 'Project & Team Management',
+          skills: [
+            '6-Stage Funnel KPI & Revenue Forecasting',
+            '1:1 Rep Coaching & Live Meeting Shadowing',
+            'Industry Sales Playbooks & Pricing Sheets',
+            'Bilingual Proposals & Export Catalogues',
+            'Cold-Chain Logistics & Export Coordination'
+          ]
+        }
+      }
+    ]
+  },
+
+  socialProof: {
+    brands: [
+      { name: 'ViHAT Solutions', role: 'MarTech & Zalo Partner', logo: 'assets/logos/vihat.png' },
+      { name: 'VietGlobal Supply', role: 'Digital & Global Supply', logo: 'assets/logos/vgs.png' },
+      { name: 'VietCold Chain', role: 'Cold Storage & Export', logo: 'assets/logos/vcc.png' },
+      { name: 'Alibaba.com Vietnam', role: 'Cross-Border B2B', logo: 'assets/logos/alibaba.svg' },
+      { name: 'Sapo Technology', role: 'Omnichannel SaaS', logo: 'assets/logos/sapo.svg' },
+      { name: 'Growth On Zalo 2026', role: 'Enterprise Summit', logo: 'assets/logos/goz.png', darkBg: true },
+      { name: 'SENTIA EDU', role: 'Zalo OA + ZBS + Chatbot', logo: 'assets/logos/sentia.svg' },
+      { name: 'TRIUMPH', role: 'ZBS Retention Consulting', logo: 'assets/logos/triumph.svg' },
+      { name: 'ROCK WATER BAY', role: 'Zalo OA Hospitality', logo: 'assets/logos/rockwaterbay.png' }
+    ],
+    fieldPhotos: [
+      {
+        id: 'gal-goz-team',
+        image: 'assets/event-goz-team.jpg',
+        span: 'lg:col-span-6',
+        imgClass: 'object-cover object-center',
+        vi: {
+          tag: 'ViHAT Solutions · GOZ 2026',
+          title: 'Đội ngũ ViHAT Solutions & eSMS tại Growth On Zalo 2026',
+          caption: 'Đồng hành cùng ban tổ chức và đối tác tại sự kiện Kích hoạt Tăng trưởng Toàn diện trên Zalo.'
+        },
+        en: {
+          tag: 'ViHAT Solutions · GOZ 2026',
+          title: 'ViHAT Solutions & eSMS Team at Growth On Zalo 2026',
+          caption: 'Collaborating with partners and organizers at the Growth On Zalo summit in Ho Chi Minh City.'
+        }
+      },
+      {
+        id: 'gal-goz-solo',
+        image: 'assets/event-goz-solo.jpg',
+        span: 'lg:col-span-3',
+        imgClass: 'object-cover object-top',
+        vi: {
+          tag: 'Executive Presence',
+          title: 'Capella Parkview — GOZ 2026',
+          caption: 'Kết nối khách hàng doanh nghiệp và đối tác giải pháp Zalo Business Solutions.'
+        },
+        en: {
+          tag: 'Executive Presence',
+          title: 'Capella Parkview — GOZ 2026',
+          caption: 'Connecting with enterprise clients and Zalo Business Solutions partners.'
+        }
+      },
+      {
+        id: 'gal-vihat-retreat',
+        image: 'assets/event-vihat-retreat.jpg',
+        span: 'lg:col-span-3',
+        imgClass: 'object-cover object-top',
+        vi: {
+          tag: 'ViHAT Group · 2026',
+          title: 'Văn hóa Đội ngũ ViHAT Group',
+          caption: 'Ride Together Go Farther — Gắn kết tập thể hướng tới mục tiêu tăng trưởng bền vững.'
+        },
+        en: {
+          tag: 'ViHAT Group · 2026',
+          title: 'ViHAT Group Team Culture',
+          caption: 'Ride Together Go Farther — Team alignment for sustainable growth.'
+        }
+      }
+    ],
+    // Add verified client/partner/manager quotes here when available; hidden automatically when empty:
+    // Example: { quote: '...', author: 'Nguyễn Văn A', role: 'Giám đốc', company: 'Công ty ABC' }
+    testimonials: []
+  }
+};
