@@ -104,9 +104,9 @@
         const tone = ACCENT_MAP[item.accent] || ACCENT_MAP.sky;
         const val = currentLang === 'en' ? item.valueEn : item.value;
         return `
-          <div class="rounded-2xl bg-white/95 dark:bg-[#0D1424]/95 border border-slate-200/90 dark:border-slate-800 px-5 py-4 shadow-sm print-card">
-            <p class="text-xl sm:text-2xl font-extrabold tracking-tight ${tone.text}">${val}</p>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 font-medium">${item[currentLang]}</p>
+          <div class="rounded-2xl bg-white/95 dark:bg-[#0D1424]/95 border border-slate-200/90 dark:border-slate-800 px-4 py-4 h-full flex flex-col justify-between shadow-sm print-card">
+            <p class="text-lg xl:text-xl font-extrabold tracking-tight ${tone.text}">${val}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed font-medium">${item[currentLang]}</p>
           </div>
         `;
       })
@@ -461,7 +461,6 @@
   // Block 6 · Conversion Footer Channels (6-Icon Direct Contact Bar)
   function renderConversionFooter() {
     const convSocialSlot = document.getElementById('conversionSocialIcons');
-    const footerSocialSlot = document.getElementById('footerSocialIcons');
 
     const socialChannels = [
       {
@@ -531,19 +530,6 @@
             .join('')}
         </div>
       `;
-    }
-
-    if (footerSocialSlot) {
-      footerSocialSlot.innerHTML = socialChannels
-        .map(
-          (ch) => `
-          <a href="${ch.href}" ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${ch.label}" title="${ch.label}" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors ${ch.footerBg} [&>svg]:shrink-0">
-            ${ch.svg}
-            <span class="hidden sm:inline">${ch.label}</span>
-          </a>
-        `
-        )
-        .join('');
     }
     refreshIcons();
   }
