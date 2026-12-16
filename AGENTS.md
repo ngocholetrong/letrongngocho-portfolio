@@ -73,3 +73,5 @@ Hướng dẫn chuẩn dành cho các AI coding agents (**Muse**, **Antigravity 
   3. Commit và push thẳng lên nhánh **`main`** của `ngocholetrong/letrongngocho-portfolio`.
   4. **Vercel tự động deploy** sau mỗi commit lên `main` (~30–60 giây) và cập nhật live tại `https://letrongngocho.cv`.
   5. Kiểm tra lại kết quả hiển thị trên `https://letrongngocho.cv`.
+
+- Luồng Muse → GitHub → Vercel đã kiểm tra ngày 2026-12-16: đọc được AGENTS.md, js/data.js, vercel.json và push thử thành công.
