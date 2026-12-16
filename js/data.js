@@ -134,11 +134,11 @@ window.PORTFOLIO_DATA = {
       cred_skills_title: '3 Nhóm Kỹ năng Cốt lõi',
 
       // Block 5 · Social Proof
-      proof_kicker: 'Bằng chứng Xã hội & Đối tác',
+      proof_kicker: 'Các đối tác của tôi',
       proof_title: 'Đơn vị Đồng hành & Hình ảnh Thực tế',
       proof_subtitle:
         'Các tổ chức, đối tác doanh nghiệp đã trực tiếp công tác, tư vấn giải pháp và triển khai dự án cùng đội ngũ.',
-      proof_photos_title: 'Khoảnh khắc Hiện trường & Hội thảo B2B',
+      proof_photos_title: 'Thông tin liên quan & hội thảo B2B',
       proof_zoom_hint: 'Nhấn vào ảnh để xem rõ hơn',
       proof_testimonials_title: 'Nhận xét Từ Đối tác & Khách hàng',
 
@@ -246,11 +246,11 @@ window.PORTFOLIO_DATA = {
       cred_skills_title: '3 Core Capability Groups',
 
       // Block 5 · Social Proof
-      proof_kicker: 'Social Proof & Partners',
+      proof_kicker: 'My Partners & Clients',
       proof_title: 'Organizations & Real-World Field Presence',
       proof_subtitle:
         'Companies and public engagements where I have directly led sales, solution consulting, and commercial partnerships.',
-      proof_photos_title: 'Events, Team & Enterprise Presence',
+      proof_photos_title: 'Related Highlights & B2B Seminars',
       proof_zoom_hint: 'Click any photo to enlarge',
       proof_testimonials_title: 'Partner & Client Testimonials',
 
@@ -1376,15 +1376,16 @@ window.PORTFOLIO_DATA = {
 
   socialProof: {
     brands: [
-      { name: 'ViHAT Solutions', role: 'MarTech & Zalo Partner', logo: 'assets/logos/vihat.png' },
-      { name: 'VietGlobal Supply', role: 'Digital & Global Supply', logo: 'assets/logos/vgs.png' },
-      { name: 'VietCold Chain', role: 'Cold Storage & Export', logo: 'assets/logos/vcc.png' },
-      { name: 'Alibaba.com Vietnam', role: 'Cross-Border B2B', logo: 'assets/logos/alibaba.svg' },
-      { name: 'Sapo Technology', role: 'Omnichannel SaaS', logo: 'assets/logos/sapo.svg' },
-      { name: 'Growth On Zalo 2026', role: 'Enterprise Summit', logo: 'assets/logos/goz.png', darkBg: true },
-      { name: 'SENTIA EDU', role: 'Zalo OA + ZBS + Chatbot', logo: 'assets/logos/sentia.svg' },
-      { name: 'TRIUMPH', role: 'ZBS Retention Consulting', logo: 'assets/logos/triumph.svg' },
-      { name: 'ROCK WATER BAY', role: 'Zalo OA Hospitality', logo: 'assets/logos/rockwaterbay.png' }
+      { name: 'Bệnh viện Y học Cổ truyền TP.HCM', role: 'Y tế & Chăm sóc Sức khỏe', logo: 'assets/logos/yhct-hcm.png' },
+      { name: 'Nội y Triumph Sài Gòn', role: 'Thời trang & Bán lẻ', logo: 'assets/logos/triumph.svg' },
+      { name: 'Canon VN', role: 'Công nghệ & Thiết bị Ảnh', logo: 'assets/logos/canon-vn.png' },
+      { name: 'Gia Cát Lợi', role: 'Giao dịch & Đầu tư Hàng hóa', logo: 'assets/logos/giacatloi.png' },
+      { name: 'TBS Land', role: 'Bất động sản & Đô thị', logo: 'assets/logos/tbsland.png', darkBg: true },
+      { name: 'Giải trí Kim Hải Sơn', role: 'Giải trí & Truyền thông', logo: 'assets/logos/kimhaison.png' },
+      { name: 'Hano Tour', role: 'Du lịch & Lữ hành Quốc tế', logo: 'assets/logos/hanotour.png' },
+      { name: 'GrassRoot', role: 'Y tế Thẩm mỹ & Sức khỏe', logo: 'assets/logos/grassroots.svg' },
+      { name: 'AIG Group', role: 'Nguyên liệu & Thực phẩm', logo: 'assets/logos/aig-group.png' },
+      { name: 'Rock Water Bay', role: 'Nghỉ dưỡng & Khách sạn', logo: 'assets/logos/rockwaterbay.png' }
     ],
     fieldPhotos: [
       {
