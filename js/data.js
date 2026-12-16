@@ -18,8 +18,8 @@ window.PORTFOLIO_DATA = {
     initials: 'NH',
     domain: 'letrongngocho.cv',
     domainUrl: 'https://letrongngocho.cv',
-    portraitUrl: 'assets/avatar.jpg',
-    speakingAvatarUrl: 'assets/avatar.jpg',
+    portraitUrl: 'assets/hero-avatar-goz.jpg',
+    speakingAvatarUrl: 'assets/hero-avatar-goz.jpg',
     location: {
       vi: 'TP. Hồ Chí Minh, Việt Nam',
       en: 'Ho Chi Minh City, Vietnam'
@@ -89,10 +89,10 @@ window.PORTFOLIO_DATA = {
       hero_card_role: 'Sales Leader (ViHAT) · BD Manager (VGS & VCC)',
 
       // Block 2 · Solutions
-      sol_kicker: 'Khối 02 · Lĩnh vực Hợp tác & Giải pháp',
+      sol_kicker: 'Lĩnh vực Hợp tác & Giải pháp',
       sol_title: 'Giải pháp đồng hành cùng doanh nghiệp & đối tác',
       sol_subtitle:
-        'Ba trụ cột hợp tác chọn lọc từ hồ sơ năng lực chính thức: Công nghệ CSKH Đa kênh (ViHAT), Truyền thông Số & KOC (VGS Digital) và Nguồn hàng Xuất khẩu (VietColdChain).',
+        'Ba nhóm dịch vụ chính thức: Công nghệ quảng bá và CSKH đa kênh, truyền thông số & KOC/KOL, cung cấp nguồn hàng, chuỗi cung ứng xuất khẩu.',
       sol_for_label: 'Dành cho:',
       sol_problem_label: 'Bài toán giải quyết:',
       sol_items_label: 'Hạng mục triển khai:',
@@ -111,7 +111,7 @@ window.PORTFOLIO_DATA = {
       sol_contact_kicker: 'Đầu mối phụ trách trực tiếp',
 
       // Block 3 · Case Studies
-      case_kicker: 'Khối 03 · Dự án Tiêu biểu (Case Studies)',
+      case_kicker: 'Dự án Tiêu biểu (Case Studies)',
       case_title: '5 Dự án & Thành tích Đã Triển khai Thực tế',
       case_subtitle:
         'Mỗi dự án tóm tắt rõ Bối cảnh, Vai trò & Giải pháp, và Kết quả định lượng. Nhấn "Đọc chi tiết Case Study" để xem bản đầy đủ.',
@@ -125,7 +125,7 @@ window.PORTFOLIO_DATA = {
       case_read_more: 'Đọc chi tiết Case Study',
 
       // Block 4 · Credibility
-      cred_kicker: 'Khối 04 · Về tôi, Kinh nghiệm & Kỹ năng',
+      cred_kicker: 'Về tôi, Kinh nghiệm & Kỹ năng',
       cred_title: 'Nền tảng Thực chiến & Phong cách Đồng hành',
       cred_about_title: 'Triết lý Làm việc Với Đối tác',
       cred_exp_title: 'Hành trình Công việc Nổi bật',
@@ -134,7 +134,7 @@ window.PORTFOLIO_DATA = {
       cred_skills_title: '3 Nhóm Kỹ năng Cốt lõi',
 
       // Block 5 · Social Proof
-      proof_kicker: 'Khối 05 · Bằng chứng Xã hội & Đối tác',
+      proof_kicker: 'Bằng chứng Xã hội & Đối tác',
       proof_title: 'Đơn vị Đồng hành & Hình ảnh Thực tế',
       proof_subtitle:
         'Các tổ chức, đối tác doanh nghiệp đã trực tiếp công tác, tư vấn giải pháp và triển khai dự án cùng đội ngũ.',
@@ -142,8 +142,8 @@ window.PORTFOLIO_DATA = {
       proof_zoom_hint: 'Nhấn vào ảnh để xem rõ hơn',
       proof_testimonials_title: 'Nhận xét Từ Đối tác & Khách hàng',
 
-      // Block 6 · Conversion Footer & Floating CTA
-      conv_kicker: 'Khối 06 · Chốt Liên hệ Tức thì',
+      // Block 6 · Conversion Footer
+      conv_kicker: 'Chốt Liên hệ Tức thì',
       conv_headline: 'Trao đổi nhanh 15 phút về nhu cầu hợp tác hoặc giải pháp cho doanh nghiệp của bạn?',
       conv_sub:
         'Không cần điền biểu mẫu phức tạp — chọn kênh kết nối trực tiếp bên dưới để trao đổi ngay về giải pháp ViHAT, chiến dịch VGS Digital hoặc hợp tác VCC.',
@@ -158,7 +158,7 @@ window.PORTFOLIO_DATA = {
       conv_linkedin_btn: 'Kết nối LinkedIn',
       float_call: 'Gọi ngay',
       float_zalo: 'Zalo',
-      footer_right: 'Lê Trọng Ngọc Hồ · Personal Company Profile · letrongngocho.cv',
+      footer_right: 'Personal Company Profile.',
       toast_copied: 'Đã sao chép:',
 
       // Case Study Page
@@ -201,10 +201,10 @@ window.PORTFOLIO_DATA = {
       hero_card_role: 'Sales Leader (ViHAT) · BD Manager (VGS & VCC)',
 
       // Block 2 · Solutions
-      sol_kicker: 'Block 02 · Solutions & Partnerships',
+      sol_kicker: 'Solutions & Partnerships',
       sol_title: 'Solutions for Enterprises & Strategic Partners',
       sol_subtitle:
-        'Three focused partnership tracks grounded in official credentials: Omnichannel CX & AI (ViHAT), Digital Growth & KOC (VGS Digital), and Export Dried Produce (VietColdChain).',
+        'Three official service pillars: Omnichannel Promotion & CX Technology, Digital Media & KOC/KOL, and Export Sourcing & Supply Chain.',
       sol_for_label: 'Best for:',
       sol_problem_label: 'Problem Solved:',
       sol_items_label: 'Key Deliverables:',
@@ -223,7 +223,7 @@ window.PORTFOLIO_DATA = {
       sol_contact_kicker: 'Direct Account Lead',
 
       // Block 3 · Case Studies
-      case_kicker: 'Block 03 · Proven Case Studies',
+      case_kicker: 'Proven Case Studies',
       case_title: '5 Verified Projects & Commercial Results',
       case_subtitle:
         'Each project breaks down Context & Challenge, Role & Solution, and Quantified Results. Open any card for the full Case Study.',
@@ -237,7 +237,7 @@ window.PORTFOLIO_DATA = {
       case_read_more: 'Read Full Case Study',
 
       // Block 4 · Credibility
-      cred_kicker: 'Block 04 · About, Experience & Skills',
+      cred_kicker: 'About, Experience & Skills',
       cred_title: 'Commercial Background & Execution Approach',
       cred_about_title: 'Partner Collaboration Philosophy',
       cred_exp_title: 'Key Leadership & Commercial Roles',
@@ -246,7 +246,7 @@ window.PORTFOLIO_DATA = {
       cred_skills_title: '3 Core Capability Groups',
 
       // Block 5 · Social Proof
-      proof_kicker: 'Block 05 · Social Proof & Partners',
+      proof_kicker: 'Social Proof & Partners',
       proof_title: 'Organizations & Real-World Field Presence',
       proof_subtitle:
         'Companies and public engagements where I have directly led sales, solution consulting, and commercial partnerships.',
@@ -254,8 +254,8 @@ window.PORTFOLIO_DATA = {
       proof_zoom_hint: 'Click any photo to enlarge',
       proof_testimonials_title: 'Partner & Client Testimonials',
 
-      // Block 6 · Conversion Footer & Floating CTA
-      conv_kicker: 'Block 06 · Instant Conversion',
+      // Block 6 · Conversion Footer
+      conv_kicker: 'Instant Conversion',
       conv_headline: 'Book a quick 15-minute call to discuss your business growth or solution needs?',
       conv_sub:
         'Skip lengthy forms—use the 1-tap channels below to connect directly on ViHAT tech solutions, VGS Digital campaigns, or VCC cold-chain & export.',
@@ -270,7 +270,7 @@ window.PORTFOLIO_DATA = {
       conv_linkedin_btn: 'Connect on LinkedIn',
       float_call: 'Call',
       float_zalo: 'Zalo',
-      footer_right: 'Le Trong Ngoc Ho · Personal Company Profile · letrongngocho.cv',
+      footer_right: 'Personal Company Profile.',
       toast_copied: 'Copied:',
 
       // Case Study Page
