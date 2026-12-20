@@ -445,22 +445,24 @@
           const copy = item[currentLang] || item.vi;
           const parts = (item.date || '').split('-');
           const dateLabel = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : item.date;
-          const body = `
-            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <span class="shrink-0 w-fit rounded-lg bg-sky-600/10 dark:bg-cyan-400/10 text-sky-700 dark:text-cyan-300 border border-sky-200 dark:border-cyan-500/30 px-2.5 py-1 text-xs font-extrabold whitespace-nowrap">${dateLabel}</span>
-              <div class="min-w-0">
-                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-700 dark:text-cyan-200 border border-cyan-400/30 mb-1.5">${copy.tag}</span>
-                <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">${copy.title}</h4>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${copy.caption}</p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${copy.meta}</p>
-                ${item.link ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-sky-600 dark:text-cyan-400 mt-2">${linkLabel} <i data-lucide="arrow-up-right" class="w-3.5 h-3.5" aria-hidden="true"></i></span>` : ''}
-              </div>
+          const imgHtml = item.image
+            ? `<div class="relative h-40 overflow-hidden bg-slate-900">
+                 <img src="${item.image}" alt="${copy.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                 <span class="absolute top-3 left-3 rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-400/30 px-2.5 py-1 text-xs font-extrabold whitespace-nowrap">${dateLabel}</span>
+               </div>`
+            : '';
+          return `
+          <a href="event.html?id=${encodeURIComponent(item.id)}" class="group block rounded-2xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-sky-400/60 dark:hover:border-cyan-400/50 transition-colors print-card">
+            ${imgHtml}
+            <div class="p-4 sm:p-5">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-700 dark:text-cyan-200 border border-cyan-400/30 mb-1.5">${copy.tag}</span>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">${copy.title}</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed line-clamp-2">${copy.caption}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${copy.meta}</p>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-sky-600 dark:text-cyan-400 mt-2">${linkLabel} <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i></span>
             </div>
-          `;
-          const cls = 'block rounded-2xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 hover:border-sky-400/60 dark:hover:border-cyan-400/50 transition-colors print-card';
-          return item.link
-            ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="${cls}">${body}</a>`
-            : `<div class="${cls}">${body}</div>`;
+          </a>
+        `;
         })
         .join('');
     }
