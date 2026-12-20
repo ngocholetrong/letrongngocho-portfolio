@@ -23,11 +23,16 @@
     });
   }
 
+  function getVisibleProjects() {
+    return DATA.projects.filter((p) => !p.hidden);
+  }
+
   function getSelectedProject() {
+    const visible = getVisibleProjects();
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
-    const idx = DATA.projects.findIndex((p) => p.id === id);
-    return idx >= 0 ? { project: DATA.projects[idx], index: idx } : { project: DATA.projects[0], index: 0 };
+    const idx = visible.findIndex((p) => p.id === id);
+    return idx >= 0 ? { project: visible[idx], index: idx } : { project: visible[0], index: 0 };
   }
 
   function renderCaseStudy() {
@@ -173,8 +178,9 @@
       </section>
     `;
 
-    const prev = DATA.projects[(index - 1 + DATA.projects.length) % DATA.projects.length];
-    const next = DATA.projects[(index + 1) % DATA.projects.length];
+    const visible = getVisibleProjects();
+    const prev = visible[(index - 1 + visible.length) % visible.length];
+    const next = visible[(index + 1) % visible.length];
 
     nav.innerHTML = `
       <a href="case-study.html?id=${encodeURIComponent(prev.id)}" class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-4 hover:border-sky-500 dark:hover:border-cyan-400 transition-colors">

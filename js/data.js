@@ -1205,6 +1205,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'sentia-edu',
+      hidden: true,
       category: 'martech',
       accent: 'sky',
       image: 'assets/event-goz-team.jpg',
@@ -1266,6 +1267,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'vcc-agricultural-export',
+      hidden: true,
       category: 'export',
       accent: 'emerald',
       image: 'assets/event-foodexpo-2026.jpg',

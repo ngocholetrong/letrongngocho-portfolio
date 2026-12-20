@@ -249,15 +249,16 @@
     const toggleIcon = document.getElementById('toggleProjectsIcon');
     if (!grid || !DATA.projects) return;
 
+    const visibleProjects = DATA.projects.filter((p) => !p.hidden);
     const allFilterBtn = document.querySelector('#projectFilters [data-filter="all"]');
     if (allFilterBtn) {
-      allFilterBtn.textContent = t('case_filter_all').replace('{n}', String(DATA.projects.length));
+      allFilterBtn.textContent = t('case_filter_all').replace('{n}', String(visibleProjects.length));
     }
 
     const filtered =
       currentProjectFilter === 'all'
-        ? DATA.projects
-        : DATA.projects.filter((p) => p.category === currentProjectFilter);
+        ? visibleProjects
+        : visibleProjects.filter((p) => p.category === currentProjectFilter);
 
     const isAllTab = currentProjectFilter === 'all';
     const list = isAllTab && !showAllProjects ? filtered.slice(0, 6) : filtered;
