@@ -1486,7 +1486,13 @@ window.PORTFOLIO_DATA = {
       {
         id: 'evt-vdca-2026',
         date: '2026-12-17',
-        image: 'https://w.ladicdn.com/5fa25c83e93b1c29f89c6278/banner-vdca-26-20261115081623-5te6h.jpeg',
+        image: 'assets/event-vdca-2026-team.jpg',
+        coverClass: 'object-cover object-top',
+        images: [
+          'assets/event-vdca-2026-team.jpg',
+          'assets/event-vdca-2026-stage.jpg',
+          'https://w.ladicdn.com/5fa25c83e93b1c29f89c6278/banner-vdca-26-20261115081623-5te6h.jpeg'
+        ],
         link: 'https://svdca.org.vn/vdca-conference-2026/',
         vi: {
           tag: 'VDCA · AI-First Vietnam',
@@ -1526,40 +1532,77 @@ window.PORTFOLIO_DATA = {
         }
       },
       {
+        id: 'evt-foodexpo-2026',
+        date: '2026-11-11',
+        image: 'assets/event-foodexpo-2026.jpg',
+        link: 'https://foodexpo.vn/',
+        vi: {
+          tag: 'Viet ColdChain · Foodexpo Vietnam',
+          title: 'Vietnam Foodexpo 2026',
+          caption: 'Triển lãm Quốc tế Công nghiệp Thực phẩm Việt Nam 2026. Viet ColdChain JSC trưng bày nông sản chế biến sâu, trái cây sấy, IQF & dịch vụ kho lạnh tại gian hàng ANV15, 17.',
+          time: '11–14/11/2026 · 09:00–17:00',
+          location: 'SECC, 799 Nguyễn Văn Linh, Q.7, TP.HCM · Gian hàng ANV15, 17',
+          meta: '11-14/11/2026 · SECC, 799 Nguyễn Văn Linh, Q.7, TP.HCM · Gian hàng ANV15, 17',
+          overview: 'Triển lãm Quốc tế Công nghiệp Thực phẩm Việt Nam (Vietnam Foodexpo 2026) do Cục Xúc tiến Thương mại (VIETRADE – Bộ Công Thương) tổ chức tại SECC TP.HCM. Viet ColdChain JSC tham gia gian hàng ANV15, 17 giới thiệu hệ sinh thái nông sản xuất khẩu và chuỗi cung ứng lạnh.',
+          highlights: [
+            'Gian hàng Viet ColdChain JSC (ANV15, 17) tại SECC, Quận 7, TP.HCM',
+            'Trưng bày Fruit Puree Concentrate, Tropical Fruit Products, Premium Dried Fruit và IQF Frozen Fruit',
+            'Giới thiệu dịch vụ Cold Storage & Packaging, vùng nguyên liệu chọn lọc và quy trình chế biến chuẩn xuất khẩu',
+            'Hệ thống chứng nhận quốc tế đạt chuẩn xuất khẩu: HACCP, GACC, ISO, FDA'
+          ]
+        },
+        en: {
+          tag: 'Viet ColdChain · Foodexpo Vietnam',
+          title: 'Vietnam Foodexpo 2026',
+          caption: 'Vietnam International Food Industry Exhibition 2026. Viet ColdChain JSC showcased processed tropical fruits, dried & IQF products, and cold-chain services at Booth ANV15, 17.',
+          time: '11–14 Nov 2026 · 09:00–17:00',
+          location: 'SECC, 799 Nguyen Van Linh, District 7, Ho Chi Minh City · Booth ANV15, 17',
+          meta: '11-14 Nov 2026 · SECC, 799 Nguyen Van Linh, District 7, Ho Chi Minh City · Booth ANV15, 17',
+          overview: 'Vietnam Foodexpo 2026 organized by VIETRADE (Ministry of Industry and Trade) at SECC Ho Chi Minh City. Viet ColdChain JSC exhibited at Booth ANV15, 17 presenting export-ready agricultural products and cold-chain logistics.',
+          highlights: [
+            'Viet ColdChain JSC Booth (ANV15, 17) at SECC, District 7, Ho Chi Minh City',
+            'Showcased Fruit Puree Concentrate, Tropical Fruit Products, Premium Dried Fruit, and IQF Frozen Fruit',
+            'Presented Cold Storage & Packaging, selected growing regions, and quality-driven processing',
+            'Export-grade certifications: HACCP, GACC, ISO, FDA'
+          ]
+        }
+      },
+      {
         id: 'evt-ciie-2026',
         date: '2026-11-05',
-        image: 'https://english.shanghai.gov.cn/cmsres/e2/e28afdcad18440f5b16d84927f91064a/42005315f677acb82f1654e1a8464ba0.jpg',
+        image: 'assets/event-ciie-2026.jpg',
+        coverClass: 'object-cover object-left',
         link: 'https://www.ciie.org/',
         vi: {
           tag: 'CIIE · Thượng Hải',
           title: 'CIIE 2026',
-          caption: 'Hội chợ Nhập khẩu Quốc tế Trung Quốc lần 9. Kết nối nhà mua hàng B2B toàn cầu, tìm hiểu thị trường xuất khẩu.',
+          caption: 'Hội chợ Nhập khẩu Quốc tế Trung Quốc lần 9. Viet ColdChain tham gia gian hàng Hall 8.1H, Zone 8.1C4-01, kết nối nhà mua hàng B2B toàn cầu.',
           time: '05–10/11/2026',
-          location: 'National Exhibition and Convention Center (NECC), Thượng Hải',
-          meta: '05-10/11/2026 · National Exhibition and Convention Center, Thượng Hải',
+          location: 'Hall 8.1H · Zone 8.1C4-01, NECC, Thượng Hải',
+          meta: '05-10/11/2026 · Hall 8.1H · Zone 8.1C4-01, NECC, Thượng Hải',
           role: 'Tham gia tìm hiểu thị trường xuất khẩu, kết nối nhà mua hàng B2B',
           overview: 'Hội chợ Nhập khẩu Quốc tế Trung Quốc lần 9 tại Trung tâm Triển lãm Quốc gia Thượng Hải. Khách tham quan chuyên ngành từ 06-10/11/2026, quy tụ nhà mua hàng B2B toàn cầu.',
           highlights: [
+            'Gian hàng Viet ColdChain tại Hall 8.1H, Zone 8.1C4-01 trưng bày trái cây sấy & sữa chua sấy thăng hoa',
             'Hội chợ lần 9, 05-10/11/2026, NECC Thượng Hải, 333 Songze Avenue',
             'Quy tụ nhà mua hàng B2B toàn cầu, cơ hội xuất khẩu cho doanh nghiệp Việt',
-            'Tìm hiểu xu hướng tiêu dùng và kênh phân phối tại thị trường Trung Quốc',
-            'Gắn với hệ sinh thái VCC, kho lạnh và chuỗi cung ứng xuất khẩu'
+            'Tìm hiểu xu hướng tiêu dùng và kênh phân phối tại thị trường Trung Quốc'
           ]
         },
         en: {
           tag: 'CIIE · Shanghai',
           title: 'CIIE 2026',
-          caption: 'The 9th China International Import Expo. Connecting with global B2B buyers and exploring export markets.',
+          caption: 'The 9th China International Import Expo. Viet ColdChain exhibited at Hall 8.1H, Zone 8.1C4-01, connecting with global B2B buyers.',
           time: '5–10 Nov 2026',
-          location: 'National Exhibition and Convention Center (NECC), Shanghai',
-          meta: '5-10 Nov 2026 · National Exhibition and Convention Center, Shanghai',
+          location: 'Hall 8.1H · Zone 8.1C4-01, NECC, Shanghai',
+          meta: '5-10 Nov 2026 · Hall 8.1H · Zone 8.1C4-01, NECC, Shanghai',
           role: 'Joined to explore export markets and connect with global B2B buyers',
           overview: 'The 9th China International Import Expo at the National Exhibition and Convention Center in Shanghai. Professional visitors from 6-10 Nov 2026, gathering global B2B buyers.',
           highlights: [
+            'Viet ColdChain booth at Hall 8.1H, Zone 8.1C4-01 showcasing dried tropical fruits & freeze-dried yogurt',
             'The 9th expo, 5-10 Nov 2026, NECC Shanghai, 333 Songze Avenue',
             'Global B2B buyers gathered, export opportunities for Vietnamese businesses',
-            'Exploring consumer trends and distribution channels in the Chinese market',
-            'Connected to the VCC ecosystem, cold chain and export supply chains'
+            'Exploring consumer trends and distribution channels in the Chinese market'
           ]
         }
       },
@@ -1613,7 +1656,8 @@ window.PORTFOLIO_DATA = {
       {
         id: 'evt-zalo-oa-2026',
         date: '2026-01-15',
-        image: 'https://w.ladicdn.com/622f18c9fe570c002c648a8b/vhts-20250817171827-ezkmm.png',
+        image: 'assets/event-zalo-oa-2026.jpg',
+        coverClass: 'object-cover object-top',
         link: 'https://vihatsolutions.com/cap-nhat-chinh-sach-zalo-oa-2026/',
         vi: {
           tag: 'ViHAT Solutions · Webinar',
@@ -1625,6 +1669,7 @@ window.PORTFOLIO_DATA = {
           role: 'Tham gia cùng đội ngũ ViHAT Solutions',
           overview: 'Webinar miễn phí duy nhất của ViHAT Solutions, cập nhật toàn diện chính sách mới nhất từ Zalo, kết hợp giải pháp thích nghi thực tế để doanh nghiệp xây dựng chiến lược kinh doanh đột phá cho năm 2026.',
           highlights: [
+            'Diễn giả: Mr. Đinh Thái Hà (Founder & CEO ViHAT Group) và Mr. Lê Trọng Ngọc Hồ (ZBS Consultant ViHAT Solutions)',
             'Cập nhật toàn diện chính sách mới nhất từ Zalo',
             'Chuẩn hóa quy trình gửi tin và chăm sóc khách hàng, tránh rủi ro bị hạn chế',
             'Chinh phục khách hàng với quy trình CSKH hoàn toàn tự động bằng Zalo OA',
@@ -1641,6 +1686,7 @@ window.PORTFOLIO_DATA = {
           role: 'Joined with the ViHAT Solutions team',
           overview: 'A free webinar by ViHAT Solutions, a full update on the latest Zalo policies, with practical adaptation solutions to help businesses build a breakthrough 2026 strategy.',
           highlights: [
+            'Speakers: Mr. Dinh Thai Ha (Founder & CEO, ViHAT Group) and Mr. Le Trong Ngoc Ho (ZBS Consultant, ViHAT Solutions)',
             'A full update on the latest Zalo policies',
             'Standardizing messaging and customer care workflows, avoiding restriction risks',
             'Winning customers with a fully automated Zalo OA customer care process',
