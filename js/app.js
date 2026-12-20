@@ -42,8 +42,30 @@
   let currentLang = 'vi';
   let currentProjectFilter = 'all';
   let showEarlierRoles = false;
-  let lastLightboxTrigger = null;
+  let showAllEvents = false;
+  let activeEventId = null;
+  let activeSlideIndex = 0;
+  let activeSlideCount = 0;
+  let lastEventModalTrigger = null;
+  let sliderTouchStartX = null;
   let toastTimer = null;
+
+  function getEventImages(item) {
+    if (!item) return [];
+    if (Array.isArray(item.images) && item.images.length) return item.images;
+    return item.image ? [item.image] : [];
+  }
+
+  function getSortedEvents() {
+    return ((DATA.socialProof && DATA.socialProof.events) || [])
+      .slice()
+      .sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+  }
+
+  function formatEventDate(dateStr) {
+    const parts = (dateStr || '').split('-');
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : (dateStr || '');
+  }
 
   function t(key) {
     return (DATA.i18n[currentLang] && DATA.i18n[currentLang][key]) || key;
@@ -384,11 +406,10 @@
     refreshIcons();
   }
 
-  // Block 5 · Social Proof (Partner Wall + 3 Real Photos + Auto-hidden Testimonials)
+  // Block 5 · Social Proof (Partner Wall + Top 4 Events with Toggle + Testimonials)
   function renderSocialProof() {
     if (!DATA.socialProof) return;
     const wall = document.getElementById('partnerWallGrid');
-    const photos = document.getElementById('fieldPhotosGrid');
     const testBlock = document.getElementById('testimonialsBlock');
     const testGrid = document.getElementById('testimonialsGrid');
 
@@ -414,57 +435,82 @@
         .join('');
     }
 
-    if (photos) {
-      photos.innerHTML = DATA.socialProof.fieldPhotos
-        .map((item) => {
-          const copy = item[currentLang];
-          return `
-            <button
-              type="button"
-              data-gallery-id="${item.id}"
-              class="${item.span} group relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-left h-60 sm:h-68 shadow-sm hover:shadow-md transition-all cursor-pointer">
-              <img src="${item.image}" alt="${copy.title}" loading="lazy" class="w-full h-full ${item.imgClass} group-hover:scale-[1.04] transition-transform duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
-              <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5">
-                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 mb-1.5">${copy.tag}</span>
-                <h4 class="text-sm sm:text-base font-bold text-white leading-snug">${copy.title}</h4>
-                <p class="text-xs text-slate-300 mt-0.5 line-clamp-1">${copy.caption}</p>
-              </div>
-            </button>
-          `;
-        })
-        .join('');
-    }
-
     const eventsEl = document.getElementById('eventsList');
+    const toggleWrap = document.getElementById('eventsToggleWrap');
+    const toggleBtn = document.getElementById('toggleEventsBtn');
+    const toggleLabel = document.getElementById('toggleEventsLabel');
+    const toggleIcon = document.getElementById('toggleEventsIcon');
+
     if (eventsEl) {
-      const events = (DATA.socialProof.events || []).slice().sort((x, y) => (y.date || '').localeCompare(x.date || ''));
-      const linkLabel = currentLang === 'en' ? 'View details' : 'Xem chi tiết';
-      eventsEl.innerHTML = events
+      const events = getSortedEvents();
+      const visibleEvents = showAllEvents ? events : events.slice(0, 4);
+      const linkLabel = currentLang === 'en' ? 'View event details' : 'Xem chi tiết sự kiện';
+
+      eventsEl.innerHTML = visibleEvents
         .map((item) => {
           const copy = item[currentLang] || item.vi;
-          const parts = (item.date || '').split('-');
-          const dateLabel = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : item.date;
-          const imgHtml = item.image
-            ? `<div class="relative h-40 overflow-hidden bg-slate-900">
-                 <img src="${item.image}" alt="${copy.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+          const dateLabel = formatEventDate(item.date);
+          const imgs = getEventImages(item);
+          const coverSrc = imgs[0] || '';
+          const multiBadge =
+            imgs.length > 1
+              ? `<span class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-950/80 text-white border border-white/20 px-2.5 py-1 text-[11px] font-bold">
+                   <i data-lucide="images" class="w-3.5 h-3.5 text-cyan-300" aria-hidden="true"></i>
+                   <span>${imgs.length} ${t('ev_photos_unit')}</span>
+                 </span>`
+              : '';
+          const imgHtml = coverSrc
+            ? `<div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                 <img src="${coverSrc}" alt="${copy.title}" loading="lazy" class="w-full h-full ${item.coverClass || 'object-cover object-center'} group-hover:scale-[1.03] transition-transform duration-500" />
                  <span class="absolute top-3 left-3 rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-400/30 px-2.5 py-1 text-xs font-extrabold whitespace-nowrap">${dateLabel}</span>
+                 ${multiBadge}
                </div>`
             : '';
+          const timeText = copy.time || dateLabel;
+          const locText = copy.location || copy.meta || '';
           return `
-          <a href="event.html?id=${encodeURIComponent(item.id)}" class="group block rounded-2xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-sky-400/60 dark:hover:border-cyan-400/50 transition-colors print-card">
+          <button type="button" data-event-id="${item.id}" class="group text-left w-full flex flex-col rounded-2xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-sky-400/60 dark:hover:border-cyan-400/50 hover:shadow-lg transition-all cursor-pointer print-card">
             ${imgHtml}
-            <div class="p-4 sm:p-5">
-              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-700 dark:text-cyan-200 border border-cyan-400/30 mb-1.5">${copy.tag}</span>
-              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">${copy.title}</h4>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed line-clamp-2">${copy.caption}</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${copy.meta}</p>
-              <span class="inline-flex items-center gap-1 text-xs font-bold text-sky-600 dark:text-cyan-400 mt-2">${linkLabel} <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i></span>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-700 dark:text-cyan-200 border border-cyan-400/30 mb-2">${copy.tag}</span>
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">${copy.title}</h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed line-clamp-2">${copy.caption}</p>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-1">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 truncate">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400 shrink-0" aria-hidden="true"></i>
+                  <span class="truncate">${timeText}</span>
+                </p>
+                ${
+                  locText
+                    ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 truncate">
+                         <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true"></i>
+                         <span class="truncate">${locText}</span>
+                       </p>`
+                    : ''
+                }
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-sky-600 dark:text-cyan-400 pt-1">${linkLabel} <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i></span>
+              </div>
             </div>
-          </a>
+          </button>
         `;
         })
         .join('');
+
+      if (toggleWrap && toggleBtn && toggleLabel) {
+        const remaining = events.length - 4;
+        toggleWrap.classList.toggle('hidden', remaining <= 0);
+        if (remaining > 0) {
+          toggleBtn.setAttribute('aria-expanded', String(showAllEvents));
+          toggleLabel.textContent = showAllEvents
+            ? t('events_show_less')
+            : t('events_show_more').replace('{n}', String(remaining));
+          if (toggleIcon) {
+            toggleIcon.setAttribute('data-lucide', showAllEvents ? 'chevron-up' : 'chevron-down');
+          }
+        }
+      }
     }
 
     if (testBlock && testGrid) {
@@ -565,35 +611,163 @@
     refreshIcons();
   }
 
-  function openLightbox(itemId, triggerBtn) {
-    const item = (DATA.socialProof.fieldPhotos || []).find((g) => g.id === itemId);
-    const modal = document.getElementById('lightboxModal');
-    if (!item || !modal) return;
-    if (triggerBtn) lastLightboxTrigger = triggerBtn;
+  function goToEventSlide(index) {
+    if (activeSlideCount <= 0) return;
+    activeSlideIndex = ((index % activeSlideCount) + activeSlideCount) % activeSlideCount;
+    const track = document.getElementById('eventSliderTrack');
+    const counter = document.getElementById('eventSlideCounter');
+    const thumbs = document.getElementById('eventSlideThumbs');
+    if (track) track.style.transform = `translateX(-${activeSlideIndex * 100}%)`;
+    if (counter) counter.textContent = `${activeSlideIndex + 1} / ${activeSlideCount}`;
+    if (thumbs) {
+      thumbs.querySelectorAll('[data-slide-idx]').forEach((btn) => {
+        const isActive = Number(btn.getAttribute('data-slide-idx')) === activeSlideIndex;
+        btn.classList.toggle('ring-2', isActive);
+        btn.classList.toggle('ring-cyan-400', isActive);
+        btn.classList.toggle('opacity-100', isActive);
+        btn.classList.toggle('opacity-55', !isActive);
+      });
+    }
+  }
 
-    const copy = item[currentLang];
-    document.getElementById('lightboxImg').src = item.image;
-    document.getElementById('lightboxImg').alt = copy.title;
-    document.getElementById('lightboxTag').textContent = copy.tag;
-    document.getElementById('lightboxTitle').textContent = copy.title;
-    document.getElementById('lightboxCaption').textContent = copy.caption;
+  function openEventModal(eventId, triggerBtn) {
+    const item = ((DATA.socialProof && DATA.socialProof.events) || []).find((ev) => ev.id === eventId);
+    const modal = document.getElementById('eventModal');
+    const track = document.getElementById('eventSliderTrack');
+    const stage = document.getElementById('eventSliderStage');
+    const counter = document.getElementById('eventSlideCounter');
+    const prevBtn = document.getElementById('eventSlidePrev');
+    const nextBtn = document.getElementById('eventSlideNext');
+    const thumbs = document.getElementById('eventSlideThumbs');
+    const body = document.getElementById('eventModalBody');
+    if (!item || !modal || !track || !body) return;
 
+    if (triggerBtn) lastEventModalTrigger = triggerBtn;
+    activeEventId = eventId;
+
+    const copy = item[currentLang] || item.vi;
+    const imgs = getEventImages(item);
+    activeSlideCount = imgs.length;
+    activeSlideIndex = 0;
+
+    if (stage) stage.classList.toggle('hidden', imgs.length === 0);
+    track.innerHTML = imgs
+      .map(
+        (src, i) => `
+        <div class="w-full h-full shrink-0 flex items-center justify-center bg-slate-950 p-1">
+          <img src="${src}" alt="${copy.title} (${i + 1})" class="max-w-full max-h-full w-auto h-auto object-contain" />
+        </div>
+      `
+      )
+      .join('');
+
+    const hasMultiple = imgs.length > 1;
+    if (counter) counter.classList.toggle('hidden', !hasMultiple);
+    if (prevBtn) prevBtn.classList.toggle('hidden', !hasMultiple);
+    if (nextBtn) nextBtn.classList.toggle('hidden', !hasMultiple);
+    if (thumbs) {
+      thumbs.classList.toggle('hidden', !hasMultiple);
+      thumbs.innerHTML = hasMultiple
+        ? imgs
+            .map(
+              (src, i) => `
+              <button type="button" data-slide-idx="${i}" class="shrink-0 w-16 h-11 rounded-lg overflow-hidden border border-slate-700 bg-slate-950 transition-opacity cursor-pointer opacity-55 hover:opacity-100" aria-label="Slide ${i + 1}">
+                <img src="${src}" alt="" class="w-full h-full object-cover" />
+              </button>
+            `
+            )
+            .join('')
+        : '';
+    }
+
+    const timeText = copy.time || formatEventDate(item.date);
+    const locText = copy.location || copy.meta || '';
+    const highlightsHtml =
+      copy.highlights && copy.highlights.length
+        ? `<ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 pt-1">
+             ${copy.highlights.map((h) => `<li>${h}</li>`).join('')}
+           </ul>`
+        : '';
+    const sourceLinkHtml = item.link
+      ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-colors">
+           <span>${t('ev_source')}</span>
+           <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+         </a>`
+      : '';
+
+    body.innerHTML = `
+      <div>
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-sky-50 dark:bg-cyan-950/70 text-sky-700 dark:text-cyan-300 border border-sky-200 dark:border-cyan-500/30 mb-2">${copy.tag}</span>
+        <h3 id="eventModalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">${copy.title}</h3>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 p-3.5 flex items-start gap-3">
+          <span class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-cyan-950/70 text-sky-700 dark:text-cyan-300 flex items-center justify-center shrink-0">
+            <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${t('ev_modal_time')}</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">${timeText}</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 p-3.5 flex items-start gap-3">
+          <span class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+            <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${t('ev_modal_location')}</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">${locText}</p>
+          </div>
+        </div>
+      </div>
+
+      ${
+        copy.role
+          ? `<div class="rounded-xl bg-sky-50/70 dark:bg-cyan-950/30 border border-sky-200/70 dark:border-cyan-500/20 px-4 py-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+               <span class="font-bold text-sky-700 dark:text-cyan-300">${t('ev_role')}:</span> ${copy.role}
+             </div>`
+          : ''
+      }
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-cyan-400">${t('ev_modal_content')}</h4>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${copy.overview || copy.caption}</p>
+        ${highlightsHtml}
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          ${sourceLinkHtml}
+          <a href="${DATA.profile.zaloUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white transition-colors">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>${t('ev_cta_btn')}</span>
+          </a>
+        </div>
+        <button type="button" data-close-event-modal class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 transition-colors cursor-pointer">
+          ${t('ev_modal_close')}
+        </button>
+      </div>
+    `;
+
+    goToEventSlide(0);
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     refreshIcons();
-    const closeBtn = document.getElementById('closeLightboxBtn');
+    const closeBtn = document.getElementById('closeEventModalBtn');
     if (closeBtn) closeBtn.focus();
   }
 
-  function closeLightbox() {
-    const modal = document.getElementById('lightboxModal');
+  function closeEventModal() {
+    const modal = document.getElementById('eventModal');
     if (!modal || modal.classList.contains('hidden')) return;
     modal.classList.add('hidden');
     document.body.style.overflow = '';
-    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
-      lastLightboxTrigger.focus();
+    activeEventId = null;
+    if (lastEventModalTrigger && typeof lastEventModalTrigger.focus === 'function') {
+      lastEventModalTrigger.focus();
     }
-    lastLightboxTrigger = null;
+    lastEventModalTrigger = null;
   }
 
   function applyFilterStyles(containerId, activeAttr, activeVal) {
@@ -629,6 +803,7 @@
     renderCredibility();
     renderSocialProof();
     renderConversionFooter();
+    if (activeEventId) openEventModal(activeEventId);
 
     try {
       sessionStorage.setItem('portfolio_lang', lang);
@@ -776,27 +951,68 @@
       });
     }
 
-    // Gallery Lightbox
-    const photosGrid = document.getElementById('fieldPhotosGrid');
-    if (photosGrid) {
-      photosGrid.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-gallery-id]');
-        if (btn) openLightbox(btn.getAttribute('data-gallery-id'), btn);
+    // Events list toggle & multi-image Event Modal
+    const toggleEventsBtn = document.getElementById('toggleEventsBtn');
+    if (toggleEventsBtn) {
+      toggleEventsBtn.addEventListener('click', () => {
+        showAllEvents = !showAllEvents;
+        renderSocialProof();
       });
     }
-    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
-    const lightboxModal = document.getElementById('lightboxModal');
-    if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
-    if (lightboxModal) {
-      lightboxModal.addEventListener('click', (e) => {
-        if (e.target.id === 'lightboxModal') closeLightbox();
+
+    const eventsList = document.getElementById('eventsList');
+    if (eventsList) {
+      eventsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-event-id]');
+        if (btn) openEventModal(btn.getAttribute('data-event-id'), btn);
       });
+    }
+
+    const closeEventModalBtn = document.getElementById('closeEventModalBtn');
+    const eventModal = document.getElementById('eventModal');
+    if (closeEventModalBtn) closeEventModalBtn.addEventListener('click', closeEventModal);
+    if (eventModal) {
+      eventModal.addEventListener('click', (e) => {
+        if (e.target.id === 'eventModal' || e.target.closest('[data-close-event-modal]')) {
+          closeEventModal();
+        }
+      });
+    }
+
+    const prevSlideBtn = document.getElementById('eventSlidePrev');
+    const nextSlideBtn = document.getElementById('eventSlideNext');
+    const slideThumbs = document.getElementById('eventSlideThumbs');
+    const sliderStage = document.getElementById('eventSliderStage');
+    if (prevSlideBtn) prevSlideBtn.addEventListener('click', () => goToEventSlide(activeSlideIndex - 1));
+    if (nextSlideBtn) nextSlideBtn.addEventListener('click', () => goToEventSlide(activeSlideIndex + 1));
+    if (slideThumbs) {
+      slideThumbs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-slide-idx]');
+        if (btn) goToEventSlide(Number(btn.getAttribute('data-slide-idx')));
+      });
+    }
+    if (sliderStage) {
+      sliderStage.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) sliderTouchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      sliderStage.addEventListener('touchend', (e) => {
+        if (sliderTouchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sliderTouchStartX;
+        sliderTouchStartX = null;
+        if (Math.abs(dx) > 40 && activeSlideCount > 1) {
+          goToEventSlide(dx < 0 ? activeSlideIndex + 1 : activeSlideIndex - 1);
+        }
+      }, { passive: true });
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeLightbox();
+        closeEventModal();
         toggleMobileMenu(true);
+      } else if (activeEventId && activeSlideCount > 1 && e.key === 'ArrowLeft') {
+        goToEventSlide(activeSlideIndex - 1);
+      } else if (activeEventId && activeSlideCount > 1 && e.key === 'ArrowRight') {
+        goToEventSlide(activeSlideIndex + 1);
       }
     });
 

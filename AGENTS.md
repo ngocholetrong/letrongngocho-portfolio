@@ -22,9 +22,9 @@ Hướng dẫn chuẩn dành cho các AI coding agents (**Muse**, **Antigravity 
 
 | File / Thư mục | Vai trò & Quy tắc chỉnh sửa |
 | :--- | :--- |
-| `js/data.js` | **Single Source of Truth (`window.PORTFOLIO_DATA`)**. Sửa toàn bộ nội dung chữ, song ngữ `i18n.vi`/`i18n.en`, thông tin liên hệ `profile`, `trustBar`, 3 `solutions`, 5 `projects`, `credibility`, `socialProof` (10 logo đối tác + 3 ảnh sự kiện) tại đây. |
-| `index.html` | Trang chủ 6 khối (`#hero`, `#solutions`, `#cases`, `#credibility`, `#proof`, `#contact`) + `<footer>` + Lightbox. |
-| `js/app.js` | Controller trang chủ: quản lý `sessionStorage` theme/lang, filter Case Study, render 6 khối từ `js/data.js`, Lightbox. |
+| `js/data.js` | **Single Source of Truth (`window.PORTFOLIO_DATA`)**. Sửa toàn bộ nội dung chữ, song ngữ `i18n.vi`/`i18n.en`, thông tin liên hệ `profile`, `trustBar`, 3 `solutions`, 5 `projects`, `credibility`, `socialProof` (10 logo đối tác + danh sách `events` kèm `images[]`, `time`, `location`, `coverClass`) tại đây. |
+| `index.html` | Trang chủ 6 khối (`#hero`, `#solutions`, `#cases`, `#credibility`, `#social-proof`, `#contact`) + `<footer>` + `#eventModal` (popup sự kiện nhiều ảnh trượt). |
+| `js/app.js` | Controller trang chủ: quản lý `sessionStorage` theme/lang, filter Case Study, render 6 khối từ `js/data.js`, danh sách 4 sự kiện gần nhất + nút Xem thêm, và `#eventModal`. |
 | `solution.html` & `js/solution.js` | Trang chi tiết Proposal đọc `?id=vihat`, `?id=vgs`, hoặc `?id=vcc`. |
 | `case-study.html` & `js/case-study.js` | Trang chi tiết Case Study 7 chương đọc `?id=<id>` (`sentia-edu`, `vgs-digital-marketing`, `vcc-agricultural-export`, `b2b-steel-triumph`, `customer-acquisition-b2b`). |
 | `css/styles.css` | Design tokens Light/Dark, `.font-youthful` (`Quicksand`), scroll reveal, modal, **Hero Orbit animations**. |
@@ -46,8 +46,12 @@ Hướng dẫn chuẩn dành cho các AI coding agents (**Muse**, **Antigravity 
    - Hiện có 11 icon chia đều: vòng trong 5 node cách `72°` (`0, 72, 144, 216, 288`), xoay `12s` CW; vòng ngoài 6 node cách `60°` từ `30°` (`30, 90, 150, 210, 270, 330`), xoay `18s` CCW.
    - Giữ `translate(-50%, -50%)` + `width: max-content; height: max-content` trên `.orbit-node-pos-*`, chỉ xoay thuần trên `.orbit-counter-*`, và **luôn giữ `animation-play-state: running !important`** (không bao giờ dừng khi rê chuột vào).
 6. **Logo Đối tác (`js/data.js` → `socialProof.brands`):** Mặc định render trên nền trắng. Nếu thêm logo chữ trắng/sáng màu, thêm `darkBg: true` vào object logo đó (ví dụ `TBS Land` đang dùng `darkBg: true` trên nền `#1B1745`).
+7. **Sự kiện & Hội thảo (`#eventsList` + `#eventModal`):**
+   - Khối `#social-proof` hiển thị danh sách sự kiện với ảnh bìa cao (`aspect-[16/10]`), mặc định **chỉ hiện 4 sự kiện gần nhất** (sắp theo `date` giảm dần) và có nút **"Xem thêm / Thu gọn"** cho các sự kiện còn lại.
+   - Bấm vào thẻ sự kiện sẽ mở popup `#eventModal` gồm slider nhiều ảnh (nếu có `images: [...]`, fallback về `[image]`) và thông tin có cấu trúc (`title`, `time`, `location`, `role`, `overview`, `highlights`). Có thể thêm `coverClass: 'object-cover object-top'` cho poster dọc.
 
 ### Tuyệt đối không làm (DON'T)
+- **KHÔNG thêm lại mục `#fieldPhotosGrid` ("Hình ảnh thực tế tại sự kiện")** tách rời bên dưới danh sách sự kiện.
 - **KHÔNG thêm nút tải hoặc in PDF** (`.print-cv-btn`, `#printSolBtn`, `#printCsBtn`, `window.print()`) ở bất kỳ trang nào.
 - **KHÔNG thêm nút Zalo / Gọi nổi** ở góc màn hình (`#floatingCta`).
 - **KHÔNG thêm nhãn `Khối 02 ·` – `Khối 06 ·`** (hoặc `Block 02` – `Block 06`) vào tiêu đề các section, và **KHÔNG thêm lại dòng `Chốt Liên hệ Tức thì`** ở `#contact`.

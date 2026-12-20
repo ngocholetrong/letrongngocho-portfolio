@@ -367,7 +367,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="max-w-2xl mb-8">
           <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-cyan-400 mb-2" data-i18n="proof_kicker">Các đối tác của tôi</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="proof_title">Đơn vị Đồng hành &amp; Hình ảnh Thực tế</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="proof_title">Đơn vị Đồng hành &amp; Sự kiện B2B</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-2" data-i18n="proof_subtitle"></p>
         </div>
 
@@ -377,19 +377,13 @@
         <!-- Events & B2B Seminars Timeline -->
         <div class="mt-10">
           <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="proof_events_title">Sự kiện và Hội thảo đã tham gia</h3>
-          <div id="eventsList" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
-        </div>
-
-        <!-- Field & Event Photos -->
-        <div class="mt-10">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
-            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="proof_photos_title">Thông tin liên quan &amp; hội thảo B2B</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 no-print">
-              <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-cyan-500" aria-hidden="true"></i>
-              <span data-i18n="proof_zoom_hint">Nhấn vào ảnh để xem rõ hơn</span>
-            </p>
+          <div id="eventsList" class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6"></div>
+          <div id="eventsToggleWrap" class="mt-6 flex justify-center no-print">
+            <button id="toggleEventsBtn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#0D1424] hover:bg-slate-200/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 transition-colors cursor-pointer">
+              <span id="toggleEventsLabel">Xem thêm sự kiện</span>
+              <i id="toggleEventsIcon" data-lucide="chevron-down" class="w-4 h-4 text-sky-600 dark:text-cyan-400" aria-hidden="true"></i>
+            </button>
           </div>
-          <div id="fieldPhotosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4"></div>
         </div>
 
         <!-- Optional Testimonials (auto-hidden when empty in js/data.js) -->
@@ -462,20 +456,32 @@
     </div>
   </footer>
 
-  <!-- Gallery Lightbox Modal -->
-  <div id="lightboxModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="modal-panel relative max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
-      <button id="closeLightboxBtn" type="button" class="absolute top-3 right-3 z-10 p-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-white border border-slate-700 transition-colors cursor-pointer" aria-label="Close lightbox">
+  <!-- Event Detail Popup Modal (Multi-Image Slider + Metadata) -->
+  <div id="eventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="modal-panel relative max-w-4xl w-full max-h-[92vh] overflow-y-auto bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl">
+      <button id="closeEventModalBtn" type="button" class="absolute top-3 right-3 z-20 p-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-white border border-slate-700 transition-colors cursor-pointer" aria-label="Close event modal">
         <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
       </button>
-      <div class="bg-slate-950 flex items-center justify-center max-h-[75vh] overflow-hidden">
-        <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
+
+      <!-- Multi-Image Carousel Stage -->
+      <div id="eventSliderStage" class="relative bg-slate-950 aspect-[16/9] max-h-[420px] w-full overflow-hidden select-none">
+        <div id="eventSliderTrack" class="flex h-full transition-transform duration-300 ease-out"></div>
+
+        <span id="eventSlideCounter" class="hidden absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-950/80 text-white border border-white/15 text-xs font-bold">1 / 1</span>
+
+        <button id="eventSlidePrev" type="button" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-slate-900 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer" aria-label="Previous image">
+          <i data-lucide="chevron-left" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <button id="eventSlideNext" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-slate-900 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer" aria-label="Next image">
+          <i data-lucide="chevron-right" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
       </div>
-      <div class="p-4 sm:p-5 bg-slate-900 border-t border-slate-800">
-        <span id="lightboxTag" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-500/30 mb-1.5"></span>
-        <h3 id="lightboxTitle" class="text-base sm:text-lg font-bold text-white"></h3>
-        <p id="lightboxCaption" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
-      </div>
+
+      <!-- Thumbnail / Dot Strip (Shown when >1 image) -->
+      <div id="eventSlideThumbs" class="hidden px-4 sm:px-6 py-3 bg-slate-900 border-b border-slate-800 flex items-center gap-2 overflow-x-auto"></div>
+
+      <!-- Structured Event Metadata & Content -->
+      <div id="eventModalBody" class="p-5 sm:p-7 space-y-5"></div>
     </div>
   </div>
 
