@@ -138,7 +138,7 @@ window.PORTFOLIO_DATA = {
       proof_title: 'Đơn vị Đồng hành & Hình ảnh Thực tế',
       proof_subtitle:
         'Các tổ chức, đối tác doanh nghiệp đã trực tiếp công tác, tư vấn giải pháp và triển khai dự án cùng đội ngũ.',
-      proof_photos_title: 'Thông tin liên quan & hội thảo B2B',
+      proof_photos_title: 'Hình ảnh thực tế tại sự kiện',
       proof_events_title: 'Sự kiện và Hội thảo đã tham gia',
       proof_zoom_hint: 'Nhấn vào ảnh để xem rõ hơn',
       proof_testimonials_title: 'Nhận xét Từ Đối tác & Khách hàng',
@@ -177,6 +177,17 @@ window.PORTFOLIO_DATA = {
       cs_takeaways: '07 · Kinh nghiệm rút ra (Key Takeaways)',
       cs_workflow: 'Kiến trúc & Luồng xử lý',
       cs_scope_label: 'Ghi chú phạm vi:',
+      ev_back: 'Quay lại Portfolio',
+      ev_overview: 'Tổng quan sự kiện',
+      ev_role: 'Vai trò của anh Hồ',
+      ev_highlights: 'Điểm nổi bật',
+      ev_facts: 'Thông tin sự kiện',
+      ev_source: 'Xem nguồn gốc sự kiện',
+      ev_prev: 'Sự kiện trước',
+      ev_next: 'Sự kiện sau',
+      ev_cta_title: 'Muốn trao đổi về giải pháp cho doanh nghiệp của bạn?',
+      ev_cta_btn: 'Nhắn Zalo ngay',
+      ev_cta_contact: 'Xem thông tin liên hệ',
       cs_cta_title: 'Bạn đang có bài toán tương tự cho doanh nghiệp?',
       cs_cta_btn: 'Nhắn Zalo trao đổi ngay',
       cs_cta_contact: 'Xem kênh liên hệ',
@@ -254,7 +265,7 @@ window.PORTFOLIO_DATA = {
       proof_title: 'Organizations & Real-World Field Presence',
       proof_subtitle:
         'Companies and public engagements where I have directly led sales, solution consulting, and commercial partnerships.',
-      proof_photos_title: 'Related Highlights & B2B Seminars',
+      proof_photos_title: 'Field Photos from Events',
       proof_events_title: 'Events and B2B Seminars Attended',
       proof_zoom_hint: 'Click any photo to enlarge',
       proof_testimonials_title: 'Partner & Client Testimonials',
@@ -293,6 +304,17 @@ window.PORTFOLIO_DATA = {
       cs_takeaways: '07 · Key Takeaways',
       cs_workflow: 'Architecture & Workflow',
       cs_scope_label: 'Scope Note:',
+      ev_back: 'Back to Portfolio',
+      ev_overview: 'Event Overview',
+      ev_role: "Ho's Role",
+      ev_highlights: 'Highlights',
+      ev_facts: 'Event Details',
+      ev_source: 'View event source',
+      ev_prev: 'Previous event',
+      ev_next: 'Next event',
+      ev_cta_title: 'Want to discuss a solution for your business?',
+      ev_cta_btn: 'Message on Zalo',
+      ev_cta_contact: 'View contact info',
       cs_cta_title: 'Facing a similar challenge in your business?',
       cs_cta_btn: 'Message on Zalo Now',
       cs_cta_contact: 'All Contact Channels',
@@ -1450,171 +1472,353 @@ window.PORTFOLIO_DATA = {
       {
         id: 'evt-vdca-2026',
         date: '2026-12-17',
-        link: 'https://www.facebook.com/profile.php?id=100083185818172',
+        image: 'https://w.ladicdn.com/5fa25c83e93b1c29f89c6278/banner-vdca-26-20261115081623-5te6h.jpeg',
+        link: 'https://svdca.org.vn/vdca-conference-2026/',
         vi: {
           tag: 'VDCA · AI-First Vietnam',
           title: 'VDCA Conference 2026',
           caption: 'Việt Nam trong kỷ nguyên AI, từ chuyển đổi số đến tăng trưởng thông minh. ViHAT Solutions tham gia gian hàng.',
-          meta: '17/12/2026 · 08:30-16:00 · Kim Đô Royal Hotel, 133 Nguyễn Huệ, TP.HCM'
+          meta: '17/12/2026 · 08:30-16:00 · Kim Đô Royal Hotel, 133 Nguyễn Huệ, TP.HCM',
+          role: 'ViHAT Solutions tham gia gian hàng, kết nối doanh nghiệp',
+          overview: 'Hội nghị AI-First Vietnam 2026 do VDCA tổ chức, với 9 keytalk và 2 executive panel. Phiên sáng bàn về AI-First Economy, phiên chiều về AI-Driven Business Growth, cùng tiệc trưa networking và triển lãm.',
+          highlights: [
+            'Phiên sáng AI-First Economy, từ chính sách, nguồn lực đến mô hình doanh nghiệp AI-First',
+            'Phiên chiều AI-Driven Business Growth, tăng trưởng doanh nghiệp trong kỷ nguyên AI',
+            '3 chủ đề chiều: AI-Powered Enterprise, AI-Driven Marketing, AI-Powered Revenue Engine',
+            'Executive Panel AI-First Vietnam 2030, từ chính sách đến thực tiễn',
+            'VIP Networking Lunch, Business Networking và tham quan triển lãm',
+            'ViHAT Solutions tham gia gian hàng, mời doanh nghiệp ghé thăm và trao đổi'
+          ]
         },
         en: {
           tag: 'VDCA · AI-First Vietnam',
           title: 'VDCA Conference 2026',
           caption: 'AI-First Vietnam, from digital transformation to intelligent growth. ViHAT Solutions joined with a booth.',
-          meta: '17 Dec 2026 · 08:30-16:00 · Kim Do Royal Hotel, 133 Nguyen Hue, Ho Chi Minh City'
+          meta: '17 Dec 2026 · 08:30-16:00 · Kim Do Royal Hotel, 133 Nguyen Hue, Ho Chi Minh City',
+          role: 'ViHAT Solutions joined with a booth, connecting with businesses',
+          overview: 'The AI-First Vietnam 2026 conference by VDCA, with 9 keytalks and 2 executive panels. The morning session covered the AI-First Economy, the afternoon session covered AI-Driven Business Growth, plus a networking lunch and exhibition.',
+          highlights: [
+            'Morning session, AI-First Economy, from policy and resources to AI-First business models',
+            'Afternoon session, AI-Driven Business Growth, growing businesses in the AI era',
+            'Three afternoon themes: AI-Powered Enterprise, AI-Driven Marketing, AI-Powered Revenue Engine',
+            'Executive Panel, AI-First Vietnam 2030, from policy to practice',
+            'VIP Networking Lunch, business networking and exhibition visits',
+            'ViHAT Solutions joined with a booth, inviting businesses to visit and talk'
+          ]
         }
       },
       {
         id: 'evt-ciie-2026',
         date: '2026-11-05',
+        image: 'https://english.shanghai.gov.cn/cmsres/e2/e28afdcad18440f5b16d84927f91064a/42005315f677acb82f1654e1a8464ba0.jpg',
         link: 'https://www.ciie.org/',
         vi: {
           tag: 'CIIE · Thượng Hải',
           title: 'CIIE 2026',
           caption: 'Hội chợ Nhập khẩu Quốc tế Trung Quốc lần 9. Kết nối nhà mua hàng B2B toàn cầu, tìm hiểu thị trường xuất khẩu.',
-          meta: '05-10/11/2026 · National Exhibition and Convention Center, Thượng Hải'
+          meta: '05-10/11/2026 · National Exhibition and Convention Center, Thượng Hải',
+          role: 'Tham gia tìm hiểu thị trường xuất khẩu, kết nối nhà mua hàng B2B',
+          overview: 'Hội chợ Nhập khẩu Quốc tế Trung Quốc lần 9 tại Trung tâm Triển lãm Quốc gia Thượng Hải. Khách tham quan chuyên ngành từ 06-10/11/2026, quy tụ nhà mua hàng B2B toàn cầu.',
+          highlights: [
+            'Hội chợ lần 9, 05-10/11/2026, NECC Thượng Hải, 333 Songze Avenue',
+            'Quy tụ nhà mua hàng B2B toàn cầu, cơ hội xuất khẩu cho doanh nghiệp Việt',
+            'Tìm hiểu xu hướng tiêu dùng và kênh phân phối tại thị trường Trung Quốc',
+            'Gắn với hệ sinh thái VCC, kho lạnh và chuỗi cung ứng xuất khẩu'
+          ]
         },
         en: {
           tag: 'CIIE · Shanghai',
           title: 'CIIE 2026',
           caption: 'The 9th China International Import Expo. Connecting with global B2B buyers and exploring export markets.',
-          meta: '5-10 Nov 2026 · National Exhibition and Convention Center, Shanghai'
+          meta: '5-10 Nov 2026 · National Exhibition and Convention Center, Shanghai',
+          role: 'Joined to explore export markets and connect with global B2B buyers',
+          overview: 'The 9th China International Import Expo at the National Exhibition and Convention Center in Shanghai. Professional visitors from 6-10 Nov 2026, gathering global B2B buyers.',
+          highlights: [
+            'The 9th expo, 5-10 Nov 2026, NECC Shanghai, 333 Songze Avenue',
+            'Global B2B buyers gathered, export opportunities for Vietnamese businesses',
+            'Exploring consumer trends and distribution channels in the Chinese market',
+            'Connected to the VCC ecosystem, cold chain and export supply chains'
+          ]
         }
       },
       {
         id: 'evt-goz-2026',
         date: '2026-07-24',
+        image: 'https://growthonzalo.com/assets/og-cover-goz.jpg',
         link: 'https://growthonzalo.com/?ref=LETRONGN9215',
         vi: {
           tag: 'ViHAT Solutions · GOZ 2026',
           title: 'Growth on Zalo 2026',
           caption: 'Master Key, kích hoạt tăng trưởng toàn diện trên Zalo. Đội ngũ ViHAT Solutions và eSMS tham gia cùng ban tổ chức và đối tác.',
-          meta: '24/07/2026 · Capella Parkview, TP.HCM'
+          meta: '24/07/2026 · Capella Parkview, TP.HCM',
+          role: 'Đội ngũ ViHAT Solutions và eSMS, đồng hành cùng ban tổ chức',
+          overview: 'Growth on Zalo 2026 với chủ đề Master Key, kích hoạt tăng trưởng toàn diện trên Zalo. Sự kiện do ViHAT Solutions tổ chức và triển khai, Zalo Business Solutions đồng hành, diễn ra 08:30-17:15 tại Capella Parkview.',
+          highlights: [
+            '8 trụ cột tăng trưởng và 12+ nền tảng công nghệ trong hệ sinh thái Zalo',
+            'Đối thoại trực tiếp cùng đại diện Zalo về định hướng nền tảng và ứng dụng cho doanh nghiệp',
+            'Case study doanh nghiệp ứng dụng Zalo thành công và live demo công nghệ trên Zalo',
+            'Panel Talk phiên sáng và chiều, thu hút lead và tự động hóa chuyển đổi',
+            'Khu vực tư vấn 1:1 cho khách VIP, networking và teabreak',
+            'Diễn giả: Đinh Thái Hà, Trang Nguyễn (Zalo Business Solutions), Cai Ngọc Luân và 12 chuyên gia'
+          ]
         },
         en: {
           tag: 'ViHAT Solutions · GOZ 2026',
           title: 'Growth on Zalo 2026',
           caption: 'Master Key, unlocking full growth on Zalo. The ViHAT Solutions and eSMS team joined organizers and partners.',
-          meta: '24 Jul 2026 · Capella Parkview, Ho Chi Minh City'
+          meta: '24 Jul 2026 · Capella Parkview, Ho Chi Minh City',
+          role: 'ViHAT Solutions and eSMS team, alongside the organizers',
+          overview: 'Growth on Zalo 2026, themed Master Key, unlocking full growth on Zalo. Organized and delivered by ViHAT Solutions, with Zalo Business Solutions, 08:30-17:15 at Capella Parkview.',
+          highlights: [
+            '8 growth pillars and 12+ technology platforms in the Zalo ecosystem',
+            'Direct dialogue with Zalo representatives on platform direction and business applications',
+            'Case studies of businesses succeeding on Zalo, plus live technology demos',
+            'Morning and afternoon Panel Talks, on lead generation and conversion automation',
+            '1:1 consulting area for VIP guests, networking and tea breaks',
+            'Speakers: Dinh Thai Ha, Trang Nguyen (Zalo Business Solutions), Cai Ngoc Luan and 12 experts'
+          ]
         }
       },
       {
         id: 'evt-zalo-oa-2026',
         date: '2026-01-15',
+        image: 'https://w.ladicdn.com/622f18c9fe570c002c648a8b/vhts-20250817171827-ezkmm.png',
         link: 'https://vihatsolutions.com/cap-nhat-chinh-sach-zalo-oa-2026/',
         vi: {
           tag: 'ViHAT Solutions · Webinar',
           title: 'Webinar Cập nhật chính sách Zalo OA 2026',
           caption: 'Cập nhật toàn diện chính sách mới nhất từ Zalo, giúp doanh nghiệp xây dựng chiến lược kinh doanh cho năm 2026.',
-          meta: '15/01/2026 · 09:00-12:00 · Live Zoom'
+          meta: '15/01/2026 · 09:00-12:00 · Live Zoom',
+          role: 'Tham gia cùng đội ngũ ViHAT Solutions',
+          overview: 'Webinar miễn phí duy nhất của ViHAT Solutions, cập nhật toàn diện chính sách mới nhất từ Zalo, kết hợp giải pháp thích nghi thực tế để doanh nghiệp xây dựng chiến lược kinh doanh đột phá cho năm 2026.',
+          highlights: [
+            'Cập nhật toàn diện chính sách mới nhất từ Zalo',
+            'Chuẩn hóa quy trình gửi tin và chăm sóc khách hàng, tránh rủi ro bị hạn chế',
+            'Chinh phục khách hàng với quy trình CSKH hoàn toàn tự động bằng Zalo OA',
+            'Miễn phí 100%, Live Zoom 09:00-12:00 ngày 15/01/2026'
+          ]
         },
         en: {
           tag: 'ViHAT Solutions · Webinar',
           title: 'Webinar: Zalo OA Policy Update 2026',
           caption: 'A full update on the latest Zalo policies, helping businesses build their 2026 strategy.',
-          meta: '15 Jan 2026 · 09:00-12:00 · Live on Zoom'
+          meta: '15 Jan 2026 · 09:00-12:00 · Live on Zoom',
+          role: 'Joined with the ViHAT Solutions team',
+          overview: 'A free webinar by ViHAT Solutions, a full update on the latest Zalo policies, with practical adaptation solutions to help businesses build a breakthrough 2026 strategy.',
+          highlights: [
+            'A full update on the latest Zalo policies',
+            'Standardizing messaging and customer care workflows, avoiding restriction risks',
+            'Winning customers with a fully automated Zalo OA customer care process',
+            '100% free, live on Zoom 09:00-12:00 on 15 Jan 2026'
+          ]
         }
       },
       {
         id: 'evt-vltech-2025',
         date: '2025-11-29',
+        image: 'https://vluwebmedia.s3.ap-southeast-1.amazonaws.com/vlu_Sinh_vien_kham_pha_hang_ngan_co_hoi_viec_lam_khoi_nganh_cong_nghe_ky_thuat_tai_VL_Tech_Career_Day_2025_b_f6ac274104.jpg',
         link: 'https://www.facebook.com/truongdaihocvanlang/posts/-vltech-career-day-2025-h%C6%A1n-40-doanh-nghi%E1%BB%87p-h%C3%A0ng-ng%C3%A0n-c%C6%A1-h%E1%BB%99i-vi%E1%BB%87c-l%C3%A0m-cho-sinh-v/887022247174307/',
         vi: {
           tag: 'Đại học Văn Lang',
           title: 'VLTECH Career Day 2025',
           caption: 'Ngày hội việc làm khối Công nghệ và Kỹ thuật, hơn 40 doanh nghiệp, hàng ngàn cơ hội việc làm cho sinh viên. ViHAT Solutions tham gia.',
-          meta: '29/11/2025 · 07:00-17:30 · Đại học Văn Lang, TP.HCM'
+          meta: '29/11/2025 · 07:00-17:30 · Đại học Văn Lang, TP.HCM',
+          role: 'ViHAT Solutions tham gia tuyển dụng và kết nối sinh viên',
+          overview: 'Ngày hội việc làm VLTECH Career Day 2025 tại Đại học Văn Lang, dành cho sinh viên khối Công nghệ và Kỹ thuật. Hơn 40 doanh nghiệp tham gia, hàng ngàn cơ hội việc làm, diễn ra tại Sảnh Tòa A và Hội trường Trịnh Công Sơn.',
+          highlights: [
+            'Hơn 40 doanh nghiệp công nghệ và kỹ thuật, hàng ngàn cơ hội việc làm',
+            'Sảnh Tòa A và Hội trường Trịnh Công Sơn, cơ sở chính Đại học Văn Lang',
+            'Kết nối sinh viên khối Công nghệ, Kỹ thuật với doanh nghiệp',
+            'ViHAT Solutions giới thiệu môi trường làm việc và cơ hội nghề nghiệp'
+          ]
         },
         en: {
           tag: 'Van Lang University',
           title: 'VLTECH Career Day 2025',
           caption: 'A career fair for Technology and Engineering students, with 40+ companies and thousands of job opportunities. ViHAT Solutions joined.',
-          meta: '29 Nov 2025 · 07:00-17:30 · Van Lang University, Ho Chi Minh City'
+          meta: '29 Nov 2025 · 07:00-17:30 · Van Lang University, Ho Chi Minh City',
+          role: 'ViHAT Solutions joined for recruitment and student networking',
+          overview: 'VLTECH Career Day 2025 at Van Lang University, for Technology and Engineering students. Over 40 companies joined, with thousands of job opportunities, at Hall A and Trinh Cong Son Hall.',
+          highlights: [
+            'Over 40 technology and engineering companies, thousands of job opportunities',
+            'Hall A and Trinh Cong Son Hall, Van Lang University main campus',
+            'Connecting Technology and Engineering students with employers',
+            'ViHAT Solutions introduced its workplace and career opportunities'
+          ]
         }
       },
       {
         id: 'evt-zalo-qa-2025',
         date: '2025-10-09',
+        image: 'https://w.ladicdn.com/622f18c9fe570c002c648a8b/1920x1080-20251001050803-snq0b.jpg',
         link: 'https://vihatsolutions.com/giai-dap-cau-hoi-zalo/',
         vi: {
           tag: 'ViHAT Solutions x ZAFAGO · Webinar',
           title: 'Webinar Hỏi đáp kinh doanh trên Zalo',
           caption: 'Hỏi đáp tất tần tật về kinh doanh trên Zalo. Anh diễn giả 20:00-20:15 về Zalo ZNS, cầu nối thông minh giữa doanh nghiệp và khách hàng.',
-          meta: '09/10/2025 · 19:30 · Trực tuyến'
+          meta: '09/10/2025 · 19:30 · Trực tuyến',
+          role: 'Diễn giả 20:00-20:15, chủ đề Zalo ZNS',
+          overview: 'Webinar ViHAT Solutions x ZAFAGO, hỏi đáp tất tần tật về kinh doanh trên Zalo. Zalo có 75+ triệu người dùng hoạt động mỗi tháng, tỷ lệ mở tin nhắn trên 90%. Anh Hồ diễn giả 20:00-20:15 về Zalo ZNS.',
+          highlights: [
+            'Anh Hồ diễn giả 20:00-20:15, Zalo ZNS, cầu nối thông minh giữa doanh nghiệp và khách hàng',
+            'Đinh Thái Hà: bí quyết biến Zalo OA thành cỗ máy chăm sóc khách hàng',
+            'Đỗ Thị Thảo Ngân: Mini App, giữ trọn lợi nhuận và nuôi dưỡng khách hàng',
+            'Huỳnh Đức Duy (ZAFAGO): giải mã Zalo Ads, chiến lược và vận hành hiệu quả',
+            'Q&A 1:1 21:00-21:45, giải đáp trực tiếp theo nhu cầu riêng của doanh nghiệp',
+            'Tài liệu triển khai gửi sau buổi webinar cho doanh nghiệp tham dự'
+          ]
         },
         en: {
           tag: 'ViHAT Solutions x ZAFAGO · Webinar',
           title: 'Webinar: Doing Business on Zalo, Q&A',
           caption: 'A full Q&A on doing business on Zalo. Ho spoke 20:00-20:15 on Zalo ZNS, the smart bridge between businesses and customers.',
-          meta: '9 Oct 2025 · 19:30 · Online'
+          meta: '9 Oct 2025 · 19:30 · Online',
+          role: 'Speaker 20:00-20:15, on Zalo ZNS',
+          overview: 'A ViHAT Solutions x ZAFAGO webinar, a full Q&A on doing business on Zalo. Zalo has 75+ million monthly active users, with message open rates above 90%. Ho spoke 20:00-20:15 on Zalo ZNS.',
+          highlights: [
+            'Ho spoke 20:00-20:15 on Zalo ZNS, the smart bridge between businesses and customers',
+            'Dinh Thai Ha: turning Zalo OA into a customer care machine',
+            'Do Thi Thao Ngan: Mini App, keeping full profit and nurturing customers',
+            'Huynh Duc Duy (ZAFAGO): decoding Zalo Ads, strategy and effective operations',
+            '1:1 Q&A 21:00-21:45, answering each business directly',
+            'Implementation materials sent after the webinar to attending businesses'
+          ]
         }
       },
       {
         id: 'evt-dsc-day-2025',
         date: '2025-09-11',
+        image: 'https://sepay.vn/blog/wp-content/uploads/2026/08/dsc-1204.jpg',
         link: 'https://znews.vn/su-kien-dsc-day-2025-goc-nhin-moi-ve-xu-huong-marketing-da-kenh-post1591614.html',
         vi: {
           tag: '2D Digital x ViHAT Solutions',
           title: 'DSC Day 2025',
           caption: 'Unlock tăng trưởng đa kênh, gần 300 khách tham dự, gần 30 nhà tài trợ và đối tác. ViHAT Solutions đồng tổ chức cùng 2D Digital.',
-          meta: '11/09/2025 · Tòa nhà MobiFone, TP.HCM'
+          meta: '11/09/2025 · Tòa nhà MobiFone, TP.HCM',
+          role: 'ViHAT Solutions đồng tổ chức cùng 2D Digital',
+          overview: 'DSC Day 2025, sự kiện đầu tiên với chủ đề Unlock tăng trưởng đa kênh, góc nhìn mới về xu hướng marketing đa kênh. Gần 300 khách tham dự, gần 30 nhà tài trợ và đối tác, tại tòa nhà MobiFone, TP.HCM.',
+          highlights: [
+            'Gần 300 khách tham dự, gần 30 nhà tài trợ và đối tác, lần đầu tổ chức',
+            'Chủ đề Unlock tăng trưởng đa kênh, góc nhìn mới về marketing đa kênh',
+            'Đinh Thái Hà, CEO ViHAT Group, chia sẻ tối ưu CSKH qua Zalo OA 5 sao và tự động hóa',
+            'Kết nối cộng đồng Digital Marketing, thương mại điện tử và công nghệ'
+          ]
         },
         en: {
           tag: '2D Digital x ViHAT Solutions',
           title: 'DSC Day 2025',
           caption: 'Unlocking multi-channel growth, with nearly 300 attendees and nearly 30 sponsors and partners. ViHAT Solutions co-organized with 2D Digital.',
-          meta: '11 Sep 2025 · MobiFone Building, Ho Chi Minh City'
+          meta: '11 Sep 2025 · MobiFone Building, Ho Chi Minh City',
+          role: 'ViHAT Solutions co-organized with 2D Digital',
+          overview: 'DSC Day 2025, the first edition, themed Unlock multi-channel growth, a fresh look at multi-channel marketing trends. Nearly 300 attendees, nearly 30 sponsors and partners, at the MobiFone Building in Ho Chi Minh City.',
+          highlights: [
+            'Nearly 300 attendees, nearly 30 sponsors and partners, first edition',
+            'Theme: Unlock multi-channel growth, a fresh look at multi-channel marketing',
+            'Dinh Thai Ha, CEO of ViHAT Group, shared optimizing customer care via 5-star Zalo OA and automation',
+            'Connecting the Digital Marketing, e-commerce and technology community'
+          ]
         }
       },
       {
         id: 'evt-vietfish-2025',
         date: '2025-08-20',
+        image: 'assets/event-vietfish-2025.jpg',
         link: '',
         vi: {
           tag: 'Viet ColdChain · VCC',
           title: 'Vietfish 2025, Thư mời tham quan Kho lạnh dịch vụ',
           caption: 'Viet ColdChain giới thiệu kho lạnh dịch vụ, kho lạnh hàng đầu Việt Nam, tại hội chợ Vietfish.',
-          meta: '20-22/08/2025 · SECC, 799 Nguyễn Văn Linh, Q7 · Gian hàng 1602-1702'
+          meta: '20-22/08/2025 · SECC, 799 Nguyễn Văn Linh, Q7 · Gian hàng 1602-1702',
+          role: 'Viet ColdChain giới thiệu kho lạnh dịch vụ tại gian hàng',
+          overview: 'Vietfish 2025 tại SECC, 799 Nguyễn Văn Linh, Q7. Viet ColdChain mời tham quan kho lạnh dịch vụ tại gian hàng 1602-1702, hotline 0968 508 816.',
+          highlights: [
+            'Hội chợ Vietfish, SECC 799 Nguyễn Văn Linh, Q7, 20-22/08/2025',
+            'Gian hàng VCC 1602-1702, giới thiệu kho lạnh dịch vụ',
+            'Kho lạnh hàng đầu Việt Nam, chuỗi cung ứng lạnh cho thủy sản xuất khẩu',
+            'Kết nối doanh nghiệp thủy sản, nhà mua hàng và đối tác logistics lạnh'
+          ]
         },
         en: {
           tag: 'Viet ColdChain · VCC',
           title: 'Vietfish 2025, Cold Storage Service Tour Invitation',
           caption: 'Viet ColdChain presented its cold storage service at Vietfish.',
-          meta: '20-22 Aug 2025 · SECC, 799 Nguyen Van Linh, District 7 · Booth 1602-1702'
+          meta: '20-22 Aug 2025 · SECC, 799 Nguyen Van Linh, District 7 · Booth 1602-1702',
+          role: 'Viet ColdChain presented its cold storage service at the booth',
+          overview: 'Vietfish 2025 at SECC, 799 Nguyen Van Linh, District 7. Viet ColdChain invited visitors to tour its cold storage service at booth 1602-1702, hotline 0968 508 816.',
+          highlights: [
+            'Vietfish expo, SECC 799 Nguyen Van Linh, District 7, 20-22 Aug 2025',
+            'VCC booth 1602-1702, presenting the cold storage service',
+            'A leading cold storage provider in Vietnam, cold supply chains for seafood exports',
+            'Connecting seafood businesses, buyers and cold logistics partners'
+          ]
         }
       },
       {
         id: 'evt-alibaba-2025',
         date: '2025-03-13',
+        image: 'assets/event-alibaba-2025.jpg',
         link: '',
         vi: {
           tag: 'Alibaba.com',
           title: 'Hội thảo chuyên đề Alibaba.com',
           caption: 'Giải pháp xuất khẩu thông minh trong kỷ nguyên đổi số. Diễn giả Ms. Nguyễn Như Quỳnh, chuyên gia Marketing xuất khẩu.',
-          meta: '13/03/2025 · 14:00-16:00 · Văn phòng Alibaba.com, Tầng 19 Saigon Centre, 67 Lê Lợi, Q1'
+          meta: '13/03/2025 · 14:00-16:00 · Văn phòng Alibaba.com, Tầng 19 Saigon Centre, 67 Lê Lợi, Q1',
+          role: 'Tham gia hội thảo, kết nối xuất khẩu qua Alibaba.com',
+          overview: 'Hội thảo chuyên đề Alibaba.com với chủ đề Giải pháp xuất khẩu thông minh trong kỷ nguyên đổi số, 14:00-16:00 tại văn phòng Alibaba.com, Tầng 19 Saigon Centre, 67 Lê Lợi, Q1. Diễn giả Ms. Nguyễn Như Quỳnh, chuyên gia Marketing xuất khẩu.',
+          highlights: [
+            'Giải pháp xuất khẩu thông minh trong kỷ nguyên đổi số',
+            'Diễn giả Ms. Nguyễn Như Quỳnh, chuyên gia Marketing xuất khẩu, Công ty TNHH SX&TM Trang Sức PNJ',
+            '6 năm kinh doanh quốc tế, 5 năm Marketing quốc tế, 10 năm vận hành tài chính kế toán GGS',
+            'Kinh nghiệm diễn giả: mở rộng thị trường xuất khẩu từ 2 lên 13 quốc gia, 4 châu lục'
+          ]
         },
         en: {
           tag: 'Alibaba.com',
           title: 'Alibaba.com Seminar',
           caption: 'Smart export solutions in the digital era. Speaker Ms. Nguyen Nhu Quynh, export marketing specialist.',
-          meta: '13 Mar 2025 · 14:00-16:00 · Alibaba.com Office, 19th Floor, Saigon Centre, 67 Le Loi, District 1'
+          meta: '13 Mar 2025 · 14:00-16:00 · Alibaba.com Office, 19th Floor, Saigon Centre, 67 Le Loi, District 1',
+          role: 'Joined the seminar, connecting exports via Alibaba.com',
+          overview: 'An Alibaba.com seminar on smart export solutions in the digital era, 14:00-16:00 at the Alibaba.com office, 19th Floor, Saigon Centre, 67 Le Loi, District 1. Speaker Ms. Nguyen Nhu Quynh, export marketing specialist.',
+          highlights: [
+            'Smart export solutions in the digital era',
+            'Speaker Ms. Nguyen Nhu Quynh, export marketing specialist, PNJ Jewelry Manufacturing and Trading',
+            '6 years in international business, 5 years in international marketing, 10 years running GGS finance and accounting',
+            'Speaker experience: expanding export markets from 2 to 13 countries across 4 continents'
+          ]
         }
       },
       {
         id: 'evt-vietnam-pavilion',
         date: '2024-12-13',
+        image: 'https://doanhnghiephoinhap.vn/stores/news_dataimages/2024/122024/13/17/z6126735354683-753c3fc7e41c9f766fc3c349c12839ce20241213171111.jpg',
         link: 'https://event.vietrade.gov.vn/vietnampavilion-phase2launching',
         vi: {
           tag: 'Vietrade x Alibaba.com',
           title: 'Hội Nghị Xúc Tiến Xuất Khẩu Trực Tuyến, Vietnam Pavilion 2025-2026',
           caption: 'Công bố bộ tiêu chí tuyển chọn doanh nghiệp tiêu biểu Gian hàng Quốc gia Việt Nam giai đoạn 2025-2026.',
-          meta: '13/12/2024 · 13:30-17:00 · TP.HCM'
+          meta: '13/12/2024 · 13:30-17:00 · TP.HCM',
+          role: 'Tham gia cùng cộng đồng xuất khẩu, Vietrade x Alibaba.com',
+          overview: 'Hội nghị Xúc tiến Xuất khẩu Trực tuyến Thường niên, công bố bộ tiêu chí tuyển chọn doanh nghiệp tiêu biểu Gian hàng Quốc gia Việt Nam trên Alibaba.com giai đoạn 2025-2026, 13:30-17:00 tại TP.HCM.',
+          highlights: [
+            'Công bố bộ tiêu chí tuyển chọn doanh nghiệp tiêu biểu Gian hàng Quốc gia Việt Nam 2025-2026',
+            'Diễn giả: Vũ Bá Phú, Cục trưởng Cục Xúc tiến Thương mại, Bộ Công Thương',
+            'Diễn giả: Young Liu, Giám đốc Quốc gia Alibaba.com Việt Nam',
+            'Hỗ trợ doanh nghiệp Việt lên sàn Alibaba.com, mở rộng thị trường xuất khẩu'
+          ]
         },
         en: {
           tag: 'Vietrade x Alibaba.com',
           title: 'Online Export Promotion Conference, Vietnam Pavilion 2025-2026',
           caption: 'Announcing the selection criteria for outstanding Vietnamese businesses in the Vietnam National Pavilion 2025-2026.',
-          meta: '13 Dec 2024 · 13:30-17:00 · Ho Chi Minh City'
+          meta: '13 Dec 2024 · 13:30-17:00 · Ho Chi Minh City',
+          role: 'Joined the export community, Vietrade x Alibaba.com',
+          overview: 'The annual Online Export Promotion Conference, announcing the selection criteria for outstanding Vietnamese businesses in the Vietnam National Pavilion on Alibaba.com for 2025-2026, 13:30-17:00 in Ho Chi Minh City.',
+          highlights: [
+            'Announcing the selection criteria for outstanding Vietnamese businesses in the Vietnam National Pavilion 2025-2026',
+            'Speaker: Vu Ba Phu, Director General of Vietrade, Ministry of Industry and Trade',
+            'Speaker: Young Liu, Country Director of Alibaba.com Vietnam',
+            'Supporting Vietnamese businesses on Alibaba.com, expanding export markets'
+          ]
         }
       }
     ],
