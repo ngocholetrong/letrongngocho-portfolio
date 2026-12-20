@@ -722,14 +722,6 @@
         </div>
       </div>
 
-      ${
-        copy.role
-          ? `<div class="rounded-xl bg-sky-50/70 dark:bg-cyan-950/30 border border-sky-200/70 dark:border-cyan-500/20 px-4 py-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
-               <span class="font-bold text-sky-700 dark:text-cyan-300">${t('ev_role')}:</span> ${copy.role}
-             </div>`
-          : ''
-      }
-
       <div class="space-y-2">
         <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-cyan-400">${t('ev_modal_content')}</h4>
         <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${copy.overview || copy.caption}</p>

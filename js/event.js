@@ -84,9 +84,7 @@
         </section>
 
         <section class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 print-card">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">${t('ev_role')}</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.role}</p>
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-5 mb-2.5">${t('ev_facts')}</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">${t('ev_facts')}</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.meta}</p>
         </section>
       </div>

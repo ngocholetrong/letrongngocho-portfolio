@@ -48,9 +48,10 @@ Hướng dẫn chuẩn dành cho các AI coding agents (**Muse**, **Antigravity 
 6. **Logo Đối tác (`js/data.js` → `socialProof.brands`):** Mặc định render trên nền trắng. Nếu thêm logo chữ trắng/sáng màu, thêm `darkBg: true` vào object logo đó (ví dụ `TBS Land` đang dùng `darkBg: true` trên nền `#1B1745`).
 7. **Sự kiện & Hội thảo (`#eventsList` + `#eventModal`):**
    - Khối `#social-proof` hiển thị danh sách sự kiện với ảnh bìa cao (`aspect-[16/10]`), mặc định **chỉ hiện 4 sự kiện gần nhất** (sắp theo `date` giảm dần) và có nút **"Xem thêm / Thu gọn"** cho các sự kiện còn lại.
-   - Bấm vào thẻ sự kiện sẽ mở popup `#eventModal` gồm slider nhiều ảnh (nếu có `images: [...]`, fallback về `[image]`) và thông tin có cấu trúc (`title`, `time`, `location`, `role`, `overview`, `highlights`). Có thể thêm `coverClass: 'object-cover object-top'` cho poster dọc.
+   - Bấm vào thẻ sự kiện sẽ mở popup `#eventModal` gồm slider nhiều ảnh (nếu có `images: [...]`, fallback về `[image]`) và thông tin có cấu trúc (`title`, `time`, `location`, `overview`, `highlights`). Có thể thêm `coverClass: 'object-cover object-top'` cho poster dọc.
 
 ### Tuyệt đối không làm (DON'T)
+- **KHÔNG hiển thị mục "Vai trò của anh Hồ" (`ev_role`)** trong popup sự kiện `#eventModal` hay trang `event.html`.
 - **KHÔNG thêm lại mục `#fieldPhotosGrid` ("Hình ảnh thực tế tại sự kiện")** tách rời bên dưới danh sách sự kiện.
 - **KHÔNG thêm nút tải hoặc in PDF** (`.print-cv-btn`, `#printSolBtn`, `#printCsBtn`, `window.print()`) ở bất kỳ trang nào.
 - **KHÔNG thêm nút Zalo / Gọi nổi** ở góc màn hình (`#floatingCta`).
