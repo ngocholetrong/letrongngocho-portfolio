@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sự kiện — Lê Trọng Ngọc Hồ (letrongngocho.cv)</title>
+  <meta name="description" content="Chi tiết sự kiện và hội thảo B2B mà Lê Trọng Ngọc Hồ đã tham gia — Zalo, Digital Marketing &amp; Xuất khẩu." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Manrope"', '"Inter"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/event.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060A14] dark:text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950 transition-colors duration-300">
+
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav bg-white/90 dark:bg-[#060A14]/90 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html#social-proof" class="inline-flex items-center gap-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-cyan-400 transition-colors">
+        <img src="assets/hero-avatar-goz.jpg" alt="Lê Trọng Ngọc Hồ" class="w-7 h-7 rounded-full object-cover object-top ring-2 ring-sky-500/40 dark:ring-cyan-400/60 shrink-0" />
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-i18n="ev_back">Quay lại Portfolio</span>
+      </a>
+
+      <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+        <button id="langToggle" type="button" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer no-print" aria-label="Switch language">
+          EN
+        </button>
+        <button id="themeToggle" type="button" aria-pressed="true" class="p-2 rounded-lg text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer no-print" aria-label="Toggle theme">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-20 max-w-5xl mx-auto px-4 sm:px-6">
+    <article id="eventRoot" class="space-y-8">
+      <!-- Rendered by js/event.js -->
+    </article>
+
+    <nav id="eventNav" class="grid sm:grid-cols-2 gap-4 mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 no-print" aria-label="Event pagination">
+      <!-- Rendered by js/event.js -->
+    </nav>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060A14] py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <p>© <span id="yearNow">2026</span> Lê Trọng Ngọc Hồ</p>
+      <p data-i18n="footer_right">Personal Company Profile.</p>
+    </div>
+  </footer>
+</body>
+</html>
