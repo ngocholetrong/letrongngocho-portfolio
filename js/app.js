@@ -436,6 +436,35 @@
         .join('');
     }
 
+    const eventsEl = document.getElementById('eventsList');
+    if (eventsEl) {
+      const events = (DATA.socialProof.events || []).slice().sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+      const linkLabel = currentLang === 'en' ? 'View details' : 'Xem chi tiết';
+      eventsEl.innerHTML = events
+        .map((item) => {
+          const copy = item[currentLang] || item.vi;
+          const parts = (item.date || '').split('-');
+          const dateLabel = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : item.date;
+          const body = `
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <span class="shrink-0 w-fit rounded-lg bg-sky-600/10 dark:bg-cyan-400/10 text-sky-700 dark:text-cyan-300 border border-sky-200 dark:border-cyan-500/30 px-2.5 py-1 text-xs font-extrabold whitespace-nowrap">${dateLabel}</span>
+              <div class="min-w-0">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-700 dark:text-cyan-200 border border-cyan-400/30 mb-1.5">${copy.tag}</span>
+                <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">${copy.title}</h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${copy.caption}</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${copy.meta}</p>
+                ${item.link ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-sky-600 dark:text-cyan-400 mt-2">${linkLabel} <i data-lucide="arrow-up-right" class="w-3.5 h-3.5" aria-hidden="true"></i></span>` : ''}
+              </div>
+            </div>
+          `;
+          const cls = 'block rounded-2xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 hover:border-sky-400/60 dark:hover:border-cyan-400/50 transition-colors print-card';
+          return item.link
+            ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="${cls}">${body}</a>`
+            : `<div class="${cls}">${body}</div>`;
+        })
+        .join('');
+    }
+
     if (testBlock && testGrid) {
       const items = DATA.socialProof.testimonials || [];
       testBlock.classList.toggle('hidden', items.length === 0);
