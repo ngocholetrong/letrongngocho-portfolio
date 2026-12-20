@@ -22,11 +22,11 @@ Hướng dẫn chuẩn dành cho các AI coding agents (**Muse**, **Antigravity 
 
 | File / Thư mục | Vai trò & Quy tắc chỉnh sửa |
 | :--- | :--- |
-| `js/data.js` | **Single Source of Truth (`window.PORTFOLIO_DATA`)**. Sửa toàn bộ nội dung chữ, song ngữ `i18n.vi`/`i18n.en`, thông tin liên hệ `profile`, `trustBar`, 3 `solutions`, 5 `projects`, `credibility`, `socialProof` (10 logo đối tác + danh sách `events` kèm `images[]`, `time`, `location`, `coverClass`) tại đây. |
-| `index.html` | Trang chủ 6 khối (`#hero`, `#solutions`, `#cases`, `#credibility`, `#social-proof`, `#contact`) + `<footer>` + `#eventModal` (popup sự kiện nhiều ảnh trượt). |
-| `js/app.js` | Controller trang chủ: quản lý `sessionStorage` theme/lang, filter Case Study, render 6 khối từ `js/data.js`, danh sách 4 sự kiện gần nhất + nút Xem thêm, và `#eventModal`. |
+| `js/data.js` | **Single Source of Truth (`window.PORTFOLIO_DATA`)**. Sửa toàn bộ nội dung chữ, song ngữ `i18n.vi`/`i18n.en`, thông tin liên hệ `profile`, `trustBar`, 3 `solutions`, 11 `projects` (7 VGS Digital trích từ *VGS Profile.pdf* + 2 ViHAT + 2 VCC & B2B), `credibility`, `socialProof` (10 logo đối tác + danh sách `events` kèm `images[]`, `time`, `location`, `coverClass`) tại đây. |
+| `index.html` | Trang chủ 6 khối (`#hero`, `#solutions`, `#case-studies`, `#credibility`, `#social-proof`, `#contact`) + `<footer>` + `#eventModal` (popup sự kiện nhiều ảnh trượt). |
+| `js/app.js` | Controller trang chủ: quản lý `sessionStorage` theme/lang, filter & nút Xem thêm Case Study (mặc định 6/11 trên tab Tất cả), render 6 khối từ `js/data.js`, danh sách 4 sự kiện gần nhất + nút Xem thêm, và `#eventModal`. |
 | `solution.html` & `js/solution.js` | Trang chi tiết Proposal đọc `?id=vihat`, `?id=vgs`, hoặc `?id=vcc`. |
-| `case-study.html` & `js/case-study.js` | Trang chi tiết Case Study 7 chương đọc `?id=<id>` (`sentia-edu`, `vgs-digital-marketing`, `vcc-agricultural-export`, `b2b-steel-triumph`, `customer-acquisition-b2b`). |
+| `case-study.html` & `js/case-study.js` | Trang chi tiết Case Study 7 chương đọc `?id=<id>` (11 dự án, gồm 7 case VGS thực tế: `vgs-orion-koc`, `vgs-guta-viral`, `vgs-hunghau-media`, `vgs-cgv-entertainment`, `vgs-pigeon-jonzac`, `vgs-ntpm-ai`, `vgs-temenos-german`; cùng `sentia-edu`, `vcc-agricultural-export`, `b2b-steel-triumph`, `customer-acquisition-b2b`). |
 | `css/styles.css` | Design tokens Light/Dark, `.font-youthful` (`Quicksand`), scroll reveal, modal, **Hero Orbit animations**. |
 | `assets/` | `hero-avatar-goz.jpg` (avatar chính ở Header, Hero center, Khối 4 About, `og:image` và các trang phụ), favicons (`favicon-32.png`, `favicon-64.png`, `apple-touch-icon.png`), ảnh sự kiện (`event-goz-team.jpg`, `event-goz-solo.jpg`, `event-vihat-retreat.jpg`), `ecosystem-orbit-bg.jpg`. |
 | `assets/logos/` | 3 logo hệ sinh thái Hero (`vihat.png`, `vgs.png`, `vcc.png`) + 10 logo đối tác Khối 5 (`yhct-hcm.png`, `triumph.svg`, `canon-vn.png`, `giacatloi.png`, `tbsland.png`, `kimhaison.png`, `hanotour.png`, `grassroots.svg`, `aig-group.png`, `rockwaterbay.png`). |

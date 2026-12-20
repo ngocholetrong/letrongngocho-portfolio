@@ -42,6 +42,7 @@
   let currentLang = 'vi';
   let currentProjectFilter = 'all';
   let showEarlierRoles = false;
+  let showAllProjects = false;
   let showAllEvents = false;
   let activeEventId = null;
   let activeSlideIndex = 0;
@@ -239,15 +240,41 @@
     refreshIcons();
   }
 
-  // Block 3 · Case Studies (5 projects with 3-part breakdown + real photo)
+  // Block 3 · Case Studies (Flagship 6 + toggle for remaining on "All")
   function renderCaseStudies() {
     const grid = document.getElementById('caseStudiesGrid');
+    const toggleWrap = document.getElementById('projectsToggleWrap');
+    const toggleBtn = document.getElementById('toggleProjectsBtn');
+    const toggleLabel = document.getElementById('toggleProjectsLabel');
+    const toggleIcon = document.getElementById('toggleProjectsIcon');
     if (!grid || !DATA.projects) return;
 
-    const list =
+    const allFilterBtn = document.querySelector('#projectFilters [data-filter="all"]');
+    if (allFilterBtn) {
+      allFilterBtn.textContent = t('case_filter_all').replace('{n}', String(DATA.projects.length));
+    }
+
+    const filtered =
       currentProjectFilter === 'all'
         ? DATA.projects
         : DATA.projects.filter((p) => p.category === currentProjectFilter);
+
+    const isAllTab = currentProjectFilter === 'all';
+    const list = isAllTab && !showAllProjects ? filtered.slice(0, 6) : filtered;
+
+    if (toggleWrap && toggleBtn && toggleLabel) {
+      const remaining = isAllTab ? filtered.length - 6 : 0;
+      toggleWrap.classList.toggle('hidden', remaining <= 0);
+      if (remaining > 0) {
+        toggleBtn.setAttribute('aria-expanded', String(showAllProjects));
+        toggleLabel.textContent = showAllProjects
+          ? t('projects_show_less')
+          : t('projects_show_more').replace('{n}', String(remaining));
+        if (toggleIcon) {
+          toggleIcon.setAttribute('data-lucide', showAllProjects ? 'chevron-up' : 'chevron-down');
+        }
+      }
+    }
 
     grid.innerHTML = list
       .map((p, idx) => {
@@ -259,7 +286,7 @@
           <article class="${fullSpan} group rounded-3xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm ${tone.ring} transition-all flex flex-col justify-between print-card">
             <div>
               <div class="aspect-[16/9] w-full overflow-hidden border-b border-slate-200/80 dark:border-slate-800 bg-slate-900 relative no-print">
-                <img src="${p.image}" alt="${content.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                <img src="${p.image}" alt="${content.title}" loading="lazy" class="w-full h-full ${p.imgClass || 'object-cover'} group-hover:scale-[1.03] transition-transform duration-500" />
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-950/85 text-white border border-white/15 backdrop-blur-sm">${p.badge}</span>
                 </div>
@@ -922,14 +949,23 @@
       });
     });
 
-    // Case study filters
+    // Case study filters & expand toggle
     const projFilters = document.getElementById('projectFilters');
     if (projFilters) {
       projFilters.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-filter]');
         if (!btn) return;
         currentProjectFilter = btn.getAttribute('data-filter');
+        showAllProjects = false;
         applyFilterStyles('projectFilters', 'data-filter', currentProjectFilter);
+        renderCaseStudies();
+      });
+    }
+
+    const toggleProjectsBtn = document.getElementById('toggleProjectsBtn');
+    if (toggleProjectsBtn) {
+      toggleProjectsBtn.addEventListener('click', () => {
+        showAllProjects = !showAllProjects;
         renderCaseStudies();
       });
     }

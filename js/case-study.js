@@ -40,9 +40,10 @@
     const statusLabel = p.statusBadge ? p.statusBadge[currentLang] : '';
     document.title = `${content.title} — Lê Trọng Ngọc Hồ`;
 
+    const isContain = p.imgClass && p.imgClass.includes('object-contain');
     const imgHtml = p.image
-      ? `<div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-lg">
-           <img src="${p.image}" alt="${content.title}" class="w-full max-h-[420px] object-cover" />
+      ? `<div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 ${isContain ? 'bg-[#0B1120] p-2' : 'bg-slate-900'} shadow-lg">
+           <img src="${p.image}" alt="${content.title}" class="w-full max-h-[460px] ${isContain ? 'object-contain mx-auto' : 'object-cover'}" />
          </div>`
       : '';
 

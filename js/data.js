@@ -112,10 +112,12 @@ window.PORTFOLIO_DATA = {
 
       // Block 3 · Case Studies
       case_kicker: 'Dự án Tiêu biểu (Case Studies)',
-      case_title: '5 Dự án & Thành tích Đã Triển khai Thực tế',
+      case_title: 'Các Dự án & Thành tích Đã Triển khai Thực tế',
       case_subtitle:
         'Mỗi dự án tóm tắt rõ Bối cảnh, Vai trò & Giải pháp, và Kết quả định lượng. Nhấn "Đọc chi tiết Case Study" để xem bản đầy đủ.',
-      case_filter_all: 'Tất cả (5)',
+      case_filter_all: 'Tất cả ({n})',
+      projects_show_more: 'Xem thêm {n} dự án',
+      projects_show_less: 'Thu gọn bớt',
       case_filter_martech: 'ViHAT · MarTech',
       case_filter_digital: 'VGS · Digital',
       case_filter_export: 'VCC & B2B',
@@ -246,10 +248,12 @@ window.PORTFOLIO_DATA = {
 
       // Block 3 · Case Studies
       case_kicker: 'Proven Case Studies',
-      case_title: '5 Verified Projects & Commercial Results',
+      case_title: 'Proven Projects & Commercial Results',
       case_subtitle:
         'Each project breaks down Context & Challenge, Role & Solution, and Quantified Results. Open any card for the full Case Study.',
-      case_filter_all: 'All (5)',
+      case_filter_all: 'All ({n})',
+      projects_show_more: 'Show {n} more projects',
+      projects_show_less: 'Show fewer projects',
       case_filter_martech: 'ViHAT · MarTech',
       case_filter_digital: 'VGS · Digital',
       case_filter_export: 'VCC & B2B',
@@ -946,6 +950,260 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: 'vgs-orion-koc',
+      category: 'digital',
+      accent: 'amber',
+      image: 'assets/solutions/vgs-orion.jpg',
+      imgClass: 'object-contain bg-[#0B1120] p-1.5',
+      badge: 'VGS · 906K+ Views',
+      org: 'Orion Food Vina · VGS Digital',
+      topic: 'digital',
+      link: 'https://digital.vietglobalsupply.vn/services',
+      vi: {
+        title: 'Orion Food Vina – KOCs Viral 906K+ Views, TikTok Ads & AI Visualization',
+        summary: 'Phủ sóng ChocoPie, C’est Bon & Bống Bang với 306.1K–906.1K+ views/video KOC và tối ưu TikTok Ads chỉ trong 1 tuần.',
+        problem: 'Nhãn hàng FMCG hàng đầu cần tạo độ phủ tự nhiên bùng nổ trên TikTok cho nhiều dòng sản phẩm cùng lúc mà vẫn kiểm soát chặt chi phí quảng cáo và tiến độ sáng tạo hình ảnh.',
+        solution: 'Triển khai đồng bộ chiến dịch KOCs & trải nghiệm sản phẩm (ChocoPie, C’est Bon), tối ưu giao điểm Cost vs Impressions trên TikTok Ads và ứng dụng AI Visualization cho ấn phẩm Bống Bang.',
+        resultMetrics: '306.1K–906.1K+ views/video KOC tự nhiên · 51.2K tim & 16.7K shares trên TikTok · Tối ưu TikTok Ads trong 1 tuần.',
+        overview: 'Chiến dịch truyền thông tích hợp FMCG do VGS Digital triển khai cho Orion Food Vina, kết hợp sức lan tỏa tự nhiên của mạng lưới KOCs, tối ưu hóa hiệu suất quảng cáo TikTok Ads và sản xuất hình ảnh ứng dụng AI Visualization.',
+        challenge: 'Tạo làn sóng thử nghiệm và lan tỏa mạnh mẽ cho ChocoPie, C’est Bon và Bống Bang trong môi trường nội dung ngắn cạnh tranh gay gắt, đồng thời giảm chi phí trên mỗi lượt hiển thị.',
+        role: 'Business Development Manager — định hướng giải pháp kết hợp Social Outreach (KOC/UGC), Performance Ads và AI Creative.',
+        strategy: 'Lấy nội dung review/vlog ẩm thực tự nhiên làm “nguyên liệu thắng thế”, sau đó khuếch đại bằng TikTok Ads tối ưu chi phí và hình ảnh Facebook bắt mắt dựng từ AI Visualization.',
+        workflow: ['KOC Casting', 'UGC Viral Videos', 'TikTok Ads Optimization', 'AI Visualization', 'Performance Report'],
+        execution: [
+          'Điều phối mạng lưới KOCs thực hiện video trải nghiệm tự nhiên cho ChocoPie, C’est Bon và tuyến vlog ẩm thực.',
+          'Theo dõi sát giao điểm Cost và Impressions trên TikTok Ads, tối ưu ngân sách trong chiến dịch ngắn hạn 1 tuần.',
+          'Sản xuất loạt hình ảnh Performance Facebook ứng dụng AI Visualization theo concept mùa thi cử cho sản phẩm Bống Bang.'
+        ],
+        results: [
+          'Các video KOC tự nhiên đạt từ 306.1K đến 906.1K+ lượt xem/video.',
+          'Nội dung ẩm thực/sản phẩm ghi nhận 51.2K lượt tim và 16.7K lượt chia sẻ trên TikTok.',
+          'Tối ưu hiệu quả TikTok Ads chỉ trong 1 tuần: gia tăng lượt hiển thị ở mức chi phí thấp hơn.'
+        ],
+        takeaways: [
+          'Nội dung KOC tự nhiên thắng thế giúp kéo giảm đáng kể chi phí CPM/CPC khi đẩy sang quảng cáo hiệu suất.',
+          'AI Visualization giúp thương hiệu FMCG tung concept bắt mùa nhanh chóng mà không tốn chi phí studio lớn.'
+        ]
+      },
+      en: {
+        title: 'Orion Food Vina – 906K+ KOC Views, TikTok Ads & AI Visualization',
+        summary: 'Scaled ChocoPie, C’est Bon & Bống Bang with 306.1K–906.1K+ organic KOC views/video and 1-week TikTok Ads optimization.',
+        problem: 'A leading FMCG brand needed explosive organic TikTok reach across multiple product lines while keeping ad spend efficient and accelerating seasonal visual production.',
+        solution: 'Executed coordinated KOC/UGC campaigns (ChocoPie, C’est Bon), optimized TikTok Ads Cost-vs-Impressions in 1 week, and produced AI Visualization creatives for Bống Bang.',
+        resultMetrics: '306.1K–906.1K+ organic views/KOC video · 51.2K likes & 16.7K shares · 1-week TikTok Ads optimization.',
+        overview: 'An integrated FMCG campaign delivered by VGS Digital for Orion Food Vina, combining KOC storytelling, performance TikTok Ads optimization, and AI-assisted Facebook creative production.',
+        challenge: 'Driving fast trial and buzz across ChocoPie, C’est Bon, and Bống Bang in a crowded short-video feed while lowering cost per impression.',
+        role: 'Business Development Manager — scoped the integrated Social Outreach, Media Performance, and AI Creative solution.',
+        strategy: 'Used high-performing organic KOC videos as creative fuel, amplified via cost-tuned TikTok Ads and fast-turnaround AI Visualization key visuals.',
+        workflow: ['KOC Casting', 'UGC Viral Videos', 'TikTok Ads Optimization', 'AI Visualization', 'Performance Report'],
+        execution: [
+          'Managed KOC creators producing authentic tasting and food-vlog videos for ChocoPie and C’est Bon.',
+          'Monitored Cost vs. Impressions curves to optimize short-term TikTok Ads within 1 week.',
+          'Created exam-season Facebook performance visuals using AI Visualization for Bống Bang.'
+        ],
+        results: [
+          'Organic KOC videos achieved 306.1K to 906.1K+ views per video.',
+          'Generated 51.2K likes and 16.7K shares on TikTok.',
+          'Boosted TikTok Ads impressions at lower cost within just 1 week.'
+        ],
+        takeaways: [
+          'Winning organic UGC significantly lowers paid media costs when scaled via performance ads.',
+          'AI Visualization unlocks rapid seasonal campaign assets without traditional studio overhead.'
+        ]
+      },
+      tags: ['906.1K+ Views', '51.2K Likes', 'AI Visualization']
+    },
+    {
+      id: 'vgs-guta-viral',
+      category: 'digital',
+      accent: 'amber',
+      image: 'assets/solutions/vgs-guta.jpg',
+      imgClass: 'object-contain bg-[#0B1120] p-1.5',
+      badge: 'VGS · 133.7K Tim',
+      org: 'Guta Café · VGS Digital',
+      topic: 'digital',
+      link: 'https://digital.vietglobalsupply.vn/services',
+      vi: {
+        title: 'Guta Café – Chuỗi Video Ngắn Bắt Trend “Guta Vui Vẻ” Bùng Nổ Tự Nhiên',
+        summary: 'Sản xuất 100% trọn gói từ kịch bản, talent đến quay dựng — đạt 56.1K–133.7K tim tự nhiên và tới 21.7K shares/video.',
+        problem: 'Chuỗi F&B cần duy trì độ nhận diện trẻ trung mỗi ngày trên TikTok nhưng tránh phụ thuộc hoàn toàn vào ngân sách chạy quảng cáo trả phí.',
+        solution: 'Đảm nhận 100% trọn gói (Kịch bản · Talent · Quay dựng) series giải trí bắt trend “Guta vui vẻ”, bám sát hành vi hài hước của khách hàng trẻ.',
+        resultMetrics: '56.1K–133.7K tim tự nhiên/video TikTok · 7.4K–21.7K lượt chia sẻ/video · 100% sản xuất trọn gói.',
+        overview: 'Chuỗi nội dung ngắn Always-on Content trên TikTok cho thương hiệu F&B Guta Café, do đội ngũ VGS Digital lên ý tưởng, biên kịch, tuyển talent và sản xuất trọn gói.',
+        challenge: 'Xây dựng kênh TikTok thương hiệu có lượng tương tác và chia sẻ tự nhiên cao mà không mang cảm giác quảng cáo cứng nhắc.',
+        role: 'Business Development Manager — tư vấn mô hình sản xuất video ngắn trọn gói tối ưu chi phí theo chuỗi.',
+        strategy: 'Khai thác góc nhìn đời thường hài hước tại quán cà phê để biến mỗi tập phát sóng thành nội dung giải trí dễ chia sẻ rộng rãi.',
+        workflow: ['Trend Research', 'Scriptwriting', 'Talent & Filming', 'Editing', 'Organic Viral'],
+        execution: [
+          'Phát triển format series “Guta vui vẻ” nhất quán, bắt nhanh các âm thanh và tình huống xu hướng.',
+          'Tổ chức quay dựng trọn gói tại điểm bán, tối ưu chi phí sản xuất trên từng tập.',
+          'Tối ưu nhịp cắt và hook 3 giây đầu giúp kéo dài thời lượng xem và lượt chia sẻ.'
+        ],
+        results: [
+          'Các tập nổi bật đạt 133.7K tim (21.7K shares), 56.1K tim (7.422 shares) và 32.4K tim (3.292 shares).',
+          'Đưa thương hiệu tiếp cận tự nhiên hàng trăm nghìn khách hàng trẻ với hiệu suất chia sẻ vượt trội.'
+        ],
+        takeaways: [
+          'Với ngành F&B, video giải trí đúng insight khách hàng tạo hiệu ứng truyền miệng (shares) mạnh hơn TVC quảng cáo.',
+          'Sản xuất theo format series cố định giúp giữ nhịp đăng đều đặn và giảm chi phí từng tập.'
+        ]
+      },
+      en: {
+        title: 'Guta Café – Full-Service Viral TikTok Series (“Guta Vui Vẻ”)',
+        summary: '100% end-to-end scripting, talent, and production generating 56.1K–133.7K organic likes and up to 21.7K shares/video.',
+        problem: 'The F&B chain needed daily youth-focused awareness on TikTok without relying solely on escalating paid media budgets.',
+        solution: 'Delivered 100% end-to-end production (Scripting · Talent · Filming · Editing) for the trend-driven comedy series “Guta vui vẻ”.',
+        resultMetrics: '56.1K–133.7K organic likes/video · 7.4K–21.7K shares/video · 100% turnkey production.',
+        overview: 'An Always-on TikTok short-form video series created and produced end-to-end by VGS Digital for Vietnamese coffee chain Guta Café.',
+        challenge: 'Building a branded TikTok channel with strong organic reach and shareability without feeling like traditional ads.',
+        role: 'Business Development Manager — packaged the turnkey series production model for consistent F&B brand growth.',
+        strategy: 'Used relatable, humorous café moments to turn every episode into highly shareable entertainment.',
+        workflow: ['Trend Research', 'Scriptwriting', 'Talent & Filming', 'Editing', 'Organic Viral'],
+        execution: [
+          'Created the repeatable “Guta vui vẻ” series format tuned to trending sounds and youth humor.',
+          'Managed turnkey on-site filming and editing to maximize output per production shoot.',
+          'Engineered tight 3-second hooks to boost completion rate and organic shares.'
+        ],
+        results: [
+          'Top episodes achieved 133.7K likes (21.7K shares), 56.1K likes (7,422 shares), and 32.4K likes (3,292 shares).',
+          'Reached hundreds of thousands of young consumers organically with minimal ad dependency.'
+        ],
+        takeaways: [
+          'Relatable entertainment outperforms hard-sell promos in F&B short-form video.',
+          'Series formats lower unit production cost while sustaining consistent weekly reach.'
+        ]
+      },
+      tags: ['133.7K Likes', '21.7K Shares', '100% Turnkey']
+    },
+    {
+      id: 'vgs-hunghau-media',
+      category: 'digital',
+      accent: 'amber',
+      image: 'assets/solutions/vgs-hunghau.jpg',
+      imgClass: 'object-contain bg-[#0B1120] p-1.5',
+      badge: 'VGS · +4.9K% Tương tác',
+      org: 'Hung Hau Holding · VGS Digital',
+      topic: 'digital',
+      link: 'https://digital.vietglobalsupply.vn/services',
+      vi: {
+        title: 'Hung Hau Holding – Retained Agency Vận hành Media Đa nền tảng cho 12+ Đơn vị',
+        summary: 'Tăng +4.9K% tương tác Facebook, 33.54K Reach LinkedIn và CTR Google Search tới 18.34% cho tập đoàn đa ngành.',
+        problem: 'Tập đoàn đa ngành sở hữu hơn 12 công ty thành viên cần vận hành Media Performance ổn định trên Facebook, LinkedIn và Google Search nhưng phải kiểm soát chặt chi phí và minh bạch số liệu.',
+        solution: 'Đảm nhận vai trò Retained Agency tinh gọn, chuẩn hóa tối ưu quảng cáo đa kênh theo dữ liệu thực tế và tối ưu nhóm từ khóa chủ lực Google Search.',
+        resultMetrics: '+4.9K% tương tác Facebook · 33.54K Reach & 3.41K Clicks LinkedIn · CTR Google Search 7.78%–18.34%.',
+        overview: 'Dự án hợp tác dài hạn (Retained Agency) giữa VGS Digital và Tập đoàn Hùng Hậu (Hung Hau Holding), vận hành đồng thời hoạt động Media Performance và tối ưu tìm kiếm cho hơn 12 đơn vị thành viên.',
+        challenge: 'Quản trị song song nhiều ngành hàng, tệp khách hàng B2B/B2C khác nhau trên cả Facebook, LinkedIn và Google Search trong khi vẫn đảm bảo tối ưu chi phí liên tục.',
+        role: 'Business Development Manager — đồng hành tư vấn mô hình vận hành đa đơn vị theo KPI thực tế.',
+        strategy: 'Thiết lập khung theo dõi minh bạch theo Impressions, Reach, Clicks, CTR và tái phân bổ ngân sách liên tục vào các nhóm nội dung và từ khóa thắng thế.',
+        workflow: ['Multi-Unit Audit', 'Meta / LinkedIn Ads', 'Google Search SEO/SEM', 'Real-time Tracking', 'ROI Scaling'],
+        execution: [
+          'Vận hành chiến dịch Media Performance đồng bộ cho hơn 12 công ty thành viên.',
+          'Đẩy mạnh độ phủ thương hiệu B2B trên LinkedIn (Reach & Clicks) song hành cùng tối ưu tương tác Facebook.',
+          'Phân tích và tối ưu 5 nhóm từ khóa chủ lực trên Google Search để tối đa hóa tỷ lệ nhấp chuột (CTR).'
+        ],
+        results: [
+          'Tăng trưởng +4.9K% tương tác bài viết trên Facebook (Post Engagements).',
+          'Đạt 33.54K Reach và 3.41K Clicks trên nền tảng B2B LinkedIn.',
+          'Tối ưu 5 nhóm từ khóa chủ lực Google Search đạt CTR thực tế từ 7.78% đến 18.34% (cao nhất 18.34%).'
+        ],
+        takeaways: [
+          'Mô hình boutique agency tinh gọn đặc biệt phù hợp với tập đoàn đa đơn vị cần tốc độ xử lý nhanh và minh bạch số liệu.',
+          'Bám sát CTR từng nhóm từ khóa giúp tối ưu chi phí tìm kiếm rõ rệt hơn chạy dàn trải.'
+        ]
+      },
+      en: {
+        title: 'Hung Hau Holding – Retained Media Agency for 12+ Business Units',
+        summary: 'Delivered +4.9K% Facebook engagement, 33.54K LinkedIn reach, and up to 18.34% Google Search CTR across 12+ subsidiaries.',
+        problem: 'A multi-sector holding group with 12+ member companies needed stable, cost-disciplined Media Performance across Facebook, LinkedIn, and Google Search with transparent reporting.',
+        solution: 'Acted as a lean Retained Agency managing cross-platform paid media and optimizing 5 core Google Search keyword clusters using live performance metrics.',
+        resultMetrics: '+4.9K% Facebook engagement · 33.54K Reach & 3.41K Clicks (LinkedIn) · 7.78%–18.34% Google Search CTR.',
+        overview: 'A long-term Retained Agency engagement for Hung Hau Holding, running continuous Media Performance and Search optimization across 12+ separate subsidiaries.',
+        challenge: 'Coordinating distinct B2B and B2C audiences simultaneously across Facebook, LinkedIn, and Google Search while maintaining strict cost efficiency.',
+        role: 'Business Development Manager — advised on the multi-unit retained KPI governance model.',
+        strategy: 'Tracked real-time Reach, Clicks, Engagement, and CTR to continuously reallocate budget toward winning creatives and high-intent search clusters.',
+        workflow: ['Multi-Unit Audit', 'Meta / LinkedIn Ads', 'Google Search SEO/SEM', 'Real-time Tracking', 'ROI Scaling'],
+        execution: [
+          'Operated unified Media Performance workflows across 12+ subsidiary accounts.',
+          'Scaled B2B executive visibility on LinkedIn alongside high-growth Facebook engagement campaigns.',
+          'Refined 5 flagship Google Search keyword clusters to maximize click-through rates.'
+        ],
+        results: [
+          'Achieved +4.9K% growth in Facebook Post Engagements.',
+          'Generated 33.54K Reach and 3.41K Clicks on LinkedIn.',
+          'Drove 7.78%–18.34% actual CTR across the 5 core Google Search keyword groups.'
+        ],
+        takeaways: [
+          'Lean senior-led agency teams excel at multi-subsidiary governance and transparent cost control.',
+          'Keyword-cluster optimization significantly outperforms broad unfocused search spend.'
+        ]
+      },
+      tags: ['12+ Subsidiaries', '+4.9K% Engagements', '18.34% CTR']
+    },
+    {
+      id: 'vgs-cgv-entertainment',
+      category: 'digital',
+      accent: 'amber',
+      image: 'assets/solutions/vgs-cgv.jpg',
+      imgClass: 'object-contain bg-[#0B1120] p-1.5',
+      badge: 'VGS · CJ CGV',
+      org: 'CJ CGV Việt Nam · VGS Digital',
+      topic: 'digital',
+      link: 'https://digital.vietglobalsupply.vn/services',
+      vi: {
+        title: 'CJ CGV Việt Nam – Community, KOL/KOC Review & Sự kiện Công chiếu Phim',
+        summary: 'Đạt 24.7K tim video KOC TikTok, 1.9K+ tương tác/bài trên Hot Fanpage phim và điều phối sự kiện công chiếu tại rạp CGV.',
+        problem: 'Mỗi bom tấn ra rạp chỉ có “cửa sổ vàng” rất ngắn để tạo hiệu ứng thảo luận cộng đồng, kéo khán giả mua vé ngay tuần đầu công chiếu.',
+        solution: 'Phối hợp đồng bộ tuyến bài Hot Fanpage phim (Rạp Phim, Ra Rạp Xem Gì?), booking KOL/KOC review (Hoppers, Send Help) và tổ chức check-in, phỏng vấn trực tiếp tại rạp CGV.',
+        resultMetrics: '24.7K tim & 1.374 shares video KOC TikTok · 1.9K+ tương tác/bài Hot Fanpage · Điều phối KOL/KOC tại rạp.',
+        overview: 'Chuỗi hoạt động Social Outreach, Community Seeding và tổ chức sự kiện ra mắt phim cho CJ CGV Việt Nam, tiêu biểu với các tựa phim Hoppers và Send Help.',
+        challenge: 'Tạo độ phủ đa kênh đồng loạt đúng thời điểm mở bán vé và duy trì không khí thảo luận tích cực của cộng đồng yêu phim.',
+        role: 'Business Development Manager — kết nối giải pháp Social Outreach & điều phối sự kiện KOL/KOC thực chiến.',
+        strategy: 'Kết hợp sức nặng cộng đồng từ các Hot Fanpage phim lớn với video review chân thực của KOC và tư liệu reaction nóng tại thảm đỏ CGV.',
+        workflow: ['Hot Fanpage Push', 'KOL/KOC Booking', 'Premiere Event Ops', 'Reaction Reels', 'Ticket Buzz'],
+        execution: [
+          'Triển khai tuyến bài tạo thảo luận trên hệ thống Hot Fanpage phim (Rạp Phim, Ra Rạp Xem Gì?).',
+          'Booking KOL/KOC sản xuất video review ngắn trên TikTok cho phim Hoppers và Send Help.',
+          'Trực tiếp tổ chức khu vực đón tiếp, check-in, chụp ảnh và quay reaction KOL/KOC tại rạp công chiếu CGV.'
+        ],
+        results: [
+          'Video KOC TikTok đạt 24.7K lượt tim và 1.374 lượt chia sẻ.',
+          'Tuyến bài cộng đồng trên Hot Fanpage phim đạt 1.9K+ tương tác/bài viết.',
+          'Vận hành mượt mà khu vực sự kiện KOL/KOC ra mắt phim Hoppers tại rạp CGV.'
+        ],
+        takeaways: [
+          'Sự kết hợp giữa Hot Fanpage cộng đồng + KOC review + tư liệu reaction tại rạp giúp bùng nổ thảo luận ngay giờ vàng.',
+          'Nội dung chân thực sau suất chiếu đầu luôn là đòn bẩy mua vé mạnh nhất.'
+        ]
+      },
+      en: {
+        title: 'CJ CGV Vietnam – Movie Community, KOL/KOC Reviews & Premiere Events',
+        summary: 'Generated 24.7K likes on KOC TikTok reviews, 1.9K+ engagements/Hot Fanpage post, and full on-site premiere event ops.',
+        problem: 'Theatrical releases have a narrow launch window to spark massive community buzz and drive opening-week ticket sales.',
+        solution: 'Combined movie Hot Fanpages (Rạp Phim, Ra Rạp Xem Gì?), KOL/KOC review bookings (Hoppers, Send Help), and on-site red-carpet check-in/interview operations at CGV cinemas.',
+        resultMetrics: '24.7K likes & 1,374 shares (KOC TikTok) · 1.9K+ engagements/Fanpage post · On-site KOL/KOC premiere ops.',
+        overview: 'Integrated movie launch buzz, Social Outreach, and premiere event coordination delivered for CJ CGV Vietnam (Hoppers, Send Help).',
+        challenge: 'Concentrating multi-channel community buzz right at ticket launch while generating authentic post-screening word of mouth.',
+        role: 'Business Development Manager — aligned Social Outreach packages and on-site KOL/KOC event execution.',
+        strategy: 'Paired large movie community Fanpages with authentic KOC TikTok reviews and real-time red-carpet reaction content.',
+        workflow: ['Hot Fanpage Push', 'KOL/KOC Booking', 'Premiere Event Ops', 'Reaction Reels', 'Ticket Buzz'],
+        execution: [
+          'Seeded discussion threads across leading movie Hot Fanpages (Rạp Phim, Ra Rạp Xem Gì?).',
+          'Booked KOLs/KOCs for short TikTok movie reviews covering Hoppers and Send Help.',
+          'Executed guest reception, photo check-in, and reaction video shoots directly at CGV premieres.'
+        ],
+        results: [
+          'KOC TikTok review videos hit 24.7K likes and 1,374 shares.',
+          'Movie Hot Fanpage posts averaged 1.9K+ engagements each.',
+          'Delivered smooth on-site KOL/KOC event coordination for the Hoppers premiere.'
+        ],
+        takeaways: [
+          'Synchronizing Hot Fanpages, KOC reviews, and live premiere reactions maximizes opening-week velocity.',
+          'Authentic audience reactions remain the highest-converting trigger for cinema tickets.'
+        ]
+      },
+      tags: ['24.7K Likes', '1.9K+ Engagements', 'KOL/KOC Event']
+    },
+    {
       id: 'sentia-edu',
       category: 'martech',
       accent: 'sky',
@@ -955,8 +1213,8 @@ window.PORTFOLIO_DATA = {
       topic: 'martech',
       link: 'https://vihatsolutions.com/',
       vi: {
-        title: 'SENTIA EDU – Tự động hóa Tiếp nhận & Chăm sóc Lead trên Zalo',
-        summary: 'Xây dựng luồng tiếp nhận tự động cho nguồn ~100 Lead/tháng từ quảng cáo Zalo.',
+        title: 'SENTIA EDU – Tự động hóa Tiếp nhận & Chăm sóc ~100 Lead/tháng trên Zalo',
+        summary: 'Xây dựng luồng tự động từ Quảng cáo Zalo → Zalo OA → Chatbot sàng lọc → ZBS xác nhận lịch hẹn.',
         problem: 'Tiếp nhận ~100 Lead mới/tháng từ quảng cáo Zalo nhưng xử lý thủ công khiến phản hồi chậm và dễ bỏ sót phụ huynh quan tâm.',
         solution: 'Trực tiếp khảo sát, thiết kế kiến trúc Quảng cáo Zalo → Zalo OA → Chatbot sàng lọc → ZBS xác nhận lịch hẹn và lập báo giá chi tiết.',
         resultMetrics: 'Chuẩn hóa 100% luồng xử lý ~100 Lead/tháng, rút ngắn độ trễ phản hồi đầu tiên xuống tức thì.',
@@ -1007,91 +1265,32 @@ window.PORTFOLIO_DATA = {
       tags: ['Zalo OA + ZBS', 'Chatbot', '~100 Leads/mo']
     },
     {
-      id: 'vgs-digital-marketing',
-      category: 'digital',
-      accent: 'amber',
-      image: 'assets/service-digital.jpg',
-      badge: 'VGS · Digital MKT',
-      org: 'VietGlobal Supply · VGS Digital',
-      topic: 'digital',
-      link: 'https://digital.vietglobalsupply.vn/services',
-      vi: {
-        title: 'VGS Digital – Hồ sơ Năng lực 18 Trang Song ngữ & Gói Social Outreach',
-        summary: 'Đóng gói hệ thống dịch vụ Digital Marketing 2026–2027 cho doanh nghiệp F&B & FMCG.',
-        problem: 'Khách hàng doanh nghiệp cần một bộ đề xuất vừa chứng minh năng lực sáng tạo Social Outreach vừa gắn với phễu giữ chân khách hàng.',
-        solution: 'Chủ trì cấu trúc dịch vụ KOC/Hot Fanpage/UGC và nội dung Always-on, tích hợp phễu Zalo/SMS và phát hành bản HTML + PDF 18 trang song ngữ.',
-        resultMetrics: 'Hoàn thiện 100% bộ ấn phẩm 18 trang song ngữ Việt/Anh (Light/Dark HTML & PDF) sẵn sàng chào thầu B2B.',
-        overview: 'Phát triển bộ tài liệu định vị dịch vụ Digital Marketing giai đoạn 2026–2027 cho VGS Digital, hướng tới khách hàng doanh nghiệp F&B, FMCG và thương hiệu B2C.',
-        challenge: 'Khách hàng doanh nghiệp cần một bộ đề xuất vừa thể hiện năng lực sáng tạo Social vừa chứng minh được khả năng giữ chân và chuyển đổi khách hàng sau khi tiếp cận.',
-        role: 'Business Development Manager — chủ trì cấu trúc đề xuất dịch vụ, phối hợp hoàn thiện nội dung song ngữ và tư vấn khách hàng.',
-        strategy: 'Kết hợp gói Social Outreach (KOC, Hot Fanpage, UGC) với nội dung Always-on và tích hợp trực tiếp phễu chăm sóc Zalo & SMS.',
-        execution: [
-          'Chuẩn hóa gói Social Outreach chuyên sâu ngành F&B/FMCG và quy trình booking KOC/UGC.',
-          'Xây dựng đề xuất dịch vụ Social Always-on Content bắt nhịp xu hướng cho hệ thống đa fanpage.',
-          'Phát hành đồng thời phiên bản HTML (Light/Dark mode, tối ưu WebP) và PDF 18 trang song ngữ Việt/Anh.'
-        ],
-        results: [
-          'Hoàn thiện bộ hồ sơ năng lực 18 trang song ngữ sẵn sàng tiếp cận khách hàng doanh nghiệp.',
-          'Tạo cầu nối giữa dịch vụ Digital Agency và hệ sinh thái chăm sóc khách hàng Zalo/SMS.'
-        ],
-        takeaways: [
-          'Doanh nghiệp B2B đánh giá cao đề xuất gắn chặt truyền thông với chỉ số giữ chân và chuyển đổi.',
-          'Tài liệu song ngữ giúp mở rộng cơ hội làm việc với cả quản lý nội địa lẫn đối tác nước ngoài.'
-        ]
-      },
-      en: {
-        title: 'VGS Digital – 18-Page Bilingual Proposal & Social Outreach',
-        summary: 'Packaged 2026–2027 Digital Marketing offerings for F&B and FMCG brands.',
-        problem: 'Enterprise buyers needed a proposal connecting creator outreach directly to measurable lead capture and retention.',
-        solution: 'Led service packaging for KOC/Hot Fanpage/UGC and Always-on Content integrated with Zalo/SMS funnels in bilingual HTML & PDF formats.',
-        resultMetrics: 'Delivered a ready-to-pitch 18-page bilingual (VI/EN) capability deck across HTML (Light/Dark) and PDF.',
-        overview: 'Architected VGS Digital’s 2026–2027 integrated Digital Marketing capability deck targeting F&B, FMCG, and consumer brands.',
-        challenge: 'Enterprise buyers needed a proposal connecting social awareness directly to measurable lead capture and retention.',
-        role: 'Business Development Manager — led service architecture, bilingual messaging, and client pitching.',
-        strategy: 'Paired F&B/FMCG Social Outreach (KOC, Hot Fanpage, UGC) and Always-on Content with Zalo & SMS retention workflows.',
-        execution: [
-          'Structured verticalized F&B/FMCG KOC, Hot Fanpage, and UGC campaign packages.',
-          'Standardized trend-responsive Always-on Social Content workflows.',
-          'Delivered both lightweight HTML (Light/Dark mode, WebP) and 18-page bilingual PDF editions.'
-        ],
-        results: [
-          'Launched a ready-to-pitch 18-page bilingual corporate capability deck.',
-          'Bridged digital media execution with automated Zalo/SMS retention.'
-        ],
-        takeaways: [
-          'B2B clients respond strongly when creative outreach is tied to downstream conversion funnels.',
-          'Bilingual assets unlock both domestic and international stakeholder conversations.'
-        ]
-      },
-      tags: ['18-Page Bilingual', 'KOL / KOC / UGC', 'Always-on']
-    },
-    {
       id: 'vcc-agricultural-export',
       category: 'export',
       accent: 'emerald',
-      image: 'assets/service-export.jpg',
+      image: 'assets/event-foodexpo-2026.jpg',
       badge: 'VCC · Export 15 SKUs',
       org: 'VCC – VietCold Chain',
       topic: 'export',
       link: 'https://www.vietcoldchain.vn/',
       vi: {
-        title: 'VietCold Chain – Catalogue Xuất khẩu 16 Trang (15 SKU) & Kênh Phân phối',
-        summary: 'Chuẩn hóa bộ chào hàng xuất khẩu tiếng Anh và chính sách giá NPP/Đại lý nội địa.',
-        problem: 'Cần chuẩn hóa hình ảnh thực tế cho đối tác nhập khẩu quốc tế đồng thời thiết lập chính sách chiết khấu rõ ràng để mở rộng kênh NPP/Đại lý nội địa.',
-        solution: 'Quản lý danh mục 15 SKU nông sản sấy & 2 hộp quà Tết 2027; hoàn thiện Catalogue A4 16 trang dùng 100% ảnh thật và bảng giá bậc thang.',
-        resultMetrics: 'Đóng gói trọn bộ 15 SKU trong Catalogue 16 trang tiếng Anh & bảng giá chiết khấu đa cấp cho Phase 1.',
+        title: 'VietCold Chain – Xuất khẩu 15 SKU (CIIE 2026 · Foodexpo) & Chuỗi Lạnh 32.000 Tấn',
+        summary: 'Chuẩn hóa Catalogue xuất khẩu 16 trang, gian hàng triển lãm quốc tế và chính sách giá NPP/Đại lý nội địa.',
+        problem: 'Cần chuẩn hóa hình ảnh thực tế đạt chuẩn quốc tế (HACCP, GACC, ISO, FDA) để chào hàng nhà nhập khẩu đồng thời mở rộng kênh NPP/Đại lý nội địa.',
+        solution: 'Quản lý danh mục 15 SKU nông sản sấy & 2 hộp quà Tết 2027; hoàn thiện Catalogue tiếng Anh 16 trang và hiện diện tại Vietnam Foodexpo 2026 & CIIE 2026 (Thượng Hải).',
+        resultMetrics: '15 SKU đạt chuẩn xuất khẩu (HACCP · GACC · ISO · FDA) · Hiện diện tại CIIE 2026 & Foodexpo 2026 · Kho lạnh 32.000 tấn.',
         overview: 'Mở rộng kênh thương mại xuất khẩu và hệ thống phân phối nội địa (NPP, Đại lý, CTV) song hành cùng hạ tầng kho lạnh 32.000 tấn của VietCold Chain.',
         challenge: 'Cần chuẩn hóa hình ảnh sản phẩm thực tế cho đối tác xuất khẩu quốc tế đồng thời thiết lập chính sách chiết khấu minh bạch theo sản lượng cho kênh nội địa.',
         role: 'BD Manager & Export Sales Leader — quản lý danh mục 15 SKU, xây dựng ấn phẩm xuất khẩu và chính sách kênh bán.',
-        strategy: 'Sử dụng 100% ảnh sản phẩm/nhà máy thực tế trong Catalogue A4 16 trang và cấu trúc bảng giá chiết khấu bậc thang trên Google Sheets.',
+        strategy: 'Sử dụng 100% ảnh sản phẩm/nhà máy thực tế trong Catalogue A4 16 trang, bảng giá bậc thang và kết nối trực tiếp tại hội chợ quốc tế.',
         execution: [
           'Hoàn thiện Catalogue xuất khẩu tiếng Anh 16 trang cho 15 SKU (trái cây sấy, sữa chua sấy thăng hoa, Đẳng Sâm Ngọc Linh).',
           'Đóng gói danh mục 2 hộp quà Tết An Khang & Phú Quý 2027 phục vụ khách hàng doanh nghiệp.',
-          'Thiết lập bảng giá chiết khấu bậc thang cho CTV, Đại lý, Nhà phân phối và đối tác xuất khẩu.'
+          'Triển khai gian hàng tại Vietnam Foodexpo 2026 (ANV15, 17) và CIIE 2026 Thượng Hải (Hall 8.1H, Zone 8.1C4-01).'
         ],
         results: [
           'Chuẩn hóa hoàn chỉnh bộ công cụ bán hàng B2B cho cả thị trường xuất khẩu và Phase 1 nội địa.',
-          'Tạo nền tảng minh bạch để làm việc với nhà nhập khẩu và hệ thống phân phối.'
+          'Tạo nền tảng minh bạch để làm việc trực tiếp với nhà nhập khẩu và hệ thống phân phối.'
         ],
         takeaways: [
           'Hình ảnh nhà máy và sản phẩm thực tế tạo niềm tin lớn hơn ảnh minh họa khi chào hàng xuất khẩu.',
@@ -1099,30 +1298,216 @@ window.PORTFOLIO_DATA = {
         ]
       },
       en: {
-        title: 'VietCold Chain – 16-Page Export Catalogue (15 SKUs) & Distribution',
-        summary: 'Standardized English export collateral and tiered distributor pricing.',
-        problem: 'Needed authentic export-grade product presentation paired with transparent volume-tiered margins for domestic distributors.',
-        solution: 'Managed the 15 dried produce SKUs & Tết 2027 gift boxes; produced a 16-page English A4 catalogue with real factory photos and tiered pricing.',
-        resultMetrics: 'Packaged all 15 SKUs into a 16-page English export catalogue plus Phase 1 NPP/Agent pricing tiers.',
-        overview: 'Developing export partnerships and Phase 1 domestic retail/distributor networks alongside VietCold Chain’s 32,000-ton cold storage hub.',
+        title: 'VietCold Chain – 15-SKU Export (CIIE 2026 · Foodexpo) & 32,000-Ton Cold Chain',
+        summary: 'Standardized 16-page English export catalogue, global trade show booths, and tiered distributor pricing.',
+        problem: 'Needed authentic export-grade presentation (HACCP, GACC, ISO, FDA) for global importers paired with transparent margins for domestic distributors.',
+        solution: 'Managed 15 dried produce SKUs & Tết 2027 gift boxes; delivered a 16-page English catalogue and exhibited at Vietnam Foodexpo 2026 & CIIE 2026 Shanghai.',
+        resultMetrics: '15 export-certified SKUs (HACCP · GACC · ISO · FDA) · CIIE 2026 & Foodexpo 2026 booths · 32,000-ton cold storage.',
+        overview: 'Developing export partnerships and Phase 1 domestic distributor networks alongside VietCold Chain’s 32,000-ton cold storage hub.',
         challenge: 'Needed authentic export-grade product presentation paired with transparent volume-tiered pricing for domestic partners.',
         role: 'BD Manager & Export Sales Leader — managed the 15-SKU portfolio, export collateral, and channel pricing.',
-        strategy: 'Featured 100% authentic factory/product photography in a 16-page A4 catalogue backed by Google Sheets tiered pricing models.',
+        strategy: 'Featured 100% authentic factory/product photography in a 16-page A4 catalogue backed by tiered pricing models and international trade shows.',
         execution: [
           'Completed the 16-page English Export Catalogue covering 15 SKUs (dried fruits, freeze-dried yogurt, Ngoc Linh ginseng).',
           'Packaged An Khang & Phú Quý Tết 2027 corporate gift box offerings.',
-          'Built tiered volume-discount pricing sheets for agents, CTVs, and distributors.'
+          'Exhibited at Vietnam Foodexpo 2026 (Booth ANV15, 17) and CIIE 2026 Shanghai (Hall 8.1H, Zone 8.1C4-01).'
         ],
         results: [
           'Standardized end-to-end B2B sales collateral for export and domestic channels.',
-          'Accelerated distributor onboarding with clear margin tiers.'
+          'Accelerated importer and distributor onboarding with clear quality certifications and margin tiers.'
         ],
         takeaways: [
-          'Real factory and product photography outperforms generic renders in B2B export pitching.',
+          'Real factory and booth presence outperforms generic renders in B2B export pitching.',
           'Clear volume tiers remove friction in distributor negotiations.'
         ]
       },
-      tags: ['15 SKUs', '16-Page Catalogue', 'Cold Chain']
+      tags: ['15 SKUs', 'CIIE & Foodexpo', 'Cold Chain']
+    },
+    {
+      id: 'vgs-pigeon-jonzac',
+      category: 'digital',
+      accent: 'amber',
+      image: 'assets/solutions/vgs-pigeon.jpg',
+      imgClass: 'object-contain bg-[#0B1120] p-1.5',
+      badge: 'VGS · TikTok Shop',
+      org: 'Pigeon Việt Nam & Jonzac · VGS Digital',
+      topic: 'digital',
+      link: 'https://digital.vietglobalsupply.vn/services',
+      vi: {
+        title: 'Pigeon Việt Nam & Jonzac Baby Care – KOCs Mẹ & Bé & UGC Gắn Giỏ Hàng TikTok Shop',
+        summary: 'Mạng lưới KOC/UGC review thực tế sữa tắm gội, bình sữa SoftTouch & dung dịch vệ sinh chống hăm gắn giỏ hàng chính hãng.',
+        problem: 'Nhóm khách hàng mẹ bỉm rất thận trọng với quảng cáo trực tiếp — cần bằng chứng trải nghiệm thực tế đáng tin cậy để chốt đơn ngay trên TikTok Shop.',
+        solution: 'Triển khai chuỗi KOCs & UGC Marketing ngành hàng Mẹ & Bé chia sẻ tình huống chăm sóc bé tại nhà, gắn trực tiếp giỏ hàng chính hãng TikTok Shop.',
+        resultMetrics: '1.67K+ tim tự nhiên/video review KOC Mẹ & Bé · Gắn giỏ hàng chính hãng TikTok Shop thúc đẩy đơn hàng trực tiếp.',
+        overview: 'Chiến dịch Content-to-Commerce ngành hàng Mẹ & Bé do VGS Digital triển khai cho hai thương hiệu uy tín Pigeon Việt Nam và Jonzac Baby Care.',
+        challenge: 'Xây dựng niềm tin cao với các bà mẹ trẻ và rút ngắn hành trình từ xem review đến đặt mua sản phẩm chính hãng.',
+        role: 'Business Development Manager — đóng gói giải pháp KOC/UGC gắn giỏ hàng TMĐT.',
+        strategy: 'Tập trung vào ngữ cảnh chăm sóc bé thực tế tại nhà và giải đáp thắc mắc mẹ bỉm để tạo chuyển đổi tự nhiên.',
+        workflow: ['Mom KOC Casting', 'Home-Care UGC', 'TikTok Shop Cart', 'Trust Building', 'Direct Orders'],
+        execution: [
+          'Chuẩn bị chuỗi video KOCs giải đáp thắc mắc mẹ bỉm và giới thiệu ưu đãi bình sữa SoftTouch, sữa tắm gội Pigeon.',
+          'Sản xuất UGC tự nhiên cho dung dịch vệ sinh chống hăm tã Jonzac Baby Care trong bối cảnh gia đình thực tế.',
+          'Gắn giỏ hàng chính hãng trực tiếp trên video để biến lượt xem thành đơn hàng.'
+        ],
+        results: [
+          'Đạt 1.67K+ lượt tim tự nhiên/video review KOC ngành hàng Mẹ & Bé.',
+          'Thúc đẩy trực tiếp lượng truy cập và đơn hàng vào gian hàng chính hãng TikTok Shop.'
+        ],
+        takeaways: [
+          'Trong ngành Mẹ & Bé, sự chân thực tại nhà của KOC tạo tỷ lệ tin tưởng và chuyển đổi cao vượt trội.',
+          'Gắn giỏ hàng trực tiếp trên video giúp loại bỏ tối đa bước rơi rớt khách hàng.'
+        ]
+      },
+      en: {
+        title: 'Pigeon Vietnam & Jonzac Baby Care – Mom KOCs & TikTok Shop UGC',
+        summary: 'Authentic mother-and-baby KOC reviews driving direct TikTok Shop cart conversions.',
+        problem: 'New parents are skeptical of polished ads and rely heavily on authentic peer reviews before buying baby-care essentials.',
+        solution: 'Activated a network of mom KOCs and home-care UGC creators reviewing Pigeon SoftTouch and Jonzac Baby Care with direct TikTok Shop carts.',
+        resultMetrics: '1.67K+ organic likes/KOC review video · Direct official TikTok Shop cart conversion.',
+        overview: 'A Content-to-Commerce campaign delivered by VGS Digital for Pigeon Vietnam and Jonzac Baby Care.',
+        challenge: 'Earning high parental trust while shortening the path from product discovery to official-store checkout.',
+        role: 'Business Development Manager — packaged the KOC/UGC Ecommerce Marketing model.',
+        strategy: 'Focused on genuine at-home baby care routines and Q&A storytelling linked directly to verified TikTok Shop listings.',
+        workflow: ['Mom KOC Casting', 'Home-Care UGC', 'TikTok Shop Cart', 'Trust Building', 'Direct Orders'],
+        execution: [
+          'Produced mom KOC videos answering real parenting questions around Pigeon SoftTouch bottles and bath care.',
+          'Launched natural UGC content featuring Jonzac Baby Care in everyday home environments.',
+          'Linked official TikTok Shop carts directly inside creator videos.'
+        ],
+        results: [
+          'Achieved 1.67K+ organic likes per mom-and-baby KOC review video.',
+          'Drove direct official-store traffic and TikTok Shop orders.'
+        ],
+        takeaways: [
+          'Relatable home-setting UGC converts parents far better than studio commercials.',
+          'Direct in-video shopping carts eliminate drop-offs along the buying journey.'
+        ]
+      },
+      tags: ['1.67K+ Likes', 'TikTok Shop', 'Mom & Baby UGC']
+    },
+    {
+      id: 'vgs-ntpm-ai',
+      category: 'digital',
+      accent: 'amber',
+      image: 'assets/solutions/vgs-ntpm-ai.jpg',
+      imgClass: 'object-contain bg-[#0B1120] p-1.5',
+      badge: 'VGS · AI Visualization',
+      org: 'NTPM (Premier & VinaTissue) · VGS Digital',
+      topic: 'digital',
+      link: 'https://digital.vietglobalsupply.vn/services',
+      vi: {
+        title: 'NTPM (Premier & VinaTissue) – Facebook Always-on & AI từ Mockup Bao bì',
+        summary: 'Tái tạo bối cảnh studio cao cấp trực tiếp từ file bao bì sản phẩm, kết hợp AI Motion Graphic tiết kiệm chi phí.',
+        problem: 'Nhãn hàng FMCG cần sản xuất hình ảnh đồng nhất và tươi mới thường xuyên trên Facebook nhưng chi phí chụp studio truyền thống rất cao và tốn thời gian.',
+        solution: 'Triển khai tuyến nội dung Always-on Content kết hợp AI Motion Graphic và AI Visualization dựng trực tiếp từ file mockup bao bì.',
+        resultMetrics: 'Sản xuất nhanh tuyến Always-on đồng bộ · Tái tạo bối cảnh studio bằng AI Mockup, tối ưu đáng kể chi phí chụp truyền thống.',
+        overview: 'Giải pháp Content Marketing & AI Production do VGS Digital thực hiện cho hai dòng sản phẩm khăn giấy Premier và VinaTissue của NTPM.',
+        challenge: 'Duy trì sự hiện diện mỗi ngày với hình ảnh chuẩn studio cao cấp cho nhiều dòng bao bì mà không đội ngân sách sản xuất.',
+        role: 'Business Development Manager — tư vấn quy trình kết hợp Always-on Content và AI Visualization.',
+        strategy: 'Khai thác tình huống gia đình gần gũi song song với công nghệ AI tái tạo ánh sáng, bối cảnh studio trực tiếp từ file bao bì gốc.',
+        workflow: ['Packaging Mockup', 'AI Studio Render', 'Motion Graphic', 'Always-on Feed', 'Cost Saving'],
+        execution: [
+          'Sản xuất tuyến bài Facebook Always-on khai thác tình huống gia đình và hướng dẫn sử dụng sản phẩm.',
+          'Ứng dụng AI Motion Graphic gia tăng sức hút thị giác cho dòng khăn giấy treo tường VinaTissue.',
+          'Dựng hình ảnh AI Visualization trực tiếp từ file thiết kế bao bì Premier chuẩn thương hiệu.'
+        ],
+        results: [
+          'Hình ảnh thương hiệu đồng nhất, chất lượng studio cao cấp xuyên suốt các tuyến bài.',
+          'Rút ngắn thời gian lên sóng và tiết kiệm đáng kể chi phí chụp ảnh studio truyền thống.'
+        ],
+        takeaways: [
+          'AI Visualization từ bao bì là lợi thế cạnh tranh lớn giúp nhãn hàng FMCG tăng tốc ra mắt nội dung.',
+          'Giữ sự cân bằng giữa hình ảnh studio sắc nét và tình huống gia đình gần gũi giúp tối ưu tương tác.'
+        ]
+      },
+      en: {
+        title: 'NTPM (Premier & VinaTissue) – Always-on Facebook & AI Packaging Mockups',
+        summary: 'Generated studio-grade scenes directly from packaging files with AI Motion Graphics to cut shoot overhead.',
+        problem: 'The FMCG brand needed fresh, consistent daily Facebook visuals without the high cost and long lead times of repeated studio shoots.',
+        solution: 'Combined Always-on Facebook Content with AI Motion Graphics and AI Visualization rendered directly from packaging mockups.',
+        resultMetrics: 'Consistent Always-on cadence · Studio-grade AI Mockup visuals cutting traditional photography costs.',
+        overview: 'Content Marketing & AI Production delivered by VGS Digital for NTPM’s Premier and VinaTissue brands.',
+        challenge: 'Maintaining high-craft visual consistency across product lines while keeping recurring content budgets lean.',
+        role: 'Business Development Manager — scoped the hybrid Always-on Content and AI Visualization workflow.',
+        strategy: 'Blended relatable family storytelling with AI-generated studio environments straight from original packaging designs.',
+        workflow: ['Packaging Mockup', 'AI Studio Render', 'Motion Graphic', 'Always-on Feed', 'Cost Saving'],
+        execution: [
+          'Produced daily Always-on Facebook posts featuring practical family moments.',
+          'Delivered AI Motion Graphics showcasing VinaTissue wall-mounted tissue benefits.',
+          'Rendered brand-consistent studio scenes directly from Premier packaging files.'
+        ],
+        results: [
+          'Achieved unified, studio-grade brand visuals across ongoing social feeds.',
+          'Accelerated production turnaround and significantly lowered studio photography costs.'
+        ],
+        takeaways: [
+          'Packaging-to-scene AI Visualization creates a major speed and cost advantage for FMCG marketers.',
+          'Pairing studio-grade hero assets with everyday family context keeps engagement authentic.'
+        ]
+      },
+      tags: ['AI Mockup', 'Always-on', 'Motion Graphic']
+    },
+    {
+      id: 'vgs-temenos-german',
+      category: 'digital',
+      accent: 'amber',
+      image: 'assets/solutions/vgs-temenos.jpg',
+      imgClass: 'object-contain bg-[#0B1120] p-1.5',
+      badge: 'VGS · 60+ VIP RSVP',
+      org: 'Tổng Lãnh sự quán Đức & Temenos · VGS Digital',
+      topic: 'digital',
+      link: 'https://digital.vietglobalsupply.vn/services',
+      vi: {
+        title: 'Tổng Lãnh sự quán Đức & Temenos – Overseas KOCs & Hội thảo B2B 60+ VIP',
+        summary: 'Điều phối KOC quốc tế tại Đức (Make it in Germany) & tổ chức trọn gói hội thảo ngân hàng “Banks of Tomorrow” tại Campuchia.',
+        problem: 'Đáp ứng tiêu chuẩn ngoại giao/quốc tế khắt khe cho cả chiến dịch truyền thông xuyên biên giới lẫn sự kiện B2B cấp lãnh đạo ngân hàng.',
+        solution: 'Quản lý mạng lưới Overseas KOCs tại Đức với thông điệp chính thống và tổ chức trọn gói hội thảo “Banks of Tomorrow” (mời khách, RSVP, vận hành & báo cáo).',
+        resultMetrics: 'Overseas KOCs tại Đức (Make it in Germany) · 60+ khách mời cấp cao (RSVP) tại hội thảo Temenos Campuchia.',
+        overview: 'Hai dự án tiêu biểu khẳng định năng lực quốc tế của VGS Digital: điều phối KOC tại Đức cho Tổng Lãnh sự quán Đức tại TP.HCM và tổ chức hội thảo B2B cho tập đoàn công nghệ ngân hàng Temenos.',
+        challenge: 'Kiểm soát tính chính xác tuyệt đối của thông điệp đối ngoại và đảm bảo trải nghiệm chuyên nghiệp cho hơn 60 lãnh đạo cấp cao tham dự hội thảo.',
+        role: 'Business Development Manager — định vị năng lực triển khai dự án quốc tế & B2B Event trọn gói.',
+        strategy: 'Quy trình quản lý nội dung chặt chẽ với KOC bản địa tại Đức kết hợp kịch bản vận hành hội thảo B2B chuẩn mực từ khâu mời khách đến báo cáo hậu sự kiện.',
+        workflow: ['Overseas KOC Ops', 'Policy Compliance', 'VIP Invitation', 'Event Execution', 'Post-Event Report'],
+        execution: [
+          'Điều phối mạng lưới KOCs đang sống tại Đức chia sẻ thông tin chính thống về học tập và làm việc (Make it in Germany).',
+          'Mời khách, quản lý danh sách 60+ RSVP cấp cao và thiết kế hoạt động cho hội thảo “Banks of Tomorrow” tại Campuchia.',
+          'Tổng hợp tư liệu và bàn giao báo cáo hậu sự kiện chuyên nghiệp cho đối tác Temenos.'
+        ],
+        results: [
+          'Triển khai mượt mà mạng lưới Overseas KOCs chuẩn thông tin chính thống cho Tổng Lãnh sự quán Đức.',
+          'Thu hút và đón tiếp thành công hơn 60 khách mời cấp cao (RSVP) tại hội thảo B2B Temenos.'
+        ],
+        takeaways: [
+          'Kinh nghiệm phối hợp cùng cơ quan ngoại giao và tập đoàn tài chính toàn cầu là bảo chứng uy tín mạnh mẽ nhất cho B2B.',
+          'Vận hành sự kiện cấp cao đòi hỏi kỷ luật chặt chẽ ở cả khâu trước, trong và sau sự kiện.'
+        ]
+      },
+      en: {
+        title: 'German Consulate & Temenos – Overseas KOCs & 60+ VIP B2B Seminar',
+        summary: 'Managed Germany-based KOCs (Make it in Germany) & turnkey “Banks of Tomorrow” seminar in Cambodia (60+ senior RSVPs).',
+        problem: 'Meeting strict diplomatic and enterprise banking standards across both cross-border creator messaging and C-level B2B events.',
+        solution: 'Coordinated overseas KOCs in Germany with vetted messaging and ran end-to-end event ops for Temenos’s “Banks of Tomorrow” seminar.',
+        resultMetrics: 'Overseas KOC network in Germany · 60+ senior executive RSVPs at Temenos Cambodia.',
+        overview: 'Two flagship international engagements demonstrating VGS Digital’s cross-border reach: Germany-based KOC management for the German Consulate General in HCMC and turnkey B2B event execution for banking tech leader Temenos.',
+        challenge: 'Ensuring strict message accuracy for official diplomatic programs and executive-grade hospitality for 60+ banking leaders.',
+        role: 'Business Development Manager — positioned cross-border KOC management and turnkey B2B event capabilities.',
+        strategy: 'Paired rigorous content vetting with overseas creators alongside structured executive RSVP and event operations.',
+        workflow: ['Overseas KOC Ops', 'Policy Compliance', 'VIP Invitation', 'Event Execution', 'Post-Event Report'],
+        execution: [
+          'Managed creators based in Germany delivering official study-and-work guidance for Make it in Germany.',
+          'Handled executive invitations, 60+ RSVP tracking, and agenda logistics for “Banks of Tomorrow” in Cambodia.',
+          'Delivered comprehensive post-event reporting and documentation for Temenos.'
+        ],
+        results: [
+          'Successfully executed vetted overseas KOC communications for the German Consulate General.',
+          'Hosted 60+ senior B2B guests (RSVPs) smoothly at the Temenos Cambodia seminar.'
+        ],
+        takeaways: [
+          'Delivering for diplomatic missions and global fintech leaders proves enterprise-grade reliability.',
+          'Disciplined pre-, on-site, and post-event workflows define executive B2B seminar quality.'
+        ]
+      },
+      tags: ['Overseas KOCs', '60+ VIP RSVP', 'B2B Seminar']
     },
     {
       id: 'b2b-steel-triumph',
