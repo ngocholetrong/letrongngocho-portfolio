@@ -162,12 +162,12 @@
         const val = currentLang === 'en' ? item.valueEn : item.value;
         const iconName = trustIcons[idx % trustIcons.length];
         return `
-          <div class="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4">
+          <div class="px-2 py-1 lg:px-0 lg:py-4 lg:first:pt-1 lg:last:pb-1 flex flex-col items-center text-center lg:flex-row lg:items-center lg:justify-between lg:text-left lg:gap-4">
             <div class="min-w-0">
-              <p class="font-display text-3xl sm:text-4xl font-bold tracking-tight tabular-nums ${tone.text}">${val}</p>
-              <p class="text-xs text-zinc-600 dark:text-zinc-300 mt-1 font-medium leading-snug">${item[currentLang]}</p>
+              <p class="font-display text-xl sm:text-2xl lg:text-4xl font-bold tracking-tight tabular-nums ${tone.text}">${val}</p>
+              <p class="text-[10px] sm:text-[11px] lg:text-xs text-zinc-600 dark:text-zinc-300 mt-0.5 lg:mt-1 font-medium leading-tight lg:leading-snug">${item[currentLang]}</p>
             </div>
-            <span class="w-11 h-11 rounded-2xl ${tone.icon} flex items-center justify-center shrink-0">
+            <span class="hidden lg:flex w-11 h-11 rounded-2xl ${tone.icon} items-center justify-center shrink-0">
               <i data-lucide="${iconName}" class="w-5 h-5" aria-hidden="true"></i>
             </span>
           </div>
@@ -194,12 +194,12 @@
           ? 'bg-zinc-950 dark:bg-[#BEF264] text-[#BEF264] dark:text-zinc-950 border-zinc-950 dark:border-[#BEF264] shadow-md'
           : 'bg-white dark:bg-[#0E0E12] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.09] hover:border-lime-600 dark:hover:border-[#BEF264]/50';
         return `
-          <button type="button" role="tab" aria-selected="${isActive}" data-solution-tab="${sol.id}" class="text-left rounded-2xl border p-4 transition-all cursor-pointer flex items-center justify-between gap-3 ${cls}">
+          <button type="button" role="tab" aria-selected="${isActive}" data-solution-tab="${sol.id}" class="w-[68vw] max-w-[230px] shrink-0 snap-center sm:w-auto sm:max-w-none text-left rounded-2xl border p-3.5 sm:p-4 transition-all cursor-pointer flex items-center justify-between gap-2.5 sm:gap-3 ${cls}">
             <div class="min-w-0">
-              <p class="font-mono-code text-[10px] font-bold opacity-80">${meta.code}</p>
-              <p class="font-display text-sm sm:text-base font-bold truncate mt-0.5">${meta[currentLang]}</p>
+              <p class="font-mono-code text-[10px] font-bold opacity-80 truncate">${meta.code}</p>
+              <p class="font-display text-xs sm:text-base font-bold truncate mt-0.5">${meta[currentLang]}</p>
             </div>
-            <i data-lucide="${sol.icon}" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <i data-lucide="${sol.icon}" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" aria-hidden="true"></i>
           </button>
         `;
       })
@@ -330,7 +330,7 @@
         const num = String(idx + 1).padStart(2, '0');
 
         return `
-          <article class="spotlight-card group rounded-[24px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} overflow-hidden shadow-sm transition-all grid lg:grid-cols-12 items-stretch print-card">
+          <article class="spotlight-card group w-[86vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none rounded-[24px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} overflow-hidden shadow-sm transition-all flex flex-col md:grid md:grid-cols-12 items-stretch print-card">
             <a href="case-study.html?id=${encodeURIComponent(p.id)}" class="lg:col-span-4 block aspect-[16/10] lg:aspect-auto lg:min-h-[210px] w-full overflow-hidden border-b lg:border-b-0 lg:border-r border-zinc-200/80 dark:border-white/[0.08] bg-zinc-950 relative no-print">
               <img src="${p.image}" alt="${content.title}" loading="lazy" class="w-full h-full ${p.imgClass || 'object-cover'} group-hover:scale-[1.03] transition-transform duration-500" />
               <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
@@ -444,7 +444,7 @@
           const copy = grp[currentLang];
           const tone = ACCENT_MAP[grp.accent] || ACCENT_MAP.sky;
           return `
-            <article class="spotlight-card bento-card rounded-[20px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} p-4 flex flex-col gap-3 transition-all print-card">
+            <article class="spotlight-card bento-card w-[76vw] max-w-[270px] shrink-0 snap-center sm:w-auto sm:max-w-none rounded-[20px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} p-4 flex flex-col gap-3 transition-all print-card">
               <div class="flex items-center gap-2.5">
                 <span class="w-9 h-9 rounded-xl ${tone.icon} flex items-center justify-center shrink-0">
                   <i data-lucide="${grp.icon}" class="w-4 h-4" aria-hidden="true"></i>
@@ -525,7 +525,7 @@
               : '';
           const locText = copy.location || copy.meta || '';
           return `
-          <button type="button" data-event-id="${item.id}" class="group relative aspect-[16/10] w-full rounded-[24px] bg-zinc-950 border border-zinc-200 dark:border-white/[0.1] hover:border-[#BEF264] overflow-hidden text-left shadow-sm transition-all cursor-pointer print-card">
+          <button type="button" data-event-id="${item.id}" class="group relative aspect-[16/10] w-[86vw] max-w-[350px] shrink-0 snap-center md:w-auto md:max-w-none rounded-[24px] bg-zinc-950 border border-zinc-200 dark:border-white/[0.1] hover:border-[#BEF264] overflow-hidden text-left shadow-sm transition-all cursor-pointer print-card">
             <img src="${coverSrc}" alt="${copy.title}" loading="lazy" class="w-full h-full ${item.coverClass || 'object-cover object-center'} group-hover:scale-[1.04] transition-transform duration-500" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
             <span class="absolute top-3 left-3 rounded-full bg-[#BEF264] text-zinc-950 px-2.5 py-0.5 font-mono-code text-[10px] font-extrabold shadow">${dateLabel}</span>
@@ -1013,7 +1013,7 @@
   }
 
   function setupScrollSpy() {
-    const sections = ['solutions', 'case-studies', 'credibility', 'social-proof', 'contact']
+    const sections = ['top', 'solutions', 'case-studies', 'credibility', 'social-proof', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navLinks = document.querySelectorAll('.nav-link');

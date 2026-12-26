@@ -135,6 +135,37 @@ button:focus-visible,
   box-shadow: 0 0 22px rgba(190, 242, 100, 0.35);
 }
 
+/* Native App Mobile Helpers */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-tab-bar {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.mobile-tab-link {
+  border-radius: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-tab-link.is-active {
+  background-color: #09090B;
+  color: #BEF264 !important;
+  font-weight: 800;
+}
+
+.dark .mobile-tab-link.is-active {
+  background-color: #BEF264;
+  color: #09090B !important;
+  box-shadow: 0 0 18px rgba(190, 242, 100, 0.28);
+}
+
 /* Infinite Kinetic Marquee Ticker */
 @keyframes kineticMarquee {
   0% { transform: translateX(0); }
@@ -325,8 +356,9 @@ html:not(.dark) .bg-aurora-orb {
 
 @media (max-width: 639px) {
   .hero-orbit-stage {
-    --orbit-r-inner: 76px;
-    --orbit-r-outer: 116px;
+    height: 296px !important;
+    --orbit-r-inner: 68px;
+    --orbit-r-outer: 108px;
   }
 }
 
