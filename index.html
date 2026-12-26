@@ -20,7 +20,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Quicksand:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -30,105 +30,173 @@
         extend: {
           fontFamily: {
             sans: ['"Manrope"', '"Inter"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace']
           }
         }
       }
     };
   </script>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=2026bento3" />
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-  <script src="js/data.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/data.js?v=2026bento3" defer></script>
+  <script src="js/app.js?v=2026bento3" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#060A14] dark:text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950 transition-colors duration-300">
+<body class="dot-matrix-bg bg-[#F4F4F5] text-zinc-950 dark:bg-[#050507] dark:text-zinc-100 antialiased selection:bg-[#BEF264] selection:text-zinc-950 transition-colors duration-300">
 
-  <!-- Sticky Navigation -->
-  <header class="fixed top-0 inset-x-0 z-40 glass-nav bg-white/90 dark:bg-[#060A14]/90 border-b border-slate-200/80 dark:border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <img src="assets/hero-avatar-goz.jpg" alt="Lê Trọng Ngọc Hồ" class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-sky-500/50 dark:ring-cyan-400/70 group-hover:ring-cyan-400 transition-all shrink-0 shadow-sm" />
-        <div class="leading-tight">
-          <span class="block font-youthful font-bold text-[15px] sm:text-base tracking-tight text-slate-900 dark:text-white" data-i18n="brand_greeting">Xin chào, mình là Ngọc Hồ</span>
-          <span class="block text-[11px] font-medium text-slate-500 dark:text-cyan-400/90">letrongngocho.cv</span>
+  <!-- Full-Page Dynamic Animated Background (Aurora Orbs + Kinetic Particle Constellation) -->
+  <div id="dynamicBg" class="fixed inset-0 z-0 pointer-events-none overflow-hidden no-print" aria-hidden="true">
+    <div class="bg-aurora-orb bg-aurora-1"></div>
+    <div class="bg-aurora-orb bg-aurora-2"></div>
+    <div class="bg-aurora-orb bg-aurora-3"></div>
+    <canvas id="kineticBgCanvas" class="w-full h-full opacity-75 dark:opacity-90"></canvas>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[2px] z-50 w-0 bg-gradient-to-r from-[#BEF264] via-emerald-400 to-purple-500 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Desktop Ultra-Slim 76px OS Icon Rail (xl+) -->
+  <aside id="osSidebar" aria-label="OS Sidebar Navigation" class="hidden xl:flex fixed left-4 top-4 bottom-4 w-[76px] z-40 flex-col items-center justify-between rounded-[24px] bg-white/95 dark:bg-[#0E0E12]/95 backdrop-blur-xl border border-zinc-200 dark:border-white/[0.1] py-4 px-2.5 shadow-xl no-print">
+    <!-- Top Avatar -->
+    <a href="#top" class="relative group p-[2px] rounded-full bg-gradient-to-tr from-[#BEF264] via-emerald-400 to-purple-500 shrink-0" aria-label="Lê Trọng Ngọc Hồ">
+      <img src="assets/hero-avatar-goz.jpg" alt="Lê Trọng Ngọc Hồ" class="w-10 h-10 rounded-full object-cover object-top block bg-zinc-900" />
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-zinc-950 text-[#BEF264] border border-white/10 text-xs font-bold whitespace-nowrap shadow-lg" data-i18n="brand_greeting">Xin chào, mình là Ngọc Hồ</span>
+    </a>
+
+    <!-- Middle 6 Compact Icon Links -->
+    <nav class="flex flex-col items-center gap-2" aria-label="Primary Sidebar Navigation">
+      <a href="#top" class="nav-link os-sidebar-link group relative w-11 h-11 flex items-center justify-center rounded-2xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.08] transition-all" aria-label="Overview">
+        <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 px-2.5 py-1 rounded-lg bg-zinc-950 text-[#BEF264] border border-white/10 text-[11px] font-bold whitespace-nowrap shadow-lg">Overview</span>
+      </a>
+      <a href="#solutions" class="nav-link os-sidebar-link group relative w-11 h-11 flex items-center justify-center rounded-2xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.08] transition-all" aria-label="Giải pháp">
+        <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 px-2.5 py-1 rounded-lg bg-zinc-950 text-[#BEF264] border border-white/10 text-[11px] font-bold whitespace-nowrap shadow-lg" data-i18n="nav_solutions">Giải pháp</span>
+      </a>
+      <a href="#case-studies" class="nav-link os-sidebar-link group relative w-11 h-11 flex items-center justify-center rounded-2xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.08] transition-all" aria-label="Dự án tiêu biểu">
+        <i data-lucide="rocket" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 px-2.5 py-1 rounded-lg bg-zinc-950 text-[#BEF264] border border-white/10 text-[11px] font-bold whitespace-nowrap shadow-lg" data-i18n="nav_cases">Dự án tiêu biểu</span>
+      </a>
+      <a href="#credibility" class="nav-link os-sidebar-link group relative w-11 h-11 flex items-center justify-center rounded-2xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.08] transition-all" aria-label="Kinh nghiệm">
+        <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 px-2.5 py-1 rounded-lg bg-zinc-950 text-[#BEF264] border border-white/10 text-[11px] font-bold whitespace-nowrap shadow-lg" data-i18n="nav_credibility">Kinh nghiệm</span>
+      </a>
+      <a href="#social-proof" class="nav-link os-sidebar-link group relative w-11 h-11 flex items-center justify-center rounded-2xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.08] transition-all" aria-label="Đối tác">
+        <i data-lucide="handshake" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 px-2.5 py-1 rounded-lg bg-zinc-950 text-[#BEF264] border border-white/10 text-[11px] font-bold whitespace-nowrap shadow-lg" data-i18n="nav_proof">Đối tác</span>
+      </a>
+      <a href="#contact" class="nav-link os-sidebar-link group relative w-11 h-11 flex items-center justify-center rounded-2xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.08] transition-all" aria-label="Liên hệ">
+        <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 px-2.5 py-1 rounded-lg bg-zinc-950 text-[#BEF264] border border-white/10 text-[11px] font-bold whitespace-nowrap shadow-lg" data-i18n="nav_contact">Liên hệ</span>
+      </a>
+    </nav>
+
+    <!-- Bottom Compact Controls -->
+    <div class="flex flex-col items-center gap-2 pt-3 border-t border-zinc-200 dark:border-white/[0.08] w-full">
+      <button id="langToggle" type="button" aria-pressed="false" class="lang-toggle-btn w-10 h-9 rounded-xl text-[11px] font-mono-code font-bold text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] hover:border-lime-600 dark:hover:border-[#BEF264]/60 transition-colors cursor-pointer" aria-label="Switch language">
+        EN
+      </button>
+      <button id="themeToggle" type="button" aria-pressed="true" class="theme-toggle-btn w-10 h-9 flex items-center justify-center rounded-xl text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] hover:border-lime-600 dark:hover:border-[#BEF264]/60 transition-colors cursor-pointer" aria-label="Toggle theme">
+        <i data-lucide="moon" class="w-3.5 h-3.5 dark:hidden" aria-hidden="true"></i>
+        <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block text-[#BEF264]" aria-hidden="true"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Compact Top Bar (Mobile & Tablet < 1280px) -->
+  <header id="siteHeader" class="xl:hidden fixed top-0 inset-x-0 z-40 glass-nav bg-white/85 dark:bg-[#050507]/85 border-b border-zinc-200/80 dark:border-white/[0.08]">
+    <div class="px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2 min-w-0 shrink">
+        <span class="relative p-[2px] rounded-full bg-gradient-to-tr from-[#BEF264] via-emerald-400 to-purple-500 shrink-0">
+          <img src="assets/hero-avatar-goz.jpg" alt="Lê Trọng Ngọc Hồ" class="w-8 h-8 rounded-full object-cover object-top block bg-zinc-900" />
+        </span>
+        <div class="leading-tight min-w-0">
+          <span class="block font-youthful font-bold text-[13px] sm:text-sm text-zinc-950 dark:text-white truncate" data-i18n="brand_greeting">Xin chào, mình là Ngọc Hồ</span>
+          <span class="block text-[10px] font-mono-code text-zinc-500 dark:text-[#BEF264]/85 truncate">letrongngocho.cv</span>
         </div>
       </a>
-
-      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-slate-600 dark:text-slate-300" aria-label="Primary Navigation">
-        <a href="#solutions" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_solutions">Giải pháp</a>
-        <a href="#case-studies" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_cases">Dự án tiêu biểu</a>
-        <a href="#credibility" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_credibility">Kinh nghiệm</a>
-        <a href="#social-proof" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_proof">Đối tác</a>
-        <a href="#contact" class="nav-link hover:text-sky-600 dark:hover:text-cyan-400 transition-colors" data-i18n="nav_contact">Liên hệ</a>
-      </nav>
-
-      <div class="flex items-center gap-2 shrink-0 text-slate-800 dark:text-slate-100">
-        <button id="langToggle" type="button" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Switch language">
-          EN
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" aria-pressed="false" class="lang-toggle-btn h-8 px-2.5 rounded-lg text-[11px] font-mono-code font-bold text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] cursor-pointer" aria-label="Switch language">EN</button>
+        <button type="button" aria-pressed="true" class="theme-toggle-btn h-8 w-8 flex items-center justify-center rounded-lg text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] cursor-pointer" aria-label="Toggle theme">
+          <i data-lucide="moon" class="w-3.5 h-3.5 dark:hidden" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block text-[#BEF264]" aria-hidden="true"></i>
         </button>
-        <button id="themeToggle" type="button" aria-pressed="true" class="p-2 rounded-lg text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Toggle theme">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden" aria-hidden="true"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400" aria-hidden="true"></i>
-        </button>
-        <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Open menu">
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="h-8 w-8 flex items-center justify-center rounded-lg text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] cursor-pointer" aria-label="Open menu">
           <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Nav Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060A14] px-4 py-3 space-y-1">
-      <a href="#solutions" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_solutions">Giải pháp</a>
-      <a href="#case-studies" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_cases">Dự án tiêu biểu</a>
-      <a href="#credibility" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_credibility">Kinh nghiệm</a>
-      <a href="#social-proof" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_proof">Đối tác</a>
-      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900" data-i18n="nav_contact">Liên hệ</a>
+    <div id="mobileMenu" class="hidden border-t border-zinc-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#050507]/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="#solutions" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-white/[0.06]" data-i18n="nav_solutions">Giải pháp</a>
+      <a href="#case-studies" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-white/[0.06]" data-i18n="nav_cases">Dự án tiêu biểu</a>
+      <a href="#credibility" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-white/[0.06]" data-i18n="nav_credibility">Kinh nghiệm</a>
+      <a href="#social-proof" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-white/[0.06]" data-i18n="nav_proof">Đối tác</a>
+      <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-white/[0.06]" data-i18n="nav_contact">Liên hệ</a>
     </div>
   </header>
 
-  <main id="top" class="pt-16">
-    <!-- =====================================================================
-         KHỐI 1 · HERO SECTION & TRUST BAR
-         ===================================================================== -->
-    <section class="relative overflow-hidden hero-grid-pattern border-b border-slate-200/80 dark:border-slate-800/80">
-      <div class="absolute inset-0 pointer-events-none overflow-hidden no-print">
-        <img src="assets/hero-bg.jpg" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-15 dark:opacity-20" />
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-50/90 via-slate-50/80 to-slate-50/95 dark:from-[#060A14]/90 dark:via-[#060A14]/85 dark:to-[#060A14]/95"></div>
+  <!-- Main OS Workspace Container (Maximized width with 76px rail) -->
+  <div class="relative z-10 xl:pl-[104px]">
+    <main id="top" class="pt-14 xl:pt-4 px-3 sm:px-6 max-w-[1400px] mx-auto space-y-14 sm:space-y-20">
+
+      <!-- Desktop 1-Line Identity Bar (Unclipped greeting) -->
+      <div class="hidden xl:flex items-center justify-between pt-1">
+        <div class="flex items-center gap-2.5">
+          <span class="font-youthful font-bold text-base text-zinc-950 dark:text-white" data-i18n="brand_greeting">Xin chào, mình là Ngọc Hồ</span>
+          <span class="font-mono-code text-xs text-zinc-500 dark:text-zinc-400">· letrongngocho.cv</span>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.09] font-mono-code text-[11px] font-bold text-zinc-700 dark:text-[#BEF264]">
+          <span class="w-1.5 h-1.5 rounded-full bg-lime-600 dark:bg-[#BEF264] animate-pulse"></span>
+          ViHAT · VGS · VCC // 2026
+        </span>
       </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 relative">
-        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <!-- Left: Positioning Headline, Sub-headline & Direct CTAs -->
-          <div class="lg:col-span-7 space-y-5 min-w-0">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#0D1424]/95 border border-slate-200 dark:border-cyan-500/30 shadow-sm text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-cyan-300">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <!-- =================================================================
+           HERO — 3-BAND KINETIC POSTER (FULL-WIDTH BANNER + 3-COL BENTO + MARQUEE)
+           ================================================================= -->
+      <section class="pt-4 xl:pt-0 space-y-3.5">
+        <!-- Band 1: Full-Width Statement Poster -->
+        <div class="spotlight-card relative rounded-[28px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] p-6 sm:p-10 lg:p-12 overflow-hidden shadow-sm">
+          <div class="ambient-glow absolute -top-24 -right-24 w-80 h-80 rounded-full bg-purple-500/35"></div>
+          <div class="ambient-glow absolute -bottom-28 left-1/4 w-80 h-80 rounded-full bg-[#BEF264]/20"></div>
+          <div class="relative z-10 max-w-4xl space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lime-100 dark:bg-[#BEF264]/15 border border-lime-300 dark:border-[#BEF264]/35 text-[10px] sm:text-[11px] font-mono-code font-bold tracking-wider uppercase text-lime-900 dark:text-[#BEF264]">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-500 dark:bg-[#BEF264] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-lime-600 dark:bg-[#BEF264]"></span>
+              </span>
               <span data-i18n="hero_badge">HỒ SƠ NĂNG LỰC CÁ NHÂN · B2B EXECUTIVE PROFILE</span>
             </div>
 
-            <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.16] text-slate-900 dark:text-white" data-i18n="hero_headline">
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.15] text-zinc-950 dark:text-white" data-i18n="hero_headline">
               Đồng hành doanh nghiệp tăng trưởng B2B, chuyển đổi số &amp; mở rộng phân phối
             </h1>
 
-            <p class="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed" data-i18n="hero_subheadline">
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 max-w-2xl leading-relaxed line-clamp-2" data-i18n="hero_subheadline">
               Kết hợp tư vấn giải pháp chăm sóc khách hàng đa kênh (Zalo, OMICall, eSMS), chiến lược Digital Marketing thực chiến và phát triển chuỗi cung ứng lạnh – xuất khẩu.
             </p>
+          </div>
+        </div>
 
-            <!-- 3-Metric Trust Bar inside Hero Left -->
-            <div id="trustBarGrid" class="grid sm:grid-cols-3 gap-3.5 pt-2">
-              <!-- Rendered by js/app.js -->
-            </div>
+        <!-- Band 2: 3-Column Asymmetric Bento Row (Telemetry Stack | Orbit | Ecosystem Dock) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+          <!-- Left: Vertical 3-Row Telemetry Stack (5+ năm / 3 hệ sinh thái / 200+ khách hàng) -->
+          <div id="trustBarGrid" class="lg:col-span-4 rounded-[26px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] p-5 flex flex-col justify-between divide-y divide-zinc-200/80 dark:divide-white/[0.08] shadow-sm">
+            <!-- Rendered by js/app.js -->
           </div>
 
-          <!-- Right: Sharp Portrait + Continuous Solution Orbit Showcase -->
+          <!-- Center: 11-Icon Continuous Orbit Chamber -->
           <div class="lg:col-span-5 min-w-0">
-            <div class="hero-orbit-card rounded-3xl bg-white/95 dark:bg-[#0D1424]/95 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xl max-w-md mx-auto">
-              <div class="hero-orbit-stage relative h-[346px] sm:h-[396px] rounded-2xl overflow-hidden bg-[#060A14] border border-slate-800/90 flex items-center justify-center">
-                <img src="assets/ecosystem-orbit-bg.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
-                <div class="absolute inset-0 bg-radial from-cyan-500/10 via-transparent to-[#060A14]/90 pointer-events-none"></div>
+            <div class="hero-orbit-card h-full rounded-[26px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] p-4 flex flex-col justify-between shadow-sm">
+              <div class="hero-orbit-stage relative h-[320px] sm:h-[360px] rounded-2xl overflow-hidden bg-[#07070A] border border-white/[0.08] flex items-center justify-center">
+                <img src="assets/ecosystem-orbit-bg.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none" />
+                <div class="absolute inset-0 bg-radial from-purple-500/15 via-transparent to-[#07070A]/90 pointer-events-none"></div>
 
-                <!-- Decorative Concentric Ring Guides -->
-                <div class="absolute w-[160px] h-[160px] sm:w-[192px] sm:h-[192px] rounded-full border border-dashed border-cyan-400/30 pointer-events-none"></div>
-                <div class="absolute w-[244px] h-[244px] sm:w-[292px] sm:h-[292px] rounded-full border border-slate-700/60 pointer-events-none"></div>
+                <!-- Decorative Concentric Ring Guides (Acid Lime / Violet) -->
+                <div class="absolute w-[160px] h-[160px] sm:w-[192px] sm:h-[192px] rounded-full border border-dashed border-[#BEF264]/40 pointer-events-none"></div>
+                <div class="absolute w-[244px] h-[244px] sm:w-[292px] sm:h-[292px] rounded-full border border-purple-400/25 pointer-events-none"></div>
 
                 <!-- Inner Orbit Ring (5 Nodes every 72°) -->
                 <div class="orbit-track-inner absolute inset-0 pointer-events-none">
@@ -243,72 +311,117 @@
 
                 <!-- Center Sharp Executive Portrait -->
                 <div class="relative z-10 flex flex-col items-center">
-                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-sky-500 to-emerald-400 shadow-[0_0_32px_rgba(34,211,238,0.35)]">
-                    <img src="assets/hero-avatar-goz.jpg" alt="Lê Trọng Ngọc Hồ" class="w-full h-full rounded-full object-cover object-top bg-slate-900" />
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-[#BEF264] via-emerald-400 to-purple-500 shadow-[0_0_32px_rgba(190,242,100,0.35)]">
+                    <img src="assets/hero-avatar-goz.jpg" alt="Lê Trọng Ngọc Hồ" class="w-full h-full rounded-full object-cover object-top bg-zinc-900" />
                   </div>
                 </div>
               </div>
-
-              <!-- Centered Executive Nameplate Below Orbit -->
               <div class="mt-3 text-center">
-                <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">Lê Trọng Ngọc Hồ</p>
-                <p class="text-[11px] font-semibold text-sky-600 dark:text-cyan-400 mt-0.5" data-i18n="hero_card_role">Sales Leader (ViHAT) · BD Manager (VGS &amp; VCC)</p>
-              </div>
-
-              <div class="grid grid-cols-3 gap-2 mt-3.5 text-center">
-                <a href="#solutions" data-jump-solution="vihat" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500 dark:hover:border-cyan-400 p-2 transition-colors">
-                  <span class="h-10 w-full rounded-lg bg-white px-2 py-1.5 flex items-center justify-center border border-slate-200/80 shadow-sm mb-1.5">
-                    <img src="assets/logos/vihat.png" alt="ViHAT Solutions" class="max-h-7 max-w-full w-auto object-contain" />
-                  </span>
-                  <span class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Zalo · AI CX</span>
-                </a>
-                <a href="#solutions" data-jump-solution="vgs" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-amber-500 dark:hover:border-amber-400 p-2 transition-colors">
-                  <span class="h-10 w-full rounded-lg bg-white px-2 py-1.5 flex items-center justify-center border border-slate-200/80 shadow-sm mb-1.5">
-                    <img src="assets/logos/vgs.png" alt="VietGlobal Supply" class="max-h-7 max-w-full w-auto object-contain" />
-                  </span>
-                  <span class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Digital · Supply</span>
-                </a>
-                <a href="#solutions" data-jump-solution="vcc" class="hero-unit-pill rounded-xl bg-slate-50 dark:bg-[#060A14] border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-400 p-2 transition-colors">
-                  <span class="h-10 w-full rounded-lg bg-white px-2 py-1.5 flex items-center justify-center border border-slate-200/80 shadow-sm mb-1.5">
-                    <img src="assets/logos/vcc.png" alt="VietCold Chain" class="max-h-7 max-w-full w-auto object-contain" />
-                  </span>
-                  <span class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">Cold · Export</span>
-                </a>
+                <p class="font-display text-sm sm:text-base font-bold text-zinc-950 dark:text-white">Lê Trọng Ngọc Hồ</p>
+                <p class="text-[11px] font-mono-code font-semibold text-lime-700 dark:text-[#BEF264] mt-0.5" data-i18n="hero_card_role">Sales Leader (ViHAT) · BD Manager (VGS &amp; VCC)</p>
               </div>
             </div>
           </div>
+
+          <!-- Right: Vertical 3-Ecosystem Quick-Jump Stack (Large Transparent Logo Backdrop) -->
+          <div class="lg:col-span-3 flex flex-col gap-3.5">
+            <a href="#solutions" data-jump-solution="vihat" class="hero-unit-pill spotlight-card relative flex-1 min-h-[118px] rounded-[22px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] hover:border-lime-600 dark:hover:border-[#BEF264]/60 p-5 flex flex-col justify-between overflow-hidden transition-all group shadow-sm">
+              <img src="assets/logos/vihat-nobg.png" alt="ViHAT Solutions" class="absolute right-2 top-1/2 -translate-y-1/2 h-[72%] max-w-[68%] w-auto object-contain opacity-30 dark:opacity-25 group-hover:opacity-55 group-hover:scale-105 transition-all duration-300 pointer-events-none select-none" />
+              <div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent dark:from-[#0E0E12] dark:via-[#0E0E12]/75 dark:to-transparent pointer-events-none"></div>
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono-code font-bold text-lime-700 dark:text-[#BEF264]">01 // MARTECH</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-lime-700 dark:group-hover:text-[#BEF264] transition-colors shrink-0" aria-hidden="true"></i>
+              </div>
+              <div class="relative z-10">
+                <p class="font-display text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-tight">CSKH &amp; Zalo AI</p>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Zalo · AI CX · eSMS</p>
+              </div>
+            </a>
+
+            <a href="#solutions" data-jump-solution="vgs" class="hero-unit-pill spotlight-card relative flex-1 min-h-[118px] rounded-[22px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] hover:border-purple-500 dark:hover:border-purple-400/60 p-5 flex flex-col justify-between overflow-hidden transition-all group shadow-sm">
+              <img src="assets/logos/vgs-nobg.png" alt="VietGlobal Supply" class="absolute right-2 top-1/2 -translate-y-1/2 h-[78%] max-w-[66%] w-auto object-contain opacity-30 dark:opacity-30 group-hover:opacity-55 group-hover:scale-105 transition-all duration-300 pointer-events-none select-none" />
+              <div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent dark:from-[#0E0E12] dark:via-[#0E0E12]/75 dark:to-transparent pointer-events-none"></div>
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono-code font-bold text-purple-600 dark:text-purple-400">02 // DIGITAL</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors shrink-0" aria-hidden="true"></i>
+              </div>
+              <div class="relative z-10">
+                <p class="font-display text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-tight">Truyền thông Số</p>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">KOC · UGC · AI Media</p>
+              </div>
+            </a>
+
+            <a href="#solutions" data-jump-solution="vcc" class="hero-unit-pill spotlight-card relative flex-1 min-h-[118px] rounded-[22px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] hover:border-emerald-500 dark:hover:border-emerald-400/60 p-5 flex flex-col justify-between overflow-hidden transition-all group shadow-sm">
+              <img src="assets/logos/vcc-nobg.png" alt="VietCold Chain" class="absolute right-2 top-1/2 -translate-y-1/2 h-[44%] max-w-[72%] w-auto object-contain opacity-30 dark:opacity-28 group-hover:opacity-55 group-hover:scale-105 transition-all duration-300 pointer-events-none select-none" />
+              <div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent dark:from-[#0E0E12] dark:via-[#0E0E12]/75 dark:to-transparent pointer-events-none"></div>
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono-code font-bold text-emerald-600 dark:text-emerald-400">03 // EXPORT</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors shrink-0" aria-hidden="true"></i>
+              </div>
+              <div class="relative z-10">
+                <p class="font-display text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-tight">Chuỗi Cung ứng</p>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Cold Chain · B2B</p>
+              </div>
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- =====================================================================
-         KHỐI 2 · LĨNH VỰC HỢP TÁC & GIẢI PHÁP (SOLUTIONS - 3 CỘT NGANG NHAU)
-         ===================================================================== -->
-    <section id="solutions" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 reveal">
-      <div class="max-w-3xl mb-10">
-        <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-cyan-400 mb-2" data-i18n="sol_kicker">Lĩnh vực Hợp tác &amp; Giải pháp</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="sol_title">Giải pháp đồng hành cùng doanh nghiệp &amp; đối tác</h2>
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="sol_subtitle"></p>
-      </div>
+        <!-- Band 3: Infinite Kinetic Marquee Ticker -->
+        <div class="marquee-wrap rounded-2xl bg-zinc-950 dark:bg-[#0E0E12] border border-zinc-800 dark:border-white/[0.09] py-3">
+          <div class="marquee-track items-center gap-8 text-xs font-mono-code font-bold uppercase tracking-widest text-zinc-200 dark:text-zinc-300">
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#BEF264]"></span>ZALO OA / ZBS</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>OMICALL AI</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>KOC &amp; UGC MARKETING</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#BEF264]"></span>AI VISUALIZATION</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>COLD-CHAIN EXPORT</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>B2B SALES LEADERSHIP</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#BEF264]"></span>ZALO OA / ZBS</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>OMICALL AI</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>KOC &amp; UGC MARKETING</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#BEF264]"></span>AI VISUALIZATION</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>COLD-CHAIN EXPORT</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>B2B SALES LEADERSHIP</span>
+          </div>
+        </div>
+      </section>
 
-      <div id="solutionsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-        <!-- Rendered by js/app.js -->
-      </div>
-    </section>
+      <!-- =================================================================
+           SOLUTIONS — INTERACTIVE SPLIT-STAGE APP SWITCHER
+           ================================================================= -->
+      <section id="solutions" class="reveal space-y-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-100 dark:bg-[#BEF264]/15 border border-lime-300 dark:border-[#BEF264]/30 text-[10px] font-mono-code font-bold uppercase tracking-widest text-lime-900 dark:text-[#BEF264] mb-3">
+            <i data-lucide="layers" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-i18n="sol_kicker">Lĩnh vực Hợp tác &amp; Giải pháp</span>
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] text-zinc-950 dark:text-white leading-tight" data-i18n="sol_title">Giải pháp đồng hành cùng doanh nghiệp &amp; đối tác</h2>
+        </div>
 
-    <!-- =====================================================================
-         KHỐI 3 · DỰ ÁN TIÊU BIỂU (CASE STUDIES)
-         ===================================================================== -->
-    <section id="case-studies" class="bg-white dark:bg-[#0D1424]/45 border-y border-slate-200/80 dark:border-slate-800/80 py-16 reveal">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
-          <div class="max-w-2xl">
-            <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-cyan-400 mb-2" data-i18n="case_kicker">Dự án Tiêu biểu (Case Studies)</p>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="case_title">Các Dự án &amp; Thành tích Đã Triển khai Thực tế</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2" data-i18n="case_subtitle"></p>
+        <!-- 3 Interactive OS Ecosystem Tabs -->
+        <div id="solutionTabs" class="grid sm:grid-cols-3 gap-2.5" role="tablist" aria-label="Ecosystem selector">
+          <!-- Rendered by js/app.js -->
+        </div>
+
+        <!-- Single Wide Interactive Split-Stage Panel -->
+        <div id="solutionStage" class="rounded-[28px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.1] overflow-hidden shadow-sm">
+          <!-- Rendered by js/app.js -->
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CASE STUDIES — FULL-WIDTH EDITORIAL SPLIT-ROWS
+           ================================================================= -->
+      <section id="case-studies" class="reveal space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/15 border border-purple-200 dark:border-purple-400/30 text-[10px] font-mono-code font-bold uppercase tracking-widest text-purple-800 dark:text-purple-300 mb-3">
+              <i data-lucide="rocket" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-i18n="case_kicker">Dự án Tiêu biểu (Case Studies)</span>
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] text-zinc-950 dark:text-white leading-tight" data-i18n="case_title">Các Dự án &amp; Thành tích Đã Triển khai Thực tế</h2>
           </div>
 
-          <div id="projectFilters" class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filter case studies">
+          <div id="projectFilters" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.09] shadow-sm no-print" role="group" aria-label="Filter case studies">
             <button type="button" data-filter="all" data-i18n="case_filter_all">Tất cả</button>
             <button type="button" data-filter="martech" data-i18n="case_filter_martech">ViHAT · MarTech</button>
             <button type="button" data-filter="digital" data-i18n="case_filter_digital">VGS · Digital</button>
@@ -316,185 +429,196 @@
           </div>
         </div>
 
-        <div id="caseStudiesGrid" class="grid lg:grid-cols-2 gap-6">
-          <!-- Rendered by js/app.js -->
+        <div id="caseStudiesGrid" class="flex flex-col gap-4">
+          <!-- Rendered by js/app.js as full-width horizontal split-rows -->
         </div>
 
-        <div id="projectsToggleWrap" class="mt-7 flex justify-center no-print">
-          <button id="toggleProjectsBtn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#0D1424] hover:bg-slate-200/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 transition-colors cursor-pointer">
+        <div id="projectsToggleWrap" class="pt-2 flex justify-center no-print">
+          <button id="toggleProjectsBtn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white dark:bg-[#0E0E12] hover:bg-zinc-50 dark:hover:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.12] hover:border-lime-600 dark:hover:border-[#BEF264]/60 text-xs sm:text-sm font-bold text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer">
             <span id="toggleProjectsLabel">Xem thêm dự án</span>
-            <i id="toggleProjectsIcon" data-lucide="chevron-down" class="w-4 h-4 text-sky-600 dark:text-cyan-400" aria-hidden="true"></i>
+            <i id="toggleProjectsIcon" data-lucide="chevron-down" class="w-4 h-4 text-lime-700 dark:text-[#BEF264]" aria-hidden="true"></i>
           </button>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- =====================================================================
-         KHỐI 4 · VỀ TÔI, KINH NGHIỆM & KỸ NĂNG (CREDIBILITY)
-         ===================================================================== -->
-    <section id="credibility" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 reveal">
-      <div class="max-w-2xl mb-8">
-        <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-cyan-400 mb-2" data-i18n="cred_kicker">Về tôi, Kinh nghiệm &amp; Kỹ năng</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="cred_title">Nền tảng Thực chiến &amp; Phong cách Đồng hành</h2>
-      </div>
+      <!-- =================================================================
+           CREDIBILITY — SPLIT MANIFESTO + CONNECTED VERTICAL CAREER TIMELINE
+           ================================================================= -->
+      <section id="credibility" class="reveal space-y-8">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-100 dark:bg-[#BEF264]/15 border border-lime-300 dark:border-[#BEF264]/30 text-[10px] font-mono-code font-bold uppercase tracking-widest text-lime-900 dark:text-[#BEF264] mb-3">
+            <i data-lucide="award" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-i18n="cred_kicker">Về tôi, Kinh nghiệm &amp; Kỹ năng</span>
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] text-zinc-950 dark:text-white leading-tight" data-i18n="cred_title">Nền tảng Thực chiến &amp; Phong cách Đồng hành</h2>
+        </div>
 
-      <!-- About Card -->
-      <div class="rounded-3xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 mb-10 shadow-sm print-card">
-        <div class="flex flex-col md:flex-row md:items-center gap-6">
-          <img src="assets/hero-avatar-goz.jpg" alt="Lê Trọng Ngọc Hồ" class="w-20 h-20 rounded-full object-cover object-top ring-4 ring-slate-100 dark:ring-slate-800 shrink-0" />
-          <div class="space-y-3">
-            <h3 class="text-base font-extrabold text-slate-900 dark:text-white" data-i18n="cred_about_title">Triết lý Làm việc Với Đối tác</h3>
-            <blockquote id="credAboutText" class="relative border-l-4 border-sky-500 dark:border-cyan-400 pl-4 sm:pl-5 py-1 italic text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></blockquote>
+        <!-- Compact Split: Acid Lime Typewriter Manifesto | 3 Visual Skill Cards -->
+        <div class="grid lg:grid-cols-12 gap-3.5 items-stretch">
+          <div class="lg:col-span-5 rounded-[24px] bg-[#BEF264] text-zinc-950 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-sm print-card">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img src="assets/hero-avatar-goz.jpg" alt="Lê Trọng Ngọc Hồ" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-zinc-950/20 shrink-0" />
+                <div>
+                  <h3 class="font-display font-bold text-sm text-zinc-950" data-i18n="cred_about_title">Triết lý Làm việc Với Đối tác</h3>
+                  <p class="text-[10px] font-mono-code font-bold text-zinc-800/80">Lê Trọng Ngọc Hồ</p>
+                </div>
+              </div>
+              <i data-lucide="terminal" class="w-5 h-5 text-zinc-950/40 shrink-0" aria-hidden="true"></i>
+            </div>
+            <blockquote class="italic text-sm sm:text-[15px] font-semibold leading-relaxed text-zinc-950 border-l-4 border-zinc-950 pl-3.5 min-h-[76px]">
+              <span id="credAboutText"></span><span class="typewriter-cursor" aria-hidden="true"></span>
+            </blockquote>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-2.5">
+            <div id="skillGroupsGrid" class="grid sm:grid-cols-3 gap-3 flex-1 items-stretch"></div>
           </div>
         </div>
-      </div>
 
-      <!-- 4 Key Experience Roles (Newest First) -->
-      <div class="mb-10">
-        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="cred_exp_title">Hành trình Công việc Nổi bật</h3>
-        <div id="experienceGrid" class="grid md:grid-cols-2 gap-5 mb-4"></div>
+        <!-- Compact 2x2 Visual Experience Bento Grid -->
+        <div class="space-y-3">
+          <div id="experienceGrid" class="grid md:grid-cols-2 gap-3.5"></div>
 
-        <div id="earlierToggleWrap" class="no-print">
-          <button id="toggleEarlierRolesBtn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 hover:border-cyan-400 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"></button>
+          <div id="earlierToggleWrap" class="no-print">
+            <button id="toggleEarlierRolesBtn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.1] hover:border-lime-600 dark:hover:border-[#BEF264]/60 text-xs font-bold text-zinc-800 dark:text-zinc-100 transition-colors cursor-pointer"></button>
+          </div>
+          <div id="earlierRolesGrid" class="hidden grid md:grid-cols-3 gap-3.5"></div>
         </div>
-        <div id="earlierRolesGrid" class="hidden grid md:grid-cols-3 gap-4 mt-4"></div>
-      </div>
+      </section>
 
-      <!-- 3 Core Skill Groups (No percentage bars) -->
-      <div>
-        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="cred_skills_title">3 Nhóm Kỹ năng Cốt lõi</h3>
-        <div id="skillGroupsGrid" class="grid md:grid-cols-3 gap-5"></div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         KHỐI 5 · BẰNG CHỨNG XÃ HỘI (SOCIAL PROOF)
-         ===================================================================== -->
-    <section id="social-proof" class="bg-white dark:bg-[#0D1424]/45 border-y border-slate-200/80 dark:border-slate-800/80 py-16 reveal">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-cyan-400 mb-2" data-i18n="proof_kicker">Các đối tác của tôi</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="proof_title">Đơn vị Đồng hành &amp; Sự kiện B2B</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2" data-i18n="proof_subtitle"></p>
+      <!-- =================================================================
+           SOCIAL PROOF — LOGO STRIP + 4-COLUMN TALL EDITORIAL EVENT POSTERS
+           ================================================================= -->
+      <section id="social-proof" class="reveal space-y-8">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/15 border border-purple-200 dark:border-purple-400/30 text-[10px] font-mono-code font-bold uppercase tracking-widest text-purple-800 dark:text-purple-300 mb-3">
+            <i data-lucide="handshake" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-i18n="proof_kicker">Các đối tác của tôi</span>
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] text-zinc-950 dark:text-white leading-tight" data-i18n="proof_title">Đơn vị Đồng hành &amp; Sự kiện B2B</h2>
         </div>
 
-        <!-- Partner / Brand Wall -->
-        <div id="partnerWallGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10"></div>
+        <!-- 10 Partner Logos -->
+        <div id="partnerWallGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
 
-        <!-- Events & B2B Seminars Timeline -->
-        <div class="mt-10">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="proof_events_title">Sự kiện và Hội thảo đã tham gia</h3>
-          <div id="eventsList" class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6"></div>
-          <div id="eventsToggleWrap" class="mt-6 flex justify-center no-print">
-            <button id="toggleEventsBtn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#0D1424] hover:bg-slate-200/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 transition-colors cursor-pointer">
+        <!-- 2-Column Full-Ratio Event Cards (16:10) -->
+        <div class="space-y-4 pt-2">
+          <h3 class="text-[11px] font-mono-code font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400" data-i18n="proof_events_title">Sự kiện và Hội thảo đã tham gia</h3>
+          <div id="eventsList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+          <div id="eventsToggleWrap" class="pt-2 flex justify-center no-print">
+            <button id="toggleEventsBtn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white dark:bg-[#0E0E12] hover:bg-zinc-50 dark:hover:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.12] hover:border-lime-600 dark:hover:border-[#BEF264]/60 text-xs sm:text-sm font-bold text-zinc-900 dark:text-white shadow-sm transition-all cursor-pointer">
               <span id="toggleEventsLabel">Xem thêm sự kiện</span>
-              <i id="toggleEventsIcon" data-lucide="chevron-down" class="w-4 h-4 text-sky-600 dark:text-cyan-400" aria-hidden="true"></i>
+              <i id="toggleEventsIcon" data-lucide="chevron-down" class="w-4 h-4 text-lime-700 dark:text-[#BEF264]" aria-hidden="true"></i>
             </button>
           </div>
         </div>
 
         <!-- Optional Testimonials (auto-hidden when empty in js/data.js) -->
-        <div id="testimonialsBlock" class="hidden mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800/80">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="proof_testimonials_title">Nhận xét Từ Đối tác &amp; Khách hàng</h3>
-          <div id="testimonialsGrid" class="grid md:grid-cols-3 gap-5"></div>
+        <div id="testimonialsBlock" class="hidden pt-8 border-t border-zinc-200/80 dark:border-white/[0.08]">
+          <h3 class="text-[11px] font-mono-code font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4" data-i18n="proof_testimonials_title">Nhận xét Từ Đối tác &amp; Khách hàng</h3>
+          <div id="testimonialsGrid" class="grid md:grid-cols-3 gap-4"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- =====================================================================
-         KHỐI 6 · CHỐT LIÊN HỆ TỨC THÌ (CONVERSION FOOTER)
-         ===================================================================== -->
-    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 reveal">
-      <div class="rounded-3xl bg-slate-900 dark:bg-[#0D1424] border border-slate-800 p-7 sm:p-10 text-white shadow-xl relative overflow-hidden print-card">
-        <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none no-print"></div>
-
-        <div class="relative z-10 max-w-3xl mb-8">
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white" data-i18n="conv_headline">
-            Trao đổi nhanh 15 phút về nhu cầu hợp tác hoặc giải pháp cho doanh nghiệp của bạn?
-          </h2>
-          <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed" data-i18n="conv_sub"></p>
-        </div>
-
-        <!-- 1-Tap Primary Action Cards: Direct Call + Zalo -->
-        <div class="relative z-10 grid sm:grid-cols-2 gap-4 mb-6">
-          <a href="tel:0868645346" class="group min-w-0 rounded-2xl bg-emerald-600 hover:bg-emerald-500 p-4 sm:p-5 flex items-center justify-between gap-3 transition-all shadow-lg">
-            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-              <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
-                <i data-lucide="phone-call" class="w-5 h-5 sm:w-6 sm:h-6 text-white" aria-hidden="true"></i>
-              </span>
-              <div class="min-w-0">
-                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-100" data-i18n="conv_call_title">Gọi điện trực tiếp</p>
-                <p class="text-lg sm:text-xl font-extrabold text-white mt-0.5 truncate">0868 645 346</p>
-                <p class="text-xs text-emerald-100/90 mt-0.5" data-i18n="conv_call_sub">Trao đổi nhanh qua hotline cá nhân</p>
-              </div>
+      <!-- =================================================================
+           CONTACT — SPLIT-TONE ACID LIME + CARBON ZALO PASS
+           ================================================================= -->
+      <section id="contact" class="reveal">
+        <div class="grid lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Left: Electric Acid Lime Command Panel -->
+          <div class="lg:col-span-7 rounded-[28px] bg-[#BEF264] text-zinc-950 p-7 sm:p-10 flex flex-col justify-between gap-7 shadow-lg print-card">
+            <div class="space-y-3">
+              <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.16] text-zinc-950" data-i18n="conv_headline">
+                Trao đổi nhanh 15 phút về nhu cầu hợp tác hoặc giải pháp cho doanh nghiệp của bạn?
+              </h2>
             </div>
-            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true"></i>
-          </a>
 
-          <a href="https://zalo.me/0868645346" target="_blank" rel="noopener noreferrer" class="group min-w-0 rounded-2xl bg-sky-600 hover:bg-sky-500 p-4 sm:p-5 flex items-center justify-between gap-3 transition-all shadow-lg">
-            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-              <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
-                <i data-lucide="message-circle" class="w-5 h-5 sm:w-6 sm:h-6 text-white" aria-hidden="true"></i>
-              </span>
-              <div class="min-w-0">
-                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-100" data-i18n="conv_zalo_title">Nhắn tin Zalo (Ưu tiên B2B)</p>
-                <p class="text-base sm:text-xl font-extrabold text-white mt-0.5 break-all">zalo.me/0868645346</p>
-                <p class="text-xs text-sky-100/90 mt-0.5" data-i18n="conv_zalo_sub">Phản hồi nhanh tài liệu &amp; lịch hẹn</p>
-              </div>
+            <div class="flex flex-col lg:flex-row lg:items-stretch gap-3">
+              <a href="tel:0868645346" class="group lg:w-[250px] shrink-0 inline-flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-zinc-950 hover:bg-zinc-800 text-white transition-all shadow-md">
+                <span class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-[#BEF264] text-zinc-950 flex items-center justify-center shrink-0">
+                    <i data-lucide="phone-call" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <span class="text-left">
+                    <span class="block text-[10px] font-mono-code font-bold uppercase tracking-wider text-[#BEF264]" data-i18n="conv_call_title">Gọi điện trực tiếp</span>
+                    <span class="block font-display text-lg font-bold tabular-nums leading-tight whitespace-nowrap">0868 645 346</span>
+                  </span>
+                </span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#BEF264] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true"></i>
+              </a>
+
+              <!-- 6 Direct Monochrome Channel Pills (Inline beside phone button) -->
+              <div id="conversionSocialIcons" class="flex-1 min-w-0 flex items-stretch"></div>
             </div>
-            <span class="flex flex-col items-center gap-1 shrink-0">
-              <img src="assets/zalo-qr.svg" alt="Mã QR Zalo của Lê Trọng Ngọc Hồ" class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white p-1.5 shadow-lg" />
-              <span class="text-[10px] font-bold text-sky-100 whitespace-nowrap" data-i18n="conv_zalo_qr_short">Quét mã Zalo</span>
-            </span>
-          </a>
+          </div>
+
+          <!-- Right: Carbon Digital Zalo Pass Card -->
+          <div class="lg:col-span-5 rounded-[28px] bg-[#0E0E12] border border-purple-500/35 text-white p-7 sm:p-8 flex flex-col justify-between items-center text-center gap-5 shadow-xl relative overflow-hidden print-card">
+            <div class="ambient-glow -top-20 -right-20 w-56 h-56 rounded-full bg-purple-500/35 absolute"></div>
+            <div class="relative z-10 w-full flex items-center justify-between text-[10px] font-mono-code uppercase tracking-widest text-purple-300">
+              <span>ZALO B2B PASS</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#BEF264]/15 text-[#BEF264] border border-[#BEF264]/30">PRIORITY</span>
+            </div>
+
+            <div class="relative z-10 p-3 rounded-3xl bg-white shadow-[0_0_40px_rgba(168,85,247,0.28)]">
+              <img src="assets/zalo-qr.svg" alt="Mã QR Zalo của Lê Trọng Ngọc Hồ" class="w-40 h-40 sm:w-44 sm:h-44 block" />
+            </div>
+
+            <div class="relative z-10 space-y-1">
+              <p class="font-display text-lg font-bold text-white" data-i18n="conv_zalo_title">Nhắn tin Zalo (Ưu tiên B2B)</p>
+              <p class="text-xs text-zinc-400" data-i18n="conv_zalo_sub">Phản hồi nhanh tài liệu &amp; lịch hẹn</p>
+            </div>
+
+            <a href="https://zalo.me/0868645346" target="_blank" rel="noopener noreferrer" class="relative z-10 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#BEF264] hover:bg-lime-300 text-zinc-950 text-xs sm:text-sm font-extrabold transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+              <span>zalo.me/0868645346</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
         </div>
+      </section>
+    </main>
 
-        <!-- 6-Icon Direct Social & Contact Channels -->
-        <div id="conversionSocialIcons" class="relative z-10 rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5"></div>
+    <!-- Footer -->
+    <footer class="mt-16 border-t border-zinc-200 dark:border-white/[0.08] bg-white/80 dark:bg-[#050507]/80 py-8">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <p>© <span id="yearNow">2026</span> Lê Trọng Ngọc Hồ</p>
+        <p data-i18n="footer_right">Personal Company Profile.</p>
       </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060A14] py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-      <p>© <span id="yearNow">2026</span> Lê Trọng Ngọc Hồ</p>
-      <p data-i18n="footer_right">Personal Company Profile.</p>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <!-- Event Detail Popup Modal (Multi-Image Slider + Metadata) -->
-  <div id="eventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
-    <div class="modal-panel relative max-w-4xl w-full max-h-[92vh] overflow-y-auto bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl">
-      <button id="closeEventModalBtn" type="button" class="absolute top-3 right-3 z-20 p-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-white border border-slate-700 transition-colors cursor-pointer" aria-label="Close event modal">
+  <div id="eventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="modal-panel relative max-w-4xl w-full max-h-[92vh] overflow-y-auto bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.12] rounded-3xl shadow-2xl">
+      <button id="closeEventModalBtn" type="button" class="absolute top-3 right-3 z-20 p-2 rounded-xl bg-black/80 hover:bg-zinc-800 text-white border border-white/20 transition-colors cursor-pointer" aria-label="Close event modal">
         <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
       </button>
 
       <!-- Multi-Image Carousel Stage -->
-      <div id="eventSliderStage" class="relative bg-slate-950 aspect-[16/9] max-h-[420px] w-full overflow-hidden select-none">
+      <div id="eventSliderStage" class="relative bg-black aspect-[16/9] max-h-[420px] w-full overflow-hidden select-none">
         <div id="eventSliderTrack" class="flex h-full transition-transform duration-300 ease-out"></div>
-
-        <span id="eventSlideCounter" class="hidden absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-950/80 text-white border border-white/15 text-xs font-bold">1 / 1</span>
-
-        <button id="eventSlidePrev" type="button" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-slate-900 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer" aria-label="Previous image">
+        <span id="eventSlideCounter" class="hidden absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/80 text-[#BEF264] border border-white/15 font-mono-code text-xs font-bold">1 / 1</span>
+        <button id="eventSlidePrev" type="button" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/75 hover:bg-zinc-900 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer" aria-label="Previous image">
           <i data-lucide="chevron-left" class="w-5 h-5" aria-hidden="true"></i>
         </button>
-        <button id="eventSlideNext" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-slate-900 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer" aria-label="Next image">
+        <button id="eventSlideNext" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/75 hover:bg-zinc-900 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer" aria-label="Next image">
           <i data-lucide="chevron-right" class="w-5 h-5" aria-hidden="true"></i>
         </button>
       </div>
 
-      <!-- Thumbnail / Dot Strip (Shown when >1 image) -->
-      <div id="eventSlideThumbs" class="hidden px-4 sm:px-6 py-3 bg-slate-900 border-b border-slate-800 flex items-center gap-2 overflow-x-auto"></div>
+      <!-- Thumbnail Strip (Shown when >1 image) -->
+      <div id="eventSlideThumbs" class="hidden px-4 sm:px-6 py-3 bg-zinc-950 border-b border-white/[0.08] flex items-center gap-2 overflow-x-auto"></div>
 
       <!-- Structured Event Metadata & Content -->
       <div id="eventModalBody" class="p-5 sm:p-7 space-y-5"></div>
     </div>
   </div>
 
-  <!-- Toast Notification (positioned clear of Floating CTAs) -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-bold shadow-lg flex items-center gap-2">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-slate-950" aria-hidden="true"></i>
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-xl bg-zinc-950 dark:bg-[#BEF264] text-[#BEF264] dark:text-zinc-950 text-xs font-bold shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
     <span id="toastText">Đã sao chép</span>
   </div>
 </body>

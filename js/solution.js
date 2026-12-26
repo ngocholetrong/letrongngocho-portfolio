@@ -10,22 +10,22 @@
 
   const ACCENT_MAP = {
     sky: {
-      badge: 'bg-sky-50 dark:bg-cyan-950/60 text-sky-700 dark:text-cyan-300 border border-sky-200/80 dark:border-cyan-500/30',
-      icon: 'bg-sky-50 dark:bg-cyan-950/60 text-sky-700 dark:text-cyan-300',
-      text: 'text-sky-700 dark:text-cyan-400',
-      activeTab: 'bg-sky-600 dark:bg-cyan-400 text-white dark:text-slate-950 shadow-sm'
+      badge: 'bg-lime-100 dark:bg-[#BEF264]/15 text-lime-900 dark:text-[#BEF264] border border-lime-300 dark:border-[#BEF264]/30',
+      icon: 'bg-lime-100 dark:bg-[#BEF264]/15 text-lime-800 dark:text-[#BEF264]',
+      text: 'text-lime-700 dark:text-[#BEF264]',
+      activeTab: 'bg-zinc-950 dark:bg-[#BEF264] text-[#BEF264] dark:text-zinc-950 shadow-sm'
     },
     amber: {
-      badge: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30',
-      icon: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300',
-      text: 'text-amber-700 dark:text-amber-400',
-      activeTab: 'bg-amber-500 text-slate-950 shadow-sm'
+      badge: 'bg-purple-100 dark:bg-purple-500/15 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-400/30',
+      icon: 'bg-purple-100 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300',
+      text: 'text-purple-700 dark:text-purple-300',
+      activeTab: 'bg-purple-600 text-white shadow-sm'
     },
     emerald: {
-      badge: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30',
-      icon: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300',
-      text: 'text-emerald-700 dark:text-emerald-400',
-      activeTab: 'bg-emerald-500 text-slate-950 shadow-sm'
+      badge: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-400/30',
+      icon: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+      text: 'text-emerald-700 dark:text-emerald-300',
+      activeTab: 'bg-emerald-500 text-zinc-950 shadow-sm'
     }
   };
 
@@ -251,29 +251,29 @@
     const clientsHtml = detail.clients
       .map(
         (c) =>
-          `<span class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm">${c}</span>`
+          `<span class="px-3 py-1.5 rounded-full bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.1] text-xs font-bold text-zinc-800 dark:text-zinc-200 shadow-sm">${c}</span>`
       )
       .join('');
 
     root.innerHTML = `
       <!-- Section A · Executive Proposal Hero -->
-      <section class="rounded-3xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg print-card">
+      <section class="rounded-[28px] bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.1] overflow-hidden shadow-lg print-card">
         <div class="grid lg:grid-cols-12 items-stretch">
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full ${tone.badge}">
+                <span class="inline-flex items-center gap-1.5 font-mono-code text-xs font-bold px-3 py-1 rounded-full ${tone.badge}">
                   <i data-lucide="${sol.icon}" class="w-3.5 h-3.5" aria-hidden="true"></i>
                   <span>${copy.tag}</span>
                 </span>
-                <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${sol.num} · ${copy.shortTitle}</span>
+                <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300">${sol.num} · ${copy.shortTitle}</span>
               </div>
-              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">${copy.title}</h1>
-              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${detail.heroSummary}</p>
+              <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight">${copy.title}</h1>
+              <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">${detail.heroSummary}</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5 pt-2 no-print">
-              <a href="${DATA.profile.zaloUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 hover:bg-sky-700 dark:hover:bg-cyan-300 text-xs sm:text-sm font-extrabold transition-colors">
+              <a href="${DATA.profile.zaloUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-950 dark:bg-[#BEF264] text-[#BEF264] dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-lime-300 text-xs sm:text-sm font-extrabold transition-colors">
                 <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
                 <span>${copy.ctaLabel}</span>
               </a>
@@ -281,7 +281,7 @@
                 <i data-lucide="phone-call" class="w-4 h-4" aria-hidden="true"></i>
                 <span>${DATA.profile.phoneDisplay}</span>
               </a>
-              <a href="${sol.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-cyan-400 text-xs font-bold text-slate-700 dark:text-slate-100 transition-colors">
+              <a href="${sol.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] hover:border-[#BEF264] text-xs font-bold text-zinc-800 dark:text-zinc-100 transition-colors">
                 <span>${sol.websiteLabel}</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
               </a>
@@ -289,9 +289,9 @@
             </div>
           </div>
 
-          <div class="lg:col-span-5 relative min-h-[240px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800">
+          <div class="lg:col-span-5 relative min-h-[240px] bg-zinc-950 border-t lg:border-t-0 lg:border-l border-zinc-200 dark:border-white/[0.08]">
             <img src="${sol.image}" alt="${copy.title}" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#060A14]/70 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050507]/70 via-transparent to-transparent"></div>
           </div>
         </div>
       </section>

@@ -10,37 +10,38 @@
 
   const ACCENT_MAP = {
     sky: {
-      badge: 'bg-sky-50 dark:bg-cyan-950/60 text-sky-700 dark:text-cyan-300 border border-sky-200/80 dark:border-cyan-500/30',
-      icon: 'bg-sky-50 dark:bg-cyan-950/60 text-sky-700 dark:text-cyan-300',
-      dot: 'bg-sky-600 dark:bg-cyan-400',
-      ring: 'hover:border-sky-500/60 dark:hover:border-cyan-400/50',
-      text: 'text-sky-700 dark:text-cyan-400'
+      badge: 'bg-lime-100 dark:bg-[#BEF264]/15 text-lime-900 dark:text-[#BEF264] border border-lime-300 dark:border-[#BEF264]/30',
+      icon: 'bg-lime-100 dark:bg-[#BEF264]/15 text-lime-800 dark:text-[#BEF264]',
+      dot: 'bg-lime-600 dark:bg-[#BEF264]',
+      ring: 'hover:border-lime-500/70 dark:hover:border-[#BEF264]/50',
+      text: 'text-lime-700 dark:text-[#BEF264]'
     },
     amber: {
-      badge: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30',
-      icon: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300',
-      dot: 'bg-amber-600 dark:bg-amber-400',
+      badge: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-400/30',
+      icon: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300',
+      dot: 'bg-amber-500 dark:bg-amber-400',
       ring: 'hover:border-amber-500/60 dark:hover:border-amber-400/50',
-      text: 'text-amber-700 dark:text-amber-400'
+      text: 'text-amber-700 dark:text-amber-300'
     },
     emerald: {
-      badge: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30',
-      icon: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300',
+      badge: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-400/30',
+      icon: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
       dot: 'bg-emerald-600 dark:bg-emerald-400',
       ring: 'hover:border-emerald-500/60 dark:hover:border-emerald-400/50',
-      text: 'text-emerald-700 dark:text-emerald-400'
+      text: 'text-emerald-700 dark:text-emerald-300'
     },
     indigo: {
-      badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30',
-      icon: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300',
-      dot: 'bg-indigo-600 dark:bg-indigo-400',
-      ring: 'hover:border-indigo-500/60 dark:hover:border-indigo-400/50',
-      text: 'text-indigo-700 dark:text-indigo-400'
+      badge: 'bg-purple-100 dark:bg-purple-500/15 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-400/30',
+      icon: 'bg-purple-100 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300',
+      dot: 'bg-purple-600 dark:bg-purple-400',
+      ring: 'hover:border-purple-500/60 dark:hover:border-purple-400/50',
+      text: 'text-purple-700 dark:text-purple-300'
     }
   };
 
   let currentLang = 'vi';
   let currentProjectFilter = 'all';
+  let activeSolutionId = (DATA.solutions && DATA.solutions[0] && DATA.solutions[0].id) || 'vihat';
   let showEarlierRoles = false;
   let showAllProjects = false;
   let showAllEvents = false;
@@ -50,6 +51,38 @@
   let lastEventModalTrigger = null;
   let sliderTouchStartX = null;
   let toastTimer = null;
+  let typewriterTimer = null;
+  let typewriterStarted = false;
+
+  const SOLUTION_TAB_NAMES = {
+    vihat: { vi: 'Công nghệ CSKH & Zalo AI', en: 'Omnichannel CX & Zalo AI', code: '01 // AI CX · ZALO' },
+    vgs: { vi: 'Truyền thông Số & KOC/KOL', en: 'Digital Growth & KOC/KOL', code: '02 // DIGITAL · KOC' },
+    vcc: { vi: 'Chuỗi Cung ứng & Xuất khẩu', en: 'Cold Chain & B2B Export', code: '03 // EXPORT · OEM' }
+  };
+
+  function startQuoteTypewriter(text) {
+    const el = document.getElementById('credAboutText');
+    if (!el) return;
+    if (typewriterTimer) {
+      clearInterval(typewriterTimer);
+      typewriterTimer = null;
+    }
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      el.textContent = text;
+      return;
+    }
+    el.textContent = '';
+    let i = 0;
+    typewriterTimer = setInterval(() => {
+      i += 1;
+      el.textContent = text.slice(0, i);
+      if (i >= text.length) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+      }
+    }, 20);
+  }
 
   function getEventImages(item) {
     if (!item) return [];
@@ -118,129 +151,135 @@
     cb();
   }
 
-  // Block 1 · Trust Bar
+  // Band 2 Left · Vertical 3-Row Hardware Telemetry Stack
   function renderTrustBar() {
     const grid = document.getElementById('trustBarGrid');
     if (!grid || !DATA.trustBar) return;
+    const trustIcons = ['briefcase', 'layers', 'users'];
     grid.innerHTML = DATA.trustBar
-      .map((item) => {
+      .map((item, idx) => {
         const tone = ACCENT_MAP[item.accent] || ACCENT_MAP.sky;
         const val = currentLang === 'en' ? item.valueEn : item.value;
+        const iconName = trustIcons[idx % trustIcons.length];
         return `
-          <div class="rounded-2xl bg-white/95 dark:bg-[#0D1424]/95 border border-slate-200/90 dark:border-slate-800 px-4 py-4 h-full flex flex-col justify-between shadow-sm print-card">
-            <p class="text-lg xl:text-xl font-extrabold tracking-tight ${tone.text}">${val}</p>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed font-medium">${item[currentLang]}</p>
+          <div class="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <p class="font-display text-3xl sm:text-4xl font-bold tracking-tight tabular-nums ${tone.text}">${val}</p>
+              <p class="text-xs text-zinc-600 dark:text-zinc-300 mt-1 font-medium leading-snug">${item[currentLang]}</p>
+            </div>
+            <span class="w-11 h-11 rounded-2xl ${tone.icon} flex items-center justify-center shrink-0">
+              <i data-lucide="${iconName}" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
           </div>
-        `;
-      })
-      .join('');
-  }
-
-  // Block 2 · Solutions (Visual-first, low-text 3 Equal Pillars + Proposal Detail link)
-  function renderSolutions() {
-    const grid = document.getElementById('solutionsGrid');
-    if (!grid || !DATA.solutions) return;
-
-    grid.innerHTML = DATA.solutions
-      .map((sol) => {
-        const copy = sol[currentLang];
-        const tone = ACCENT_MAP[sol.accent] || ACCENT_MAP.sky;
-        const statsHtml = (sol.stats || [])
-          .map((st) => {
-            const val = currentLang === 'en' && st.valueEn ? st.valueEn : st.value;
-            return `
-            <div class="px-2 py-2.5 text-center min-w-0">
-              <p class="text-xs sm:text-sm font-extrabold ${tone.text} truncate">${val}</p>
-              <p class="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">${st[currentLang]}</p>
-            </div>
-          `;
-          })
-          .join('');
-
-        const tilesHtml = (sol.featureTiles || [])
-          .map(
-            (ft) => `
-            <div class="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-[#060A14]/75 border border-slate-200/80 dark:border-slate-800 px-2.5 py-2 min-w-0">
-              <span class="w-7 h-7 rounded-lg ${tone.icon} flex items-center justify-center shrink-0">
-                <i data-lucide="${ft.icon}" class="w-3.5 h-3.5" aria-hidden="true"></i>
-              </span>
-              <span class="text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight line-clamp-2">${ft[currentLang]}</span>
-            </div>
-          `
-          )
-          .join('');
-
-        return `
-          <article id="solution-card-${sol.id}" class="solution-card group flex flex-col justify-between h-full rounded-3xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm ${tone.ring} transition-all duration-300 print-card">
-            <div>
-              <!-- Top Visual Header -->
-              <a href="solution.html?id=${encodeURIComponent(sol.id)}" class="block relative aspect-[16/10] w-full overflow-hidden bg-slate-900 border-b border-slate-200/80 dark:border-slate-800">
-                <img src="${sol.image}" alt="${copy.title}" loading="lazy" class="w-full h-full object-cover opacity-85 group-hover:scale-[1.04] transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#060A14] via-[#060A14]/55 to-[#060A14]/25"></div>
-
-                <div class="absolute top-3.5 inset-x-4 flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-950/85 border border-white/20 text-cyan-300 backdrop-blur-sm">
-                    <i data-lucide="${sol.icon}" class="w-3 h-3" aria-hidden="true"></i>
-                    <span>${copy.tag}</span>
-                  </span>
-                  <span class="font-mono-code text-xs font-extrabold px-2 py-1 rounded-md bg-slate-950/80 border border-white/15 text-white">${sol.num}</span>
-                </div>
-
-                <div class="absolute bottom-3.5 inset-x-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-cyan-300/95 mb-0.5">${copy.shortTitle} · ${sol.websiteLabel}</p>
-                  <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug line-clamp-2">${copy.title}</h3>
-                </div>
-              </a>
-
-              <!-- Compact 3-Metric Proof Strip -->
-              <div class="grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-slate-800 bg-slate-50/90 dark:bg-[#080E1C] border-b border-slate-200/80 dark:border-slate-800">
-                ${statsHtml}
-              </div>
-
-              <!-- Low-text Icon Body -->
-              <div class="p-5 space-y-4">
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">${copy.tagline}</p>
-
-                <div class="grid grid-cols-2 gap-2">
-                  ${tilesHtml}
-                </div>
-
-                <div class="flex items-start gap-2 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 px-3 py-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true"></i>
-                  <p class="text-[11px] sm:text-xs font-semibold text-emerald-950 dark:text-emerald-200 leading-snug">${copy.outcomeChip}</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pinned Action Footer -->
-            <div class="px-5 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 no-print">
-              <a href="solution.html?id=${encodeURIComponent(sol.id)}" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 hover:bg-sky-700 dark:hover:bg-cyan-300 text-xs font-extrabold transition-colors shadow-sm">
-                <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
-                <span>${t('sol_detail_btn')}</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
-              </a>
-              <div class="flex items-center gap-2">
-                <a href="${DATA.profile.zaloUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition-colors">
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400 shrink-0" aria-hidden="true"></i>
-                  <span>${copy.ctaLabel}</span>
-                </a>
-                <a href="tel:${DATA.profile.phone}" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0" aria-label="${t('sol_call_short')} ${DATA.profile.phoneDisplay}">
-                  <i data-lucide="phone-call" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                  <span>${t('sol_call_short')}</span>
-                </a>
-                <a href="${sol.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition-colors shrink-0" aria-label="${sol.websiteLabel}">
-                  <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
         `;
       })
       .join('');
     refreshIcons();
   }
 
-  // Block 3 · Case Studies (Flagship 6 + toggle for remaining on "All")
+  // Solutions · Interactive Split-Stage App Switcher (Zero 3-col cards)
+  function renderSolutions() {
+    const tabsEl = document.getElementById('solutionTabs');
+    const stageEl = document.getElementById('solutionStage');
+    if (!tabsEl || !stageEl || !DATA.solutions || !DATA.solutions.length) return;
+
+    const activeSol = DATA.solutions.find((s) => s.id === activeSolutionId) || DATA.solutions[0];
+    activeSolutionId = activeSol.id;
+
+    tabsEl.innerHTML = DATA.solutions
+      .map((sol) => {
+        const meta = SOLUTION_TAB_NAMES[sol.id] || { vi: sol[currentLang].shortTitle, en: sol[currentLang].shortTitle, code: `${sol.num} // SOLUTION` };
+        const isActive = sol.id === activeSol.id;
+        const cls = isActive
+          ? 'bg-zinc-950 dark:bg-[#BEF264] text-[#BEF264] dark:text-zinc-950 border-zinc-950 dark:border-[#BEF264] shadow-md'
+          : 'bg-white dark:bg-[#0E0E12] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.09] hover:border-lime-600 dark:hover:border-[#BEF264]/50';
+        return `
+          <button type="button" role="tab" aria-selected="${isActive}" data-solution-tab="${sol.id}" class="text-left rounded-2xl border p-4 transition-all cursor-pointer flex items-center justify-between gap-3 ${cls}">
+            <div class="min-w-0">
+              <p class="font-mono-code text-[10px] font-bold opacity-80">${meta.code}</p>
+              <p class="font-display text-sm sm:text-base font-bold truncate mt-0.5">${meta[currentLang]}</p>
+            </div>
+            <i data-lucide="${sol.icon}" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+          </button>
+        `;
+      })
+      .join('');
+
+    const copy = activeSol[currentLang];
+    const tone = ACCENT_MAP[activeSol.accent] || ACCENT_MAP.sky;
+    const statsHtml = (activeSol.stats || [])
+      .map((st) => {
+        const val = currentLang === 'en' && st.valueEn ? st.valueEn : st.value;
+        return `
+          <div class="rounded-2xl bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200/80 dark:border-white/[0.08] p-3.5 text-center">
+            <p class="font-display text-lg sm:text-xl font-bold tabular-nums ${tone.text}">${val}</p>
+            <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mt-0.5">${st[currentLang]}</p>
+          </div>
+        `;
+      })
+      .join('');
+
+    const tilesHtml = (activeSol.featureTiles || [])
+      .map(
+        (ft) => `
+          <div class="flex items-center gap-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.08] px-3 py-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-lg ${tone.icon} flex items-center justify-center shrink-0">
+              <i data-lucide="${ft.icon}" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <span class="text-xs font-semibold text-zinc-800 dark:text-zinc-200 leading-tight">${ft[currentLang]}</span>
+          </div>
+        `
+      )
+      .join('');
+
+    stageEl.innerHTML = `
+      <div class="grid lg:grid-cols-12 items-stretch">
+        <a href="solution.html?id=${encodeURIComponent(activeSol.id)}" class="lg:col-span-5 relative min-h-[260px] lg:min-h-[420px] bg-zinc-950 overflow-hidden group border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-white/[0.08]">
+          <img src="${activeSol.image}" alt="${copy.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-[1.04] transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-transparent"></div>
+          <div class="absolute top-4 left-4 flex items-center gap-2">
+            <span class="font-mono-code text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#BEF264] text-zinc-950">${activeSol.num}</span>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-black/75 text-white border border-white/15 backdrop-blur-md">${copy.tag}</span>
+          </div>
+          <div class="absolute bottom-5 inset-x-5">
+            <p class="font-mono-code text-[11px] font-bold uppercase tracking-wider text-[#BEF264] mb-1">${(SOLUTION_TAB_NAMES[activeSol.id] && SOLUTION_TAB_NAMES[activeSol.id][currentLang]) || copy.shortTitle}</p>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">${copy.title}</h3>
+          </div>
+        </a>
+
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed line-clamp-1">${copy.tagline}</p>
+            <div class="grid grid-cols-3 gap-3">${statsHtml}</div>
+            <div class="grid sm:grid-cols-2 gap-2.5">${tilesHtml}</div>
+            <div class="flex items-start gap-2.5 rounded-2xl bg-lime-100/80 dark:bg-[#BEF264]/10 border border-lime-300 dark:border-[#BEF264]/25 px-4 py-3">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-lime-800 dark:text-[#BEF264] shrink-0 mt-0.5" aria-hidden="true"></i>
+              <p class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-zinc-100 leading-snug line-clamp-1">${copy.outcomeChip}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-zinc-200/80 dark:border-white/[0.08] no-print">
+            <a href="solution.html?id=${encodeURIComponent(activeSol.id)}" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-950 dark:bg-[#BEF264] text-[#BEF264] dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-lime-300 text-xs sm:text-sm font-extrabold transition-colors">
+              <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+              <span>${t('sol_detail_btn')}</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+            <a href="${DATA.profile.zaloUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-zinc-100 dark:bg-white/[0.06] hover:bg-zinc-200 dark:hover:bg-white/[0.1] border border-zinc-200 dark:border-white/[0.1] text-xs font-bold text-zinc-900 dark:text-white transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 text-lime-700 dark:text-[#BEF264]" aria-hidden="true"></i>
+              <span>${copy.ctaLabel}</span>
+            </a>
+            <a href="tel:${DATA.profile.phone}" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
+              <i data-lucide="phone-call" class="w-4 h-4" aria-hidden="true"></i>
+              <span>${t('sol_call_short')}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+    refreshIcons();
+  }
+
+  // Case Studies · Full-Width 12-Col Horizontal Editorial Split-Rows
   function renderCaseStudies() {
     const grid = document.getElementById('caseStudiesGrid');
     const toggleWrap = document.getElementById('projectsToggleWrap');
@@ -252,6 +291,14 @@
     const allFilterBtn = document.querySelector('#projectFilters [data-filter="all"]');
     if (allFilterBtn) {
       allFilterBtn.textContent = t('case_filter_all').replace('{n}', String(DATA.projects.length));
+    }
+
+    // Hide filter tabs if all remaining projects belong to a single category
+    const filterWrap = document.getElementById('projectFilters');
+    const uniqueCats = new Set(DATA.projects.map((p) => p.category));
+    if (filterWrap) {
+      filterWrap.classList.toggle('hidden', uniqueCats.size <= 1);
+      if (uniqueCats.size <= 1) currentProjectFilter = 'all';
     }
 
     const filtered =
@@ -280,54 +327,39 @@
       .map((p, idx) => {
         const content = p[currentLang];
         const tone = ACCENT_MAP[p.accent] || ACCENT_MAP.sky;
-        const fullSpan = list.length % 2 === 1 && idx === list.length - 1 ? 'lg:col-span-2' : '';
+        const num = String(idx + 1).padStart(2, '0');
 
         return `
-          <article class="${fullSpan} group rounded-3xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm ${tone.ring} transition-all flex flex-col justify-between print-card">
-            <div>
-              <div class="aspect-[16/9] w-full overflow-hidden border-b border-slate-200/80 dark:border-slate-800 bg-slate-900 relative no-print">
-                <img src="${p.image}" alt="${content.title}" loading="lazy" class="w-full h-full ${p.imgClass || 'object-cover'} group-hover:scale-[1.03] transition-transform duration-500" />
-                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-950/85 text-white border border-white/15 backdrop-blur-sm">${p.badge}</span>
-                </div>
+          <article class="spotlight-card group rounded-[24px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} overflow-hidden shadow-sm transition-all grid lg:grid-cols-12 items-stretch print-card">
+            <a href="case-study.html?id=${encodeURIComponent(p.id)}" class="lg:col-span-4 block aspect-[16/10] lg:aspect-auto lg:min-h-[210px] w-full overflow-hidden border-b lg:border-b-0 lg:border-r border-zinc-200/80 dark:border-white/[0.08] bg-zinc-950 relative no-print">
+              <img src="${p.image}" alt="${content.title}" loading="lazy" class="w-full h-full ${p.imgClass || 'object-cover'} group-hover:scale-[1.03] transition-transform duration-500" />
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="font-mono-code text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#BEF264] text-zinc-950">${num}</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-black/80 text-white border border-white/15 backdrop-blur-md">${p.badge}</span>
               </div>
+            </a>
 
-              <div class="p-6 pb-4">
-                <p class="text-[11px] font-bold uppercase tracking-wider ${tone.text} mb-1">${p.org}</p>
-                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug mb-4">${content.title}</h3>
-
-                <div class="space-y-3">
-                  <div class="rounded-xl bg-white dark:bg-[#060A14]/80 border border-slate-200/80 dark:border-slate-800 p-3.5">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">${t('case_problem_label')}</p>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${content.problem}</p>
-                  </div>
-
-                  <div class="rounded-xl bg-white dark:bg-[#060A14]/80 border border-slate-200/80 dark:border-slate-800 p-3.5">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-cyan-400 mb-1">${t('case_solution_label')}</p>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${content.solution}</p>
-                  </div>
-
-                  <div class="rounded-xl bg-emerald-50/80 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/50 p-3.5">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">${t('case_result_label')}</p>
-                    <p class="text-xs sm:text-sm font-bold text-emerald-950 dark:text-emerald-200 leading-relaxed">${content.resultMetrics}</p>
-                  </div>
-                </div>
+            <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-mono-code font-bold uppercase tracking-wider ${tone.text} mb-1">${p.org}</p>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-950 dark:text-white leading-snug group-hover:text-lime-700 dark:group-hover:text-[#BEF264] transition-colors">${content.title}</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${p.tags.slice(0, 3).map((tg) => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-white/[0.05] border border-zinc-200/70 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300">${tg}</span>`).join('')}
               </div>
             </div>
 
-            <div class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap gap-1.5">
-                ${p.tags
-                  .map(
-                    (tg) =>
-                      `<span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300">${tg}</span>`
-                  )
-                  .join('')}
+            <div class="lg:col-span-3 p-5 sm:p-6 bg-lime-50/90 dark:bg-white/[0.03] border-t lg:border-t-0 lg:border-l border-zinc-200/80 dark:border-white/[0.08] flex flex-col justify-between gap-4">
+              <div>
+                <p class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-lime-800 dark:text-[#BEF264] flex items-center gap-1.5">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>${t('case_result_label')}</span>
+                </p>
+                <p class="text-xs sm:text-sm font-extrabold text-zinc-950 dark:text-white leading-snug mt-1.5">${content.resultMetrics}</p>
               </div>
-
-              <a href="case-study.html?id=${encodeURIComponent(p.id)}" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-700 dark:text-cyan-400 hover:underline no-print shrink-0">
-                <span>${t('case_read_more')}</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <a href="case-study.html?id=${encodeURIComponent(p.id)}" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-950 dark:bg-[#BEF264] text-[#BEF264] dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-lime-300 text-xs font-extrabold whitespace-nowrap transition-colors no-print">
+                <span>${currentLang === 'en' ? 'View Details' : 'Xem chi tiết'}</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
               </a>
             </div>
           </article>
@@ -337,7 +369,7 @@
     refreshIcons();
   }
 
-  // Block 4 · Credibility (About + 4 Experience Roles + 3 Skill Groups)
+  // Credibility · Connected Vertical Career Timeline + 3 Horizontal Skill Matrix Rows
   function renderCredibility() {
     if (!DATA.credibility) return;
     const aboutEl = document.getElementById('credAboutText');
@@ -346,29 +378,35 @@
     const earlierBtn = document.getElementById('toggleEarlierRolesBtn');
     const skillsGrid = document.getElementById('skillGroupsGrid');
 
-    if (aboutEl) aboutEl.textContent = `“${DATA.credibility.about[currentLang]}”`;
+    const fullQuote = `“${DATA.credibility.about[currentLang]}”`;
+    if (aboutEl) {
+      if (typewriterStarted) {
+        startQuoteTypewriter(fullQuote);
+      } else {
+        aboutEl.textContent = fullQuote;
+      }
+    }
 
+    const expIcons = ['cpu', 'megaphone', 'package-check', 'briefcase'];
     if (expGrid) {
       expGrid.innerHTML = DATA.credibility.experience
-        .map((exp) => {
+        .map((exp, idx) => {
           const tone = ACCENT_MAP[exp.accent] || ACCENT_MAP.sky;
+          const iconName = expIcons[idx % expIcons.length];
+          const oneLine = (exp.bullets[currentLang] && exp.bullets[currentLang][0]) || '';
           return `
-            <article class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 ${tone.ring} transition-all print-card">
-              <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-                <div>
-                  <h4 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">${exp.role}</h4>
-                  <p class="text-xs font-bold ${tone.text} mt-0.5">${exp.company}</p>
+            <article class="spotlight-card bento-card rounded-[20px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} p-4 sm:p-5 flex items-start gap-3.5 transition-all print-card">
+              <span class="w-10 h-10 rounded-xl ${tone.icon} flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="${iconName}" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-display font-bold text-sm sm:text-base text-zinc-950 dark:text-white leading-tight truncate">${exp.role}</h4>
+                  <span class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-[#BEF264] shrink-0">${exp.period[currentLang]}</span>
                 </div>
-                <span class="font-mono-code text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">${exp.period[currentLang]}</span>
+                <p class="text-[11px] font-bold ${tone.text}">${exp.company}</p>
+                <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed line-clamp-2 pt-0.5">${oneLine}</p>
               </div>
-              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                ${exp.bullets[currentLang]
-                  .map(
-                    (b) =>
-                      `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full ${tone.dot} shrink-0 mt-2"></span><span>${b}</span></li>`
-                  )
-                  .join('')}
-              </ul>
             </article>
           `;
         })
@@ -385,15 +423,15 @@
       earlierGrid.innerHTML = DATA.credibility.earlierRoles
         .map(
           (r) => `
-          <article class="rounded-xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-4 print-card">
+          <article class="rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.08] p-4 print-card">
             <div class="flex items-start justify-between gap-2 mb-1">
               <div>
-                <h5 class="font-bold text-sm text-slate-900 dark:text-white">${r.role}</h5>
-                <p class="text-xs font-semibold text-sky-700 dark:text-cyan-400">${r.company}</p>
+                <h5 class="font-bold text-sm text-zinc-950 dark:text-white">${r.role}</h5>
+                <p class="text-xs font-semibold text-lime-700 dark:text-[#BEF264]">${r.company}</p>
               </div>
-              <span class="font-mono-code text-[10px] text-slate-500 dark:text-slate-400 shrink-0">${r.period}</span>
+              <span class="font-mono-code text-[10px] text-zinc-500 dark:text-zinc-400 shrink-0">${r.period}</span>
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5">${r[currentLang]}</p>
+            <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed mt-1.5">${r[currentLang]}</p>
           </article>
         `
         )
@@ -406,25 +444,26 @@
           const copy = grp[currentLang];
           const tone = ACCENT_MAP[grp.accent] || ACCENT_MAP.sky;
           return `
-            <article class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 ${tone.ring} transition-all print-card">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="w-10 h-10 rounded-xl ${tone.icon} flex items-center justify-center shrink-0">
-                  <i data-lucide="${grp.icon}" class="w-5 h-5" aria-hidden="true"></i>
+            <article class="spotlight-card bento-card rounded-[20px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} p-4 flex flex-col gap-3 transition-all print-card">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl ${tone.icon} flex items-center justify-center shrink-0">
+                  <i data-lucide="${grp.icon}" class="w-4 h-4" aria-hidden="true"></i>
                 </span>
-                <h4 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${copy.title}</h4>
+                <h4 class="font-display font-bold text-xs sm:text-sm text-zinc-950 dark:text-white leading-tight">${copy.title}</h4>
               </div>
-              <ul class="space-y-2">
+              <div class="flex flex-wrap gap-1.5">
                 ${copy.skills
+                  .slice(0, 4)
                   .map(
                     (s) => `
-                    <li class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                      <span class="w-1.5 h-1.5 rounded-full ${tone.dot} shrink-0"></span>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/[0.05] border border-zinc-200/80 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-200">
+                      <span class="w-1 h-1 rounded-full ${tone.dot} shrink-0"></span>
                       <span>${s}</span>
-                    </li>
+                    </span>
                   `
                   )
                   .join('')}
-              </ul>
+              </div>
             </article>
           `;
         })
@@ -433,7 +472,7 @@
     refreshIcons();
   }
 
-  // Block 5 · Social Proof (Partner Wall + Top 4 Events with Toggle + Testimonials)
+  // Social Proof · Partner Wall + 4-Column Tall Editorial Event Posters
   function renderSocialProof() {
     if (!DATA.socialProof) return;
     const wall = document.getElementById('partnerWallGrid');
@@ -445,17 +484,16 @@
         .map((b) => {
           const logoBoxClass = b.darkBg
             ? 'bg-[#1B1745] border border-indigo-900/60'
-            : 'bg-white border border-slate-200/90';
+            : 'bg-white border border-zinc-200/90';
           const logoHtml = b.logo
-            ? `<div class="h-14 w-full rounded-xl ${logoBoxClass} px-3 flex items-center justify-center mb-2.5 overflow-hidden">
+            ? `<div class="h-14 w-full rounded-xl ${logoBoxClass} px-3 flex items-center justify-center mb-2.5 overflow-hidden shadow-sm">
                  <img src="${b.logo}" alt="${b.name}" loading="lazy" class="max-h-9 max-w-[130px] w-auto object-contain" />
                </div>`
             : '';
           return `
-          <div class="rounded-2xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200/80 dark:border-slate-800 p-3 text-center hover:border-sky-400/60 dark:hover:border-cyan-400/50 transition-colors print-card">
+          <div class="spotlight-card bento-card rounded-2xl bg-white dark:bg-[#0E0E12] border border-zinc-200/80 dark:border-white/[0.08] p-3 text-center hover:border-lime-600/60 dark:hover:border-[#BEF264]/45 transition-all print-card">
             ${logoHtml}
-            <p class="font-extrabold text-xs text-slate-900 dark:text-white truncate">${b.name}</p>
-            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${b.role}</p>
+            <p class="font-bold text-xs text-zinc-950 dark:text-white truncate">${b.name}</p>
           </div>
         `;
         })
@@ -471,7 +509,6 @@
     if (eventsEl) {
       const events = getSortedEvents();
       const visibleEvents = showAllEvents ? events : events.slice(0, 4);
-      const linkLabel = currentLang === 'en' ? 'View event details' : 'Xem chi tiết sự kiện';
 
       eventsEl.innerHTML = visibleEvents
         .map((item) => {
@@ -481,44 +518,22 @@
           const coverSrc = imgs[0] || '';
           const multiBadge =
             imgs.length > 1
-              ? `<span class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-950/80 text-white border border-white/20 px-2.5 py-1 text-[11px] font-bold">
-                   <i data-lucide="images" class="w-3.5 h-3.5 text-cyan-300" aria-hidden="true"></i>
-                   <span>${imgs.length} ${t('ev_photos_unit')}</span>
+              ? `<span class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/80 backdrop-blur-md text-white border border-white/20 px-2 py-0.5 text-[10px] font-mono-code font-bold">
+                   <i data-lucide="images" class="w-3 h-3 text-[#BEF264]" aria-hidden="true"></i>
+                   <span>${imgs.length}</span>
                  </span>`
               : '';
-          const imgHtml = coverSrc
-            ? `<div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
-                 <img src="${coverSrc}" alt="${copy.title}" loading="lazy" class="w-full h-full ${item.coverClass || 'object-cover object-center'} group-hover:scale-[1.03] transition-transform duration-500" />
-                 <span class="absolute top-3 left-3 rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-400/30 px-2.5 py-1 text-xs font-extrabold whitespace-nowrap">${dateLabel}</span>
-                 ${multiBadge}
-               </div>`
-            : '';
-          const timeText = copy.time || dateLabel;
           const locText = copy.location || copy.meta || '';
           return `
-          <button type="button" data-event-id="${item.id}" class="group text-left w-full flex flex-col rounded-2xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-sky-400/60 dark:hover:border-cyan-400/50 hover:shadow-lg transition-all cursor-pointer print-card">
-            ${imgHtml}
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-700 dark:text-cyan-200 border border-cyan-400/30 mb-2">${copy.tag}</span>
-                <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">${copy.title}</h4>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed line-clamp-2">${copy.caption}</p>
-              </div>
-              <div class="mt-3 pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-1">
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 truncate">
-                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400 shrink-0" aria-hidden="true"></i>
-                  <span class="truncate">${timeText}</span>
-                </p>
-                ${
-                  locText
-                    ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 truncate">
-                         <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true"></i>
-                         <span class="truncate">${locText}</span>
-                       </p>`
-                    : ''
-                }
-                <span class="inline-flex items-center gap-1 text-xs font-bold text-sky-600 dark:text-cyan-400 pt-1">${linkLabel} <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i></span>
-              </div>
+          <button type="button" data-event-id="${item.id}" class="group relative aspect-[16/10] w-full rounded-[24px] bg-zinc-950 border border-zinc-200 dark:border-white/[0.1] hover:border-[#BEF264] overflow-hidden text-left shadow-sm transition-all cursor-pointer print-card">
+            <img src="${coverSrc}" alt="${copy.title}" loading="lazy" class="w-full h-full ${item.coverClass || 'object-cover object-center'} group-hover:scale-[1.04] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+            <span class="absolute top-3 left-3 rounded-full bg-[#BEF264] text-zinc-950 px-2.5 py-0.5 font-mono-code text-[10px] font-extrabold shadow">${dateLabel}</span>
+            ${multiBadge}
+            <div class="absolute bottom-4 inset-x-4 space-y-1">
+              <span class="inline-block text-[9px] font-mono-code font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/35 text-purple-100 border border-purple-400/40 backdrop-blur-sm">${copy.tag}</span>
+              <h4 class="font-display text-base sm:text-lg font-bold text-white leading-snug line-clamp-1 group-hover:text-[#BEF264] transition-colors">${copy.title}</h4>
+              ${locText ? `<p class="text-[11px] text-zinc-200 flex items-center gap-1 truncate"><i data-lucide="map-pin" class="w-3 h-3 text-[#BEF264] shrink-0" aria-hidden="true"></i><span class="truncate">${locText}</span></p>` : ''}
             </div>
           </button>
         `;
@@ -547,11 +562,11 @@
         testGrid.innerHTML = items
           .map(
             (item) => `
-            <blockquote class="rounded-2xl bg-slate-50 dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4 print-card">
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed italic">“${item.quote}”</p>
-              <footer class="pt-3 border-t border-slate-200/70 dark:border-slate-800">
-                <p class="font-bold text-xs text-slate-900 dark:text-white">${item.author}</p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">${item.role} · ${item.company}</p>
+            <blockquote class="rounded-2xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.09] p-5 flex flex-col justify-between gap-4 print-card">
+              <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed italic">“${item.quote}”</p>
+              <footer class="pt-3 border-t border-zinc-200/70 dark:border-white/[0.08]">
+                <p class="font-bold text-xs text-zinc-950 dark:text-white">${item.author}</p>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">${item.role} · ${item.company}</p>
               </footer>
             </blockquote>
           `
@@ -618,14 +633,12 @@
     ];
 
     if (convSocialSlot) {
-      const quickTitle = currentLang === 'en' ? 'Quick Multi-Channel Connect' : 'Kết nối Nhanh Đa kênh';
       convSocialSlot.innerHTML = `
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3">${quickTitle}</p>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div class="grid grid-cols-3 gap-2 w-full">
           ${socialChannels
             .map(
               (ch) => `
-              <a href="${ch.href}" ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${ch.label}" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl border text-xs font-bold transition-colors ${ch.bg} [&>svg]:shrink-0">
+              <a href="${ch.href}" ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${ch.label}" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition-colors [&>svg]:shrink-0 [&>svg]:text-[#BEF264] whitespace-nowrap">
                 ${ch.svg}
                 <span>${ch.label}</span>
               </a>
@@ -797,9 +810,149 @@
       const isActive = val === activeVal;
       btn.setAttribute('aria-pressed', String(isActive));
       btn.className = isActive
-        ? 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 transition-colors cursor-pointer'
-        : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500 dark:hover:border-cyan-400 transition-colors cursor-pointer';
+        ? 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-zinc-950 dark:bg-[#BEF264] text-[#BEF264] dark:text-zinc-950 shadow-sm transition-all cursor-pointer'
+        : 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.06] hover:text-zinc-950 dark:hover:text-white transition-all cursor-pointer';
     });
+  }
+
+  function setupScrollProgressAndHeader() {
+    const bar = document.getElementById('scrollProgress');
+    const header = document.getElementById('siteHeader');
+    if (!bar && !header) return;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY || 0;
+      if (bar) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        bar.style.width = `${pct.toFixed(1)}%`;
+      }
+      if (header) {
+        header.classList.toggle('header-scrolled', y > 24);
+      }
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  function setupSpotlightCards() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest && e.target.closest('.spotlight-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  }
+
+  function setupKineticBackground() {
+    const canvas = document.getElementById('kineticBgCanvas');
+    if (!canvas || !canvas.getContext) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let rafId = null;
+    const pointer = { x: -9999, y: -9999 };
+    const NODE_COUNT = window.innerWidth < 768 ? 28 : 48;
+    const MAX_DIST = 145;
+    const nodes = [];
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    for (let i = 0; i < NODE_COUNT; i++) {
+      nodes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: Math.random() * 1.6 + 0.9,
+        tint: i % 3 === 0 ? 'lime' : 'violet'
+      });
+    }
+
+    const draw = () => {
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
+      ctx.clearRect(0, 0, width, height);
+      const isDark = document.documentElement.classList.contains('dark');
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+        const dxp = n.x - pointer.x;
+        const dyp = n.y - pointer.y;
+        const distP = Math.hypot(dxp, dyp);
+        if (distP < 120 && distP > 1) {
+          n.x += (dxp / distP) * 0.7;
+          n.y += (dyp / distP) * 0.7;
+        }
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < MAX_DIST) {
+            const alpha = (1 - d / MAX_DIST) * (isDark ? 0.22 : 0.14);
+            ctx.strokeStyle = n.tint === 'lime'
+              ? `rgba(190, 242, 100, ${alpha.toFixed(3)})`
+              : `rgba(168, 85, 247, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = n.tint === 'lime'
+          ? (isDark ? 'rgba(190, 242, 100, 0.75)' : 'rgba(77, 124, 15, 0.45)')
+          : (isDark ? 'rgba(168, 85, 247, 0.7)' : 'rgba(126, 34, 206, 0.35)');
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = window.requestAnimationFrame(draw);
+    };
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !rafId) rafId = window.requestAnimationFrame(draw);
+    });
+    rafId = window.requestAnimationFrame(draw);
   }
 
   function applyLanguage(lang) {
@@ -898,6 +1051,29 @@
     applyFilterStyles('projectFilters', 'data-filter', currentProjectFilter);
     setupRevealObserver();
     setupScrollSpy();
+    setupScrollProgressAndHeader();
+    setupSpotlightCards();
+    setupKineticBackground();
+
+    // Trigger typewriter quote once when #credibility enters viewport
+    const credSection = document.getElementById('credibility');
+    if (credSection && 'IntersectionObserver' in window) {
+      const twObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !typewriterStarted) {
+              typewriterStarted = true;
+              if (DATA.credibility && DATA.credibility.about) {
+                startQuoteTypewriter(`“${DATA.credibility.about[currentLang]}”`);
+              }
+              twObs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      twObs.observe(credSection);
+    }
 
     // Handle hash scrolling (e.g., from case-study.html back link)
     try {
@@ -910,41 +1086,56 @@
       }
     } catch (e) {}
 
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.contains('dark');
-      applyTheme(isDark ? 'light' : 'dark');
+    document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+      });
     });
 
-    document.getElementById('langToggle').addEventListener('click', () => {
-      applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
+    document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
+      });
     });
+
+    // Interactive Solution Tabs switcher
+    const solTabs = document.getElementById('solutionTabs');
+    if (solTabs) {
+      solTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-solution-tab]');
+        if (!btn) return;
+        activeSolutionId = btn.getAttribute('data-solution-tab');
+        renderSolutions();
+      });
+    }
 
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const toggleMobileMenu = (forceClose = false) => {
+      if (!mobileMenu || !mobileBtn) return;
       const shouldHide = forceClose ? true : !mobileMenu.classList.contains('hidden');
       mobileMenu.classList.toggle('hidden', shouldHide);
       mobileBtn.setAttribute('aria-expanded', String(!shouldHide));
     };
-    mobileBtn.addEventListener('click', () => toggleMobileMenu(false));
+    if (mobileBtn) mobileBtn.addEventListener('click', () => toggleMobileMenu(false));
     document.querySelectorAll('.mobile-nav-link').forEach((link) => {
       link.addEventListener('click', () => toggleMobileMenu(true));
     });
 
-    // Hero 3-unit pill jump to #solutions and highlight matching card
+    // Hero 3-unit pill jump to #solutions and activate matching tab
     document.querySelectorAll('[data-jump-solution]').forEach((el) => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
         const id = el.getAttribute('data-jump-solution');
+        if (id) {
+          activeSolutionId = id;
+          renderSolutions();
+        }
         const sec = document.getElementById('solutions');
         if (sec) {
           sec.classList.add('is-visible');
           sec.scrollIntoView({ behavior: 'smooth' });
-        }
-        const card = id ? document.getElementById(`solution-card-${id}`) : null;
-        if (card) {
-          card.classList.add('ring-2', 'ring-cyan-400');
-          setTimeout(() => card.classList.remove('ring-2', 'ring-cyan-400'), 1800);
         }
       });
     });

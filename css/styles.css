@@ -1,45 +1,67 @@
 /* ==========================================================================
-   Lê Trọng Ngọc Hồ — Personal Company Profile
-   Theme: Dark Technology (default) + Minimalist Executive (light mode)
+   Lê Trọng Ngọc Hồ — Bento OS Kinetic (Nothing Tech × Raycast)
+   Theme: Matte Carbon + Dot Matrix + Acid Lime / Electric Violet (Default Dark)
    ========================================================================== */
 
 :root {
-  --color-bg: #F8FAFC;
+  --color-bg: #F4F4F5;
   --color-surface: #FFFFFF;
-  --color-subtle: #F1F5F9;
-  --color-primary: #0F172A;
-  --color-secondary: #475569;
-  --color-muted: #64748B;
-  --color-accent: #0284C7;
-  --color-accent-2: #0369A1;
+  --color-subtle: #E4E4E7;
+  --color-primary: #09090B;
+  --color-secondary: #3F3F46;
+  --color-muted: #52525B;
+  --color-accent: #4D7C0F;
+  --color-accent-2: #7E22CE;
   --color-gold: #B45309;
-  --color-border: #E2E8F0;
-  --color-ring: #0284C7;
+  --color-border: rgba(9, 9, 11, 0.10);
+  --color-ring: #4D7C0F;
+  --spotlight-color: rgba(77, 124, 15, 0.10);
 }
 
 .dark {
-  --color-bg: #060A14;
-  --color-surface: #0D1424;
-  --color-subtle: #152036;
-  --color-primary: #F8FAFC;
-  --color-secondary: #CBD5E1;
-  --color-muted: #94A3B8;
-  --color-accent: #22D3EE;
-  --color-accent-2: #0EA5E9;
+  --color-bg: #050507;
+  --color-surface: #0E0E12;
+  --color-subtle: #16161D;
+  --color-primary: #FAFAFA;
+  --color-secondary: #D4D4D8;
+  --color-muted: #A1A1AA;
+  --color-accent: #BEF264;
+  --color-accent-2: #A855F7;
   --color-gold: #F59E0B;
-  --color-border: #1E293B;
-  --color-ring: #22D3EE;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-ring: #BEF264;
+  --spotlight-color: rgba(190, 242, 100, 0.13);
 }
 
 html {
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 4.75rem;
   font-family: 'Manrope', 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2 {
+  text-wrap: balance;
 }
 
 body {
   background-color: var(--color-bg);
   color: var(--color-primary);
   font-family: 'Manrope', 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+/* Dot Matrix OS Backdrop */
+.dot-matrix-bg {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.10) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .dot-matrix-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
 }
 
 .font-mono-code {
@@ -58,52 +80,104 @@ button:focus-visible,
   outline-offset: 2px;
 }
 
-/* Sticky glassmorphic navigation */
+/* Sticky minimal OS top bar */
 .glass-nav {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Architectural grid backdrop for hero */
-.hero-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
+.header-scrolled {
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.18);
 }
 
-.dark .hero-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+.dark .header-scrolled {
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.85);
 }
 
-/* Active nav indicator */
-.nav-link {
+/* ==========================================================================
+   Bottom Floating Kinetic OS Dock (Navigation only)
+   ========================================================================== */
+.kinetic-dock {
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: 0 22px 54px -14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark .kinetic-dock {
+  box-shadow: 0 24px 60px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dock-item {
   position: relative;
-}
-
-.nav-link.is-active {
-  color: var(--color-accent);
-  font-weight: 700;
-}
-
-.nav-link.is-active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.35rem;
-  height: 2px;
   border-radius: 9999px;
-  background-color: var(--color-accent);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock-item:hover {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+.nav-link.is-active,
+.os-sidebar-link.is-active {
+  background-color: #09090B;
+  color: #BEF264 !important;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(9, 9, 11, 0.25);
+}
+
+.dark .nav-link.is-active,
+.dark .os-sidebar-link.is-active {
+  background-color: #BEF264;
+  color: #09090B !important;
+  box-shadow: 0 0 22px rgba(190, 242, 100, 0.35);
+}
+
+/* Infinite Kinetic Marquee Ticker */
+@keyframes kineticMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-wrap {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kineticMarquee 28s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Typewriter blinking caret */
+@keyframes blinkCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background-color: currentColor;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  animation: blinkCaret 0.85s step-end infinite;
 }
 
 /* Scroll reveal animation */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -111,15 +185,124 @@ button:focus-visible,
   transform: translateY(0);
 }
 
-/* Floating CTA gentle lift */
-.floating-cta-btn:hover {
-  transform: translateY(-2px);
+.reveal-stagger > * {
+  transition-delay: calc(var(--stagger-i, 0) * 45ms);
 }
 
-/* Solution card subtle elevation */
+/* Bento OS Spotlight Tile */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.26s ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color),
+    transparent 45%
+  );
+  z-index: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.bento-card:hover,
 .solution-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 38px -16px rgba(14, 165, 233, 0.22);
+  box-shadow: 0 22px 48px -22px rgba(9, 9, 11, 0.28);
+}
+
+.dark .bento-card:hover,
+.dark .solution-card:hover {
+  box-shadow: 0 24px 52px -22px rgba(190, 242, 100, 0.16);
+}
+
+/* Ambient aurora glow */
+.ambient-glow {
+  filter: blur(85px);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.dark .ambient-glow {
+  opacity: 0.26;
+}
+
+/* Dynamic Full-Page Animated Aurora Orbs */
+@keyframes auroraFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8vw, 6vh, 0) scale(1.16); }
+}
+
+@keyframes auroraFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-7vw, -5vh, 0) scale(0.92); }
+}
+
+@keyframes auroraFloatC {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.96); }
+  50% { transform: translate3d(6vw, -7vh, 0) scale(1.12); }
+}
+
+.bg-aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bg-aurora-1 {
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.26) 0%, transparent 70%);
+  animation: auroraFloatA 20s ease-in-out infinite;
+}
+
+.bg-aurora-2 {
+  width: 44vw;
+  height: 44vw;
+  max-width: 580px;
+  max-height: 580px;
+  bottom: -14%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(190, 242, 100, 0.2) 0%, transparent 70%);
+  animation: auroraFloatB 24s ease-in-out infinite;
+}
+
+.bg-aurora-3 {
+  width: 38vw;
+  height: 38vw;
+  max-width: 500px;
+  max-height: 500px;
+  top: 40%;
+  left: 42%;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.2) 0%, transparent 70%);
+  animation: auroraFloatC 26s ease-in-out infinite;
+}
+
+html:not(.dark) .bg-aurora-orb {
+  opacity: 0.45;
 }
 
 /* ==========================================================================
@@ -142,8 +325,8 @@ button:focus-visible,
 
 @media (max-width: 639px) {
   .hero-orbit-stage {
-    --orbit-r-inner: 80px;
-    --orbit-r-outer: 122px;
+    --orbit-r-inner: 76px;
+    --orbit-r-outer: 116px;
   }
 }
 
@@ -248,19 +431,19 @@ button:focus-visible,
 
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    background-image: none !important;
+    color: #09090b !important;
     font-size: 11pt !important;
   }
 
   header,
   footer,
   #mobileMenu,
-  #floatingCta,
-  #solutionFilters,
+  #floatingDock,
   #projectFilters,
   #earlierToggleWrap,
   #toast,
-  #lightboxModal,
+  #eventModal,
   .no-print {
     display: none !important;
   }
