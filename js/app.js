@@ -194,7 +194,7 @@
           ? 'bg-zinc-950 dark:bg-[#BEF264] text-[#BEF264] dark:text-zinc-950 border-zinc-950 dark:border-[#BEF264] shadow-md'
           : 'bg-white dark:bg-[#0E0E12] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.09] hover:border-lime-600 dark:hover:border-[#BEF264]/50';
         return `
-          <button type="button" role="tab" aria-selected="${isActive}" data-solution-tab="${sol.id}" class="w-[68vw] max-w-[230px] shrink-0 snap-center sm:w-auto sm:max-w-none text-left rounded-2xl border p-3.5 sm:p-4 transition-all cursor-pointer flex items-center justify-between gap-2.5 sm:gap-3 ${cls}">
+          <button type="button" role="tab" aria-selected="${isActive}" data-solution-tab="${sol.id}" class="w-[66vw] max-w-[225px] shrink-0 snap-start sm:w-auto sm:max-w-none text-left rounded-2xl border p-3.5 sm:p-4 transition-all cursor-pointer flex items-center justify-between gap-2.5 sm:gap-3 ${cls}">
             <div class="min-w-0">
               <p class="font-mono-code text-[10px] font-bold opacity-80 truncate">${meta.code}</p>
               <p class="font-display text-xs sm:text-base font-bold truncate mt-0.5">${meta[currentLang]}</p>
@@ -330,7 +330,7 @@
         const num = String(idx + 1).padStart(2, '0');
 
         return `
-          <article class="spotlight-card group w-[86vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none rounded-[24px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} overflow-hidden shadow-sm transition-all flex flex-col md:grid md:grid-cols-12 items-stretch print-card">
+          <article class="spotlight-card group w-[82vw] max-w-[325px] shrink-0 snap-start md:w-auto md:max-w-none rounded-[24px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} overflow-hidden shadow-sm transition-all flex flex-col md:grid md:grid-cols-12 items-stretch print-card">
             <a href="case-study.html?id=${encodeURIComponent(p.id)}" class="lg:col-span-4 block aspect-[16/10] lg:aspect-auto lg:min-h-[210px] w-full overflow-hidden border-b lg:border-b-0 lg:border-r border-zinc-200/80 dark:border-white/[0.08] bg-zinc-950 relative no-print">
               <img src="${p.image}" alt="${content.title}" loading="lazy" class="w-full h-full ${p.imgClass || 'object-cover'} group-hover:scale-[1.03] transition-transform duration-500" />
               <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
@@ -401,7 +401,7 @@
               </span>
               <div class="min-w-0 flex-1 space-y-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h4 class="font-display font-bold text-sm sm:text-base text-zinc-950 dark:text-white leading-tight truncate">${exp.role}</h4>
+                  <h4 class="font-display font-bold text-sm sm:text-base text-zinc-950 dark:text-white leading-tight line-clamp-2">${exp.role}</h4>
                   <span class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-[#BEF264] shrink-0">${exp.period[currentLang]}</span>
                 </div>
                 <p class="text-[11px] font-bold ${tone.text}">${exp.company}</p>
@@ -444,7 +444,7 @@
           const copy = grp[currentLang];
           const tone = ACCENT_MAP[grp.accent] || ACCENT_MAP.sky;
           return `
-            <article class="spotlight-card bento-card w-[76vw] max-w-[270px] shrink-0 snap-center sm:w-auto sm:max-w-none rounded-[20px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} p-4 flex flex-col gap-3 transition-all print-card">
+            <article class="spotlight-card bento-card w-[78vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none rounded-[20px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} p-4 flex flex-col gap-3 transition-all print-card">
               <div class="flex items-center gap-2.5">
                 <span class="w-9 h-9 rounded-xl ${tone.icon} flex items-center justify-center shrink-0">
                   <i data-lucide="${grp.icon}" class="w-4 h-4" aria-hidden="true"></i>
@@ -525,7 +525,7 @@
               : '';
           const locText = copy.location || copy.meta || '';
           return `
-          <button type="button" data-event-id="${item.id}" class="group relative aspect-[16/10] w-[86vw] max-w-[350px] shrink-0 snap-center md:w-auto md:max-w-none rounded-[24px] bg-zinc-950 border border-zinc-200 dark:border-white/[0.1] hover:border-[#BEF264] overflow-hidden text-left shadow-sm transition-all cursor-pointer print-card">
+          <button type="button" data-event-id="${item.id}" class="group relative aspect-[16/10] w-[82vw] max-w-[325px] shrink-0 snap-start md:w-auto md:max-w-none rounded-[24px] bg-zinc-950 border border-zinc-200 dark:border-white/[0.1] hover:border-[#BEF264] overflow-hidden text-left shadow-sm transition-all cursor-pointer print-card">
             <img src="${coverSrc}" alt="${copy.title}" loading="lazy" class="w-full h-full ${item.coverClass || 'object-cover object-center'} group-hover:scale-[1.04] transition-transform duration-500" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
             <span class="absolute top-3 left-3 rounded-full bg-[#BEF264] text-zinc-950 px-2.5 py-0.5 font-mono-code text-[10px] font-extrabold shadow">${dateLabel}</span>
@@ -634,7 +634,7 @@
 
     if (convSocialSlot) {
       convSocialSlot.innerHTML = `
-        <div class="grid grid-cols-3 gap-2 w-full">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full">
           ${socialChannels
             .map(
               (ch) => `

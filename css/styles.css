@@ -36,6 +36,8 @@
 html {
   scroll-padding-top: 4.75rem;
   font-family: 'Manrope', 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 h1, h2 {
@@ -46,7 +48,14 @@ body {
   background-color: var(--color-bg);
   color: var(--color-primary);
   font-family: 'Manrope', 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  max-width: 100%;
   overflow-x: clip;
+}
+
+@media (max-width: 1023px) {
+  .grid > * {
+    min-width: 0;
+  }
 }
 
 /* Dot Matrix OS Backdrop */
