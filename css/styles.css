@@ -402,6 +402,7 @@ html:not(.dark) .bg-aurora-orb {
 }
 
 .orbit-counter-inner {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -411,12 +412,22 @@ html:not(.dark) .bg-aurora-orb {
 }
 
 .orbit-counter-outer {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   transform-origin: center center;
   animation: heroOrbitCw 18s linear infinite;
   animation-play-state: running !important;
+}
+
+.orbit-counter-inner > span:last-child,
+.orbit-counter-outer > span:last-child {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 3px;
 }
 
 .hero-orbit-card:hover .orbit-track-inner,
