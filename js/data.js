@@ -18,8 +18,8 @@ window.PORTFOLIO_DATA = {
     initials: 'NH',
     domain: 'letrongngocho.cv',
     domainUrl: 'https://letrongngocho.cv',
-    portraitUrl: 'assets/hero-avatar-goz.jpg',
-    speakingAvatarUrl: 'assets/hero-avatar-goz.jpg',
+    portraitUrl: 'assets/hero-avatar-goz.jpg?v=2026center',
+    speakingAvatarUrl: 'assets/hero-avatar-goz.jpg?v=2026center',
     location: {
       vi: 'TP. Hồ Chí Minh, Việt Nam',
       en: 'Ho Chi Minh City, Vietnam'
