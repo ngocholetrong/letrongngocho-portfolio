@@ -396,9 +396,13 @@
           const oneLine = (exp.bullets[currentLang] && exp.bullets[currentLang][0]) || '';
           return `
             <article class="spotlight-card bento-card rounded-[20px] bg-white dark:bg-[#0E0E12] border border-zinc-200/90 dark:border-white/[0.09] ${tone.ring} p-4 sm:p-5 flex items-start gap-3.5 transition-all print-card">
+              ${exp.logo ? `
+              <div class="w-14 h-12 sm:w-16 sm:h-12 rounded-xl bg-white border border-zinc-200 dark:border-white/15 p-1.5 flex items-center justify-center shrink-0 mt-0.5 shadow-sm overflow-hidden">
+                <img src="${exp.logo}" alt="${exp.company}" class="max-w-full max-h-full object-contain" loading="lazy" />
+              </div>` : `
               <span class="w-10 h-10 rounded-xl ${tone.icon} flex items-center justify-center shrink-0 mt-0.5">
                 <i data-lucide="${iconName}" class="w-5 h-5" aria-hidden="true"></i>
-              </span>
+              </span>`}
               <div class="min-w-0 flex-1 space-y-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h4 class="font-display font-bold text-sm sm:text-base text-zinc-950 dark:text-white leading-tight line-clamp-2">${exp.role}</h4>

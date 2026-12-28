@@ -1399,17 +1399,17 @@ window.PORTFOLIO_DATA = {
     experience: [
       {
         role: 'Sales Leader',
-        company: 'ViHAT Solutions (ViHAT Group)',
+        company: 'ViHAT Solutions (ViHAT Group)', logo: 'assets/logos/vihat.png',
         period: { vi: '05/2025 – Hiện tại', en: '05/2025 – Present' },
         accent: 'sky',
         bullets: {
           vi: [
-            'Thăng tiến nhanh lên Sales Leader (03/2026), dẫn dắt đội ngũ tư vấn & triển khai giải pháp chuyển đổi số CSKH toàn diện (Zalo OA/ZBS/Mini App, Tổng đài AI OMICall, eSMS) cho tệp khách hàng doanh nghiệp B2B/Enterprise. Chuẩn hóa Sales Playbook đa ngành, quản trị hiệu suất phễu 6 chặng theo dữ liệu và ứng dụng AI/Automation vào vận hành kinh doanh.',
+            'Dẫn dắt đội ngũ tư vấn & triển khai giải pháp chuyển đổi số CSKH toàn diện (Zalo OA/ZBS/Mini App, Tổng đài AI OMICall, eSMS) cho tệp khách hàng doanh nghiệp B2B/Enterprise. Chuẩn hóa Sales Playbook đa ngành, quản trị hiệu suất phễu theo dữ liệu và ứng dụng AI/Automation vào vận hành kinh doanh.',
             'Xây dựng Framework tư vấn Zalo OA 5 tầng cho Webinar 2026 và chuẩn hóa bộ Sales Kit theo 7+ ngành (Giáo dục, Bán lẻ, F&B, B2B...).',
             'Áp dụng quản trị phễu 6 chặng (Leads → SQL → Meeting → Deal → PU → DTCS) kết hợp Coaching 1:1 và nghiên cứu AI Lead Hunter.'
           ],
           en: [
-            'Fast-tracked to Sales Leader (03/2026), leading B2B/Enterprise solution consulting across Omnichannel CX (Zalo OA/ZBS/Mini App, OMICall AI, eSMS). Built vertical Sales Playbooks, data-driven 6-stage funnel governance, and AI-assisted sales automation.',
+            'Leading the B2B/Enterprise consulting and deployment team for end-to-end digital CX solutions (Zalo OA/ZBS/Mini App, OMICall AI, eSMS). Standardizing vertical Sales Playbooks, data-driven funnel performance governance, and AI/Automation in sales operations.',
             'Authored the 5-layer Zalo OA 2026 Webinar Framework and verticalized Sales Kits across 7+ industries.',
             'Implemented 6-stage funnel governance (Leads → SQL → Meeting → Deal → PU → Revenue) paired with 1:1 rep coaching.'
           ]
@@ -1417,7 +1417,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         role: 'Business Development Manager & Export Sales Leader',
-        company: 'VietGlobal Supply (VGS) & VietCold Chain (VCC)',
+        company: 'VietGlobal Supply (VGS) & VietCold Chain (VCC)', logo: 'assets/logos/vgs.png',
         period: { vi: 'Đang đồng hành', en: 'Active Partnership' },
         accent: 'amber',
         bullets: {
@@ -1435,7 +1435,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         role: 'Account Manager',
-        company: 'Alibaba.com (Vietnam)',
+        company: 'Alibaba.com (Vietnam)', logo: 'assets/logos/alibaba-com.png',
         period: { vi: '08/2024 – 05/2025', en: '08/2024 – 05/2025' },
         accent: 'emerald',
         bullets: {
@@ -1451,7 +1451,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         role: 'Software Sales Executive',
-        company: 'Sapo Technology JSC',
+        company: 'Sapo Technology JSC', logo: 'assets/logos/sapo-vn.svg',
         period: { vi: '11/2021 – 02/2024', en: '11/2021 – 02/2024' },
         accent: 'indigo',
         bullets: {
