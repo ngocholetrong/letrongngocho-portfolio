@@ -405,7 +405,7 @@
                   <span class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-[#BEF264] shrink-0">${exp.period[currentLang]}</span>
                 </div>
                 <p class="text-[11px] font-bold ${tone.text}">${exp.company}</p>
-                <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed line-clamp-2 pt-0.5">${oneLine}</p>
+                <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed pt-1">${oneLine}</p>
               </div>
             </article>
           `;

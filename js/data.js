@@ -1404,12 +1404,12 @@ window.PORTFOLIO_DATA = {
         accent: 'sky',
         bullets: {
           vi: [
-            'Thăng tiến từ Solutions Sales Executive lên Sales Leader (03/2026), dẫn dắt đội ngũ tư vấn hệ sinh thái Zalo OA/ZBS/Mini App, OMICall AI & eSMS.',
+            'Thăng tiến nhanh lên Sales Leader (03/2026), dẫn dắt đội ngũ tư vấn & triển khai giải pháp chuyển đổi số CSKH toàn diện (Zalo OA/ZBS/Mini App, Tổng đài AI OMICall, eSMS) cho tệp khách hàng doanh nghiệp B2B/Enterprise. Chuẩn hóa Sales Playbook đa ngành, quản trị hiệu suất phễu 6 chặng theo dữ liệu và ứng dụng AI/Automation vào vận hành kinh doanh.',
             'Xây dựng Framework tư vấn Zalo OA 5 tầng cho Webinar 2026 và chuẩn hóa bộ Sales Kit theo 7+ ngành (Giáo dục, Bán lẻ, F&B, B2B...).',
             'Áp dụng quản trị phễu 6 chặng (Leads → SQL → Meeting → Deal → PU → DTCS) kết hợp Coaching 1:1 và nghiên cứu AI Lead Hunter.'
           ],
           en: [
-            'Promoted from Solutions Sales Executive to Sales Leader (03/2026), leading the sales team across Zalo OA/ZBS/Mini App, OMICall AI & eSMS.',
+            'Fast-tracked to Sales Leader (03/2026), leading B2B/Enterprise solution consulting across Omnichannel CX (Zalo OA/ZBS/Mini App, OMICall AI, eSMS). Built vertical Sales Playbooks, data-driven 6-stage funnel governance, and AI-assisted sales automation.',
             'Authored the 5-layer Zalo OA 2026 Webinar Framework and verticalized Sales Kits across 7+ industries.',
             'Implemented 6-stage funnel governance (Leads → SQL → Meeting → Deal → PU → Revenue) paired with 1:1 rep coaching.'
           ]
@@ -1422,12 +1422,12 @@ window.PORTFOLIO_DATA = {
         accent: 'amber',
         bullets: {
           vi: [
-            'Chủ trì bộ Hồ sơ năng lực Digital Marketing 18 trang song ngữ (VGS Digital) tích hợp Social Outreach (KOL/KOC/UGC) và phễu Zalo/SMS.',
+            'Phát triển kinh doanh song song hai mảng chiến lược: mở rộng tệp thương hiệu lớn cho hệ sinh thái Digital Marketing (KOL/KOC, UGC, AI Visual) và dẫn dắt xúc tiến xuất khẩu B2B nông sản chế biến sâu (26 SKU đạt chuẩn HACCP/FDA/GACC/ISO), kết nối mạng lưới NPP, gia công OEM và chuỗi cung ứng lạnh xuyên biên giới.',
             'Hoàn thiện Catalogue xuất khẩu tiếng Anh 16 trang cho 15 SKU nông sản sấy (VCC), bộ quà Tết B2B 2027 và bảng giá bậc thang NPP/Đại lý.',
             'Phát triển đối tác thuê kho lạnh 32.000 tấn tại Long An, vận tải lạnh và xúc tiến thương mại xuyên biên giới.'
           ],
           en: [
-            'Spearheaded the 18-page bilingual VGS Digital capability deck uniting KOL/KOC/UGC outreach with Zalo/SMS funnels.',
+            'Driving dual-track B2B growth: acquiring enterprise brands for Digital Marketing (KOL/KOC, UGC, AI Visuals) while leading cross-border export sales for 26 HACCP/FDA/GACC/ISO-certified dried produce SKUs, OEM/Private Label, and cold-chain supply.',
             'Delivered the 16-page English export catalogue for 15 dried produce SKUs (VCC), Tết 2027 gift boxes, and tiered NPP pricing.',
             'Expanding partnerships across 32,000-ton cold storage leasing, cold transport, and cross-border supply.'
           ]
@@ -1440,11 +1440,11 @@ window.PORTFOLIO_DATA = {
         accent: 'emerald',
         bullets: {
           vi: [
-            'Ký kết thành công 02 hợp đồng doanh nghiệp xuất khẩu B2B tại thị trường Long An.',
+            'Nghiên cứu thị trường và trực tiếp phát triển khách hàng, đối tác doanh nghiệp xuất khẩu B2B — trọng tâm mảng nông sản xuất khẩu khu vực Long An. Tư vấn chiến lược gian hàng toàn cầu, quản lý và tối ưu các chỉ số vận hành, chuyển đổi bán hàng của doanh nghiệp trên nền tảng TMĐT xuyên biên giới Alibaba.com.',
             'Nghiên cứu dữ liệu ngành hàng để tối ưu gian hàng B2B quốc tế và tư vấn giải pháp tiếp cận người mua toàn cầu.'
           ],
           en: [
-            'Closed 02 B2B exporter enterprise contracts in the Long An region.',
+            'Conducted export market research and acquired B2B exporter accounts with a strategic focus on Long An\'s agricultural export sector. Advised enterprises on global storefront strategy and optimized operational & sales conversion metrics on Alibaba.com.',
             'Analyzed vertical trade data to optimize international B2B storefronts and global buyer outreach.'
           ]
         }
@@ -1456,11 +1456,11 @@ window.PORTFOLIO_DATA = {
         accent: 'indigo',
         bullets: {
           vi: [
-            'Đạt Top 10 nhân viên kinh doanh xuất sắc nhất năm 2022 khu vực TP.HCM với doanh số 1,1 tỷ VNĐ.',
+            'Đạt Top 10 nhân viên kinh doanh xuất sắc nhất năm 2022 khu vực TP.HCM (doanh số 1,1 tỷ VNĐ). Tư vấn giải pháp chuyển đổi số bán lẻ, quản trị bán hàng đa kênh Omnichannel (POS, Website, Sàn TMĐT) cho hàng trăm chủ doanh nghiệp SMEs với tỷ lệ chuyển đổi data duy trì ổn định 9%.',
             'Duy trì tỷ lệ chuyển đổi data 9% khi tư vấn phần mềm bán hàng đa kênh Omnichannel và Website TMĐT.'
           ],
           en: [
-            'Ranked Top 10 Sales Executive 2022 in Ho Chi Minh City with 1.1B VND revenue.',
+            'Ranked Top 10 Sales Executive 2022 in Ho Chi Minh City (1.1B VND revenue). Consulted hundreds of SMEs on retail digital transformation and Omnichannel SaaS (POS, Web, Marketplaces), sustaining a 9% lead-to-close conversion rate.',
             'Maintained a 9% data conversion rate consulting SMEs on Omnichannel SaaS and e-commerce websites.'
           ]
         }
@@ -1471,22 +1471,22 @@ window.PORTFOLIO_DATA = {
         role: 'Operations Manager',
         company: 'Nguyen Gia Co., Ltd',
         period: '03/2024 – 08/2024',
-        vi: 'Quản lý vận hành đa sàn TMĐT (TikTok, Shopee, Lazada, Website), kiểm soát tồn kho và tối ưu chi phí.',
-        en: 'Managed multi-marketplace operations (TikTok, Shopee, Lazada, Web), inventory, and operating costs.'
+        vi: 'Điều hành toàn diện hoạt động kinh doanh đa sàn TMĐT (TikTok Shop, Shopee, Lazada, Website); xây dựng quy trình kiểm soát tồn kho, tối ưu chi phí vận hành và thúc đẩy hiệu suất chuyển đổi đơn hàng.',
+        en: 'Led end-to-end multi-marketplace e-commerce operations (TikTok Shop, Shopee, Lazada, Web), streamlining inventory control, operating costs, and order conversion efficiency.'
       },
       {
         role: 'Real Estate Sales Executive',
         company: 'Hung Vuong Corporation',
         period: '07/2021 – 10/2021',
-        vi: 'Chốt thành công 02 hợp đồng đất nền tại Bình Phước từ nguồn khách hàng trực tuyến.',
-        en: 'Closed 02 land plot contracts in Binh Phuoc via digital lead generation.'
+        vi: 'Khai thác và tư vấn đầu tư bất động sản qua kênh Digital Lead, xây dựng kịch bản chăm sóc nhà đầu tư cá nhân và chốt thành công các giao dịch đất nền tại thị trường Bình Phước.',
+        en: 'Generated and qualified digital real estate leads, consulted retail investors, and closed land investment deals in the Binh Phuoc market.'
       },
       {
         role: 'SEO Marketing Intern',
         company: 'Quoc Duy Woodworking Machine',
         period: '02/2021 – 05/2021',
-        vi: 'Nghiên cứu từ khóa ngành máy chế biến gỗ, triển khai SEO website và nội dung fanpage.',
-        en: 'Executed keyword research, on-page SEO, and fanpage content for industrial machinery.'
+        vi: 'Nghiên cứu từ khóa chuyên ngành cơ khí – máy chế biến gỗ công nghiệp, tối ưu SEO On-page và sản xuất nội dung kỹ thuật giúp gia tăng lưu lượng tìm kiếm tự nhiên cho hệ thống Website & Fanpage B2B.',
+        en: 'Executed industrial B2B keyword research, on-page SEO optimization, and technical content production to grow organic search traffic across Website & Fanpage.'
       }
     ],
     skillGroups: [
