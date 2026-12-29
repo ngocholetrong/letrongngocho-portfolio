@@ -75,11 +75,18 @@ module.exports = async function handler(req, res) {
 
     if (!resp.ok) {
       const errText = await resp.text().catch(() => '');
-      console.error('Supabase query failed:', resp.status, errText.slice(0, 200));
+      const keyType = serviceKey.startsWith('sb_secret_')
+        ? 'sb_secret'
+        : serviceKey.startsWith('sb_publishable_')
+        ? 'sb_publishable (SAI LOẠI KEY!)'
+        : serviceKey.startsWith('eyJ')
+        ? 'legacy_jwt'
+        : `unknown(len=${serviceKey.length})`;
+      console.error('Supabase query failed:', resp.status, keyType, errText.slice(0, 200));
       return res.status(502).json({
         authenticated: true,
         configured: true,
-        error: `Lỗi truy vấn Supabase (${resp.status}). Kiểm tra lại bảng public.analytics_events và Service Role Key.`
+        error: `Lỗi truy vấn Supabase (${resp.status}) [${keyType}]: ${errText.slice(0, 180)}`
       });
     }
 
