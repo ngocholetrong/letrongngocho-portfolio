@@ -58,8 +58,8 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseUrl = (process.env.SUPABASE_URL || '').trim();
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
   if (!supabaseUrl || !serviceKey) {
     // Gracefully no-op before Supabase is wired up
     return res.status(204).end();
@@ -114,14 +114,17 @@ module.exports = async function handler(req, res) {
 
   try {
     const endpoint = `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/analytics_events`;
+    const headers = {
+      apikey: serviceKey,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal'
+    };
+    if (/^eyJ/.test(serviceKey)) {
+      headers.Authorization = `Bearer ${serviceKey}`;
+    }
     const resp = await fetch(endpoint, {
       method: 'POST',
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        'Content-Type': 'application/json',
-        Prefer: 'return=minimal'
-      },
+      headers,
       body: JSON.stringify(row)
     });
 

@@ -39,8 +39,8 @@ module.exports = async function handler(req, res) {
     return res.status(401).json({ authenticated: false });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseUrl = (process.env.SUPABASE_URL || '').trim();
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
   const missing = [];
   if (!supabaseUrl) missing.push('SUPABASE_URL');
   if (!serviceKey) missing.push('SUPABASE_SERVICE_ROLE_KEY');
@@ -64,13 +64,14 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const resp = await fetch(url, {
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        Accept: 'application/json'
-      }
-    });
+    const headers = {
+      apikey: serviceKey,
+      Accept: 'application/json'
+    };
+    if (/^eyJ/.test(serviceKey)) {
+      headers.Authorization = `Bearer ${serviceKey}`;
+    }
+    const resp = await fetch(url, { headers });
 
     if (!resp.ok) {
       const errText = await resp.text().catch(() => '');
