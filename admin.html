@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Analytics — letrongngocho.cv</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/admin.js?v=2026admin" defer></script>
+
+  <style>
+    body {
+      background-color: #050507;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .glass-card {
+      background: #0E0E12;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="text-zinc-100 font-sans min-h-screen antialiased">
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-card rounded-3xl p-7 sm:p-8 shadow-2xl">
+      <div class="flex items-center gap-3.5 mb-6">
+        <div class="w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-[#BEF264] via-emerald-400 to-purple-500 shrink-0">
+          <img src="assets/hero-avatar-goz.jpg?v=2026hd" alt="Lê Trọng Ngọc Hồ" class="w-full h-full rounded-full object-cover object-top bg-zinc-900" />
+        </div>
+        <div>
+          <p class="font-mono text-[10px] font-bold tracking-widest uppercase text-[#BEF264]">ADMIN PORTAL</p>
+          <h1 class="font-display text-xl font-bold text-white">letrongngocho.cv</h1>
+        </div>
+      </div>
+
+      <p class="text-sm text-zinc-400 mb-6">Đăng nhập để xem báo cáo truy cập realtime, khu vực, nguồn đến và tính năng được khách hàng quan tâm.</p>
+
+      <div id="loginError" class="hidden mb-4 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-medium"></div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="usernameInput" class="block text-xs font-semibold text-zinc-300 mb-1.5">Tài khoản</label>
+          <input id="usernameInput" type="text" autocomplete="username" required placeholder="Nhập tài khoản admin"
+            class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 focus:border-[#BEF264] focus:outline-none text-sm text-white placeholder-zinc-500 transition-colors" />
+        </div>
+
+        <div>
+          <label for="passwordInput" class="block text-xs font-semibold text-zinc-300 mb-1.5">Mật khẩu</label>
+          <div class="relative">
+            <input id="passwordInput" type="password" autocomplete="current-password" required placeholder="••••••••"
+              class="w-full px-4 py-3 pr-11 rounded-xl bg-black/50 border border-white/10 focus:border-[#BEF264] focus:outline-none text-sm text-white placeholder-zinc-500 transition-colors" />
+            <button id="togglePassBtn" type="button" aria-label="Hiện hoặc ẩn mật khẩu"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <button id="loginSubmitBtn" type="submit"
+          class="w-full py-3 rounded-xl bg-[#BEF264] hover:bg-[#d2f988] text-zinc-950 font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <span>Đăng nhập quản trị</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-white/[0.06] flex items-center justify-between text-xs text-zinc-500">
+        <a href="/" class="hover:text-[#BEF264] transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Về trang chính</span>
+        </a>
+        <span class="font-mono text-[10px]">HttpOnly · HMAC</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboardView" class="hidden min-h-screen pb-14">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[#050507]/85 backdrop-blur-xl border-b border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="/" class="w-9 h-9 rounded-full p-[1.5px] bg-gradient-to-tr from-[#BEF264] via-emerald-400 to-purple-500 shrink-0" title="Về trang chủ">
+            <img src="assets/hero-avatar-goz.jpg?v=2026hd" alt="Avatar" class="w-full h-full rounded-full object-cover object-top" />
+          </a>
+          <div class="min-w-0">
+            <h1 class="font-display font-bold text-sm sm:text-base text-white truncate">Báo cáo Truy cập Realtime</h1>
+            <p id="adminUserLabel" class="font-mono text-[10px] text-[#BEF264] truncate">letrongngocho.cv/admin</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="refreshBtn" type="button" class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-zinc-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Làm mới</span>
+          </button>
+          <button id="logoutBtn" type="button" class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 text-xs font-semibold text-zinc-200 hover:text-red-300 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+      <!-- Setup Banner (shown only if Supabase env vars missing) -->
+      <div id="setupBanner" class="hidden rounded-2xl bg-amber-500/10 border border-amber-400/30 p-5 text-sm text-amber-100 space-y-2">
+        <div class="flex items-center gap-2 font-bold text-amber-300">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          <span>Chưa kết nối cơ sở dữ liệu Supabase</span>
+        </div>
+        <p class="text-xs text-amber-100/80 leading-relaxed">
+          Bạn đã đăng nhập thành công! Để bắt đầu ghi nhận dữ liệu realtime, hãy chạy file <code class="px-1.5 py-0.5 rounded bg-black/40 font-mono">supabase/analytics_schema.sql</code> trong Supabase SQL Editor và thêm 2 biến môi trường sau vào <strong>Vercel → Settings → Environment Variables</strong> rồi Redeploy:
+        </p>
+        <p id="missingVarsText" class="font-mono text-xs text-amber-300"></p>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="statsError" class="hidden rounded-2xl bg-red-500/10 border border-red-500/30 p-4 text-xs text-red-200"></div>
+
+      <!-- Range Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="rangeTabs" class="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-[#0E0E12] border border-white/[0.08]">
+          <button type="button" data-range="today" class="range-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer">Hôm nay</button>
+          <button type="button" data-range="7d" class="range-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer">7 ngày</button>
+          <button type="button" data-range="30d" class="range-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer">30 ngày</button>
+          <button type="button" data-range="90d" class="range-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer">90 ngày</button>
+          <button type="button" data-range="all" class="range-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer">Tất cả</button>
+        </div>
+        <span id="lastUpdatedText" class="font-mono text-[11px] text-zinc-500">Đang tải dữ liệu...</span>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-400 font-medium mb-1">Lượt xem trang</p>
+          <p id="kpiViews" class="font-display text-2xl sm:text-3xl font-bold text-white">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-400 font-medium mb-1">Khách duy nhất</p>
+          <p id="kpiVisitors" class="font-display text-2xl sm:text-3xl font-bold text-[#BEF264]">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-400 font-medium mb-1">Khách quay lại</p>
+          <p id="kpiReturning" class="font-display text-2xl sm:text-3xl font-bold text-purple-400">0%</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-400 font-medium mb-1">Thời gian TB</p>
+          <p id="kpiDuration" class="font-display text-2xl sm:text-3xl font-bold text-sky-400">0s</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-400 font-medium mb-1">Bấm liên hệ CTA</p>
+          <p id="kpiCta" class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-400 font-medium mb-1">Tỷ lệ chuyển đổi</p>
+          <p id="kpiCtaRate" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">0%</p>
+        </div>
+      </section>
+
+      <!-- Trend Chart -->
+      <section class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-base sm:text-lg text-white">Xu hướng truy cập theo ngày</h2>
+            <p class="text-xs text-zinc-400">Múi giờ Việt Nam (UTC+7)</p>
+          </div>
+          <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#BEF264]/10 text-[#BEF264] border border-[#BEF264]/30">REALTIME</span>
+        </div>
+        <div class="h-64 sm:h-72 relative">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Geo + Sources & Devices -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6">
+          <h2 class="font-display font-bold text-base sm:text-lg text-white mb-1">Khu vực truy cập</h2>
+          <p class="text-xs text-zinc-400 mb-4">Tự động nhận diện từ Vercel Edge IP</p>
+          <div id="locationsList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <h2 class="font-display font-bold text-base text-white mb-1">Nguồn truy cập</h2>
+            <p class="text-xs text-zinc-400 mb-3">Zalo, Facebook, LinkedIn, Direct...</p>
+            <div class="h-48 relative">
+              <canvas id="sourcesChart"></canvas>
+            </div>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-white mb-1">Thiết bị &amp; Trình duyệt</h2>
+            <p class="text-xs text-zinc-400 mb-3">Tỷ trọng Mobile / Desktop &amp; In-App</p>
+            <div id="devicesBreakdown" class="space-y-2.5 mb-4"></div>
+            <div class="pt-3 border-t border-white/[0.06]">
+              <p class="text-[11px] font-semibold text-zinc-400 mb-2">Trình duyệt hàng đầu</p>
+              <div id="browsersList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top Features + Pages -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="lg:col-span-8 glass-card rounded-3xl p-5 sm:p-6">
+          <h2 class="font-display font-bold text-base sm:text-lg text-white mb-1">Tính năng &amp; Kênh liên hệ được bấm nhiều nhất</h2>
+          <p class="text-xs text-zinc-400 mb-4">Theo dõi tab Giải pháp, Case Study, Sự kiện &amp; nút Gọi / Zalo / Email</p>
+          <div id="featuresList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <div class="glass-card rounded-3xl p-5">
+            <h2 class="font-display font-bold text-base text-white mb-3">Trang được xem nhiều</h2>
+            <div id="pagesList" class="space-y-2"></div>
+          </div>
+
+          <!-- Optional GA4 Demographics Slot -->
+          <div class="rounded-3xl bg-[#BEF264]/10 border border-[#BEF264]/30 p-5 space-y-2">
+            <div class="flex items-center gap-2 text-[#BEF264] font-bold text-sm">
+              <i data-lucide="users" class="w-4 h-4"></i>
+              <span>Nhân khẩu học (Tuổi &amp; Giới tính)</span>
+            </div>
+            <p class="text-xs text-zinc-300 leading-relaxed">
+              Dữ liệu độ tuổi/giới tính chỉ có từ <strong>Google Analytics 4 (bật Google Signals)</strong>. Khi cần, anh chỉ cần dán mã <code class="font-mono text-[#BEF264]">G-XXXX</code> vào dòng <code class="font-mono text-[#BEF264]">window.HO_GA4_ID</code> trong <code class="font-mono">js/analytics.js</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activity Log -->
+      <section class="glass-card rounded-3xl p-5 sm:p-6 overflow-hidden">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-base sm:text-lg text-white">Nhật ký truy cập gần nhất</h2>
+            <p class="text-xs text-zinc-400">25 sự kiện mới nhất theo thời gian thực</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto -mx-2 px-2">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="text-[11px] uppercase tracking-wider text-zinc-500 border-b border-white/[0.08]">
+                <th class="py-2.5 pr-3">Thời gian</th>
+                <th class="py-2.5 pr-3">Loại</th>
+                <th class="py-2.5 pr-3">Hành động / Trang</th>
+                <th class="py-2.5 pr-3">Khu vực</th>
+                <th class="py-2.5 pr-3">Nguồn</th>
+                <th class="py-2.5">Thiết bị</th>
+              </tr>
+            </thead>
+            <tbody id="recentTableBody" class="divide-y divide-white/[0.05] text-xs"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
