@@ -10,7 +10,7 @@ Hướng dẫn chuẩn dành cho các AI coding agents (**Muse**, **Antigravity 
 - **Domain Production:** `https://letrongngocho.cv`
 - **Repository:** `ngocholetrong/letrongngocho-portfolio` (branch `main`, tự động deploy qua Vercel)
 - **Tech Stack:** Zero-build Static Web — HTML5 + Tailwind CSS CDN (`3.4.17`, `darkMode: 'class'`) + Lucide Icons CDN (`0.460.0`) + Vanilla ES6 JS. Không có `package.json`, không có bundler (`vite`/`webpack`), không cần `npm install` hay bước build.
-- **Ngôn ngữ & Giao diện:** Song ngữ **Tiếng Việt / English** (`vi` / `en`) và **Dark / Light Mode**. Luôn mặc định **Dark Mode + Tiếng Việt** trên mọi phiên truy cập mới nhờ `sessionStorage` (không dùng `localStorage`).
+- **Ngôn ngữ & Giao diện:** Song ngữ **Tiếng Việt / English** (`vi` / `en`) và **Dark / Light Mode**. Luôn mặc định **Dark Mode + English (`en`)** trên mọi phiên truy cập mới nhờ `sessionStorage` (không dùng `localStorage`).
 - **3 Hệ sinh thái Dịch vụ:**
   1. `vihat` — **ViHAT Solutions** (Sales Leader: Zalo OA/ZBS/Mini App, Tổng đài AI OMICall, eSMS)
   2. `vgs` — **VGS Digital / VietGlobal Supply** (BD Manager: Digital Marketing, KOC/KOL, UGC, Always-on Content, AI Visualization)
@@ -40,7 +40,7 @@ Hướng dẫn chuẩn dành cho các AI coding agents (**Muse**, **Antigravity 
 ### Phải làm (DO)
 1. **Giữ nguyên cấu trúc 6 khối & kiến trúc static:** Không thêm framework, không thêm bước build.
 2. **Luôn đồng bộ song ngữ (`vi` và `en`)** trong `js/data.js` mỗi khi thêm/sửa nội dung.
-3. **Luôn giữ mặc định Dark Mode + Tiếng Việt** bằng `sessionStorage` trong `js/app.js`, `js/solution.js`, `js/case-study.js` (không đổi sang `localStorage`).
+3. **Luôn giữ mặc định Dark Mode + English (`en`)** bằng `sessionStorage` trong `js/app.js`, `js/solution.js`, `js/case-study.js`, `js/event.js` (không đổi sang `localStorage`).
 4. **Kiểm tra Responsive & Theme:** Đảm bảo hiển thị tốt trên cả **Light / Dark mode** và **Mobile (`390px`) / Desktop (`1440px`)** (không tràn ngang, chú ý `min-w-0` và `truncate` ở các thẻ liên hệ).
 5. **Hero Orbit (`index.html` + `css/styles.css`):**
    - Hiện có 11 icon chia đều: vòng trong 5 node cách `72°` (`0, 72, 144, 216, 288`), xoay `12s` CW; vòng ngoài 6 node cách `60°` từ `30°` (`30, 90, 150, 210, 270, 330`), xoay `18s` CCW.

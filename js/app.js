@@ -39,7 +39,7 @@
     }
   };
 
-  let currentLang = 'vi';
+  let currentLang = 'en';
   let currentProjectFilter = 'all';
   let activeSolutionId = (DATA.solutions && DATA.solutions[0] && DATA.solutions[0].id) || 'vihat';
   let showEarlierRoles = false;
@@ -1039,15 +1039,92 @@
     sections.forEach((sec) => spy.observe(sec));
   }
 
+  function setupMobileAutoSlide() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+
+    const createAutoCarousel = (el, intervalMs, extraCanRun) => {
+      if (!el) return;
+      let isVisible = false;
+      let pausedUntil = 0;
+      const pause = () => { pausedUntil = Date.now() + 8000; };
+      ['touchstart', 'pointerdown', 'wheel'].forEach((evt) => {
+        el.addEventListener(evt, pause, { passive: true });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { isVisible = entry.isIntersecting; });
+        }, { threshold: 0.25 });
+        obs.observe(el);
+      } else {
+        isVisible = true;
+      }
+
+      setInterval(() => {
+        if (!isMobile() || document.hidden || !isVisible || Date.now() < pausedUntil) return;
+        if (typeof extraCanRun === 'function' && !extraCanRun()) return;
+        const items = Array.from(el.children);
+        if (items.length <= 1 || el.scrollWidth <= el.clientWidth + 8) return;
+
+        if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 24) {
+          el.scrollTo({ left: 0, behavior: 'smooth' });
+          return;
+        }
+        const nextItem = items.find((item) => (item.offsetLeft - el.offsetLeft) > el.scrollLeft + 16);
+        const nextLeft = nextItem ? Math.max(0, nextItem.offsetLeft - el.offsetLeft) : 0;
+        el.scrollTo({ left: nextLeft, behavior: 'smooth' });
+      }, intervalMs);
+    };
+
+    // 1. Solutions mobile auto-switcher
+    const solSection = document.getElementById('solutions');
+    if (solSection && DATA.solutions && DATA.solutions.length > 1) {
+      let solVisible = false;
+      let solPausedUntil = 0;
+      const pauseSol = () => { solPausedUntil = Date.now() + 12000; };
+      ['touchstart', 'pointerdown', 'click'].forEach((evt) => {
+        solSection.addEventListener(evt, pauseSol, { passive: true });
+      });
+      if ('IntersectionObserver' in window) {
+        const solObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { solVisible = entry.isIntersecting; });
+        }, { threshold: 0.2 });
+        solObs.observe(solSection);
+      } else {
+        solVisible = true;
+      }
+      setInterval(() => {
+        if (!isMobile() || document.hidden || !solVisible || Date.now() < solPausedUntil) return;
+        const curIdx = DATA.solutions.findIndex((s) => s.id === activeSolutionId);
+        const nextIdx = (curIdx + 1) % DATA.solutions.length;
+        activeSolutionId = DATA.solutions[nextIdx].id;
+        renderSolutions();
+        const tabsEl = document.getElementById('solutionTabs');
+        const activeBtn = tabsEl && tabsEl.querySelector(`[data-solution-tab="${activeSolutionId}"]`);
+        if (tabsEl && activeBtn) {
+          const targetLeft = Math.max(0, activeBtn.offsetLeft - (tabsEl.clientWidth - activeBtn.offsetWidth) / 2);
+          tabsEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        }
+      }, 4500);
+    }
+
+    // 2. Case Studies mobile auto-carousel
+    createAutoCarousel(document.getElementById('caseStudiesGrid'), 4000);
+
+    // 3. Events & Seminars mobile auto-carousel (paused when modal is open)
+    createAutoCarousel(document.getElementById('eventsList'), 4200, () => !activeEventId);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const yearEl = document.getElementById('yearNow');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     let savedTheme = 'dark';
-    let savedLang = 'vi';
+    let savedLang = 'en';
     try {
       savedTheme = sessionStorage.getItem('portfolio_theme') === 'light' ? 'light' : 'dark';
-      savedLang = sessionStorage.getItem('portfolio_lang') === 'en' ? 'en' : 'vi';
+      savedLang = sessionStorage.getItem('portfolio_lang') === 'vi' ? 'vi' : 'en';
     } catch (e) {}
 
     applyTheme(savedTheme);
@@ -1058,6 +1135,7 @@
     setupScrollProgressAndHeader();
     setupSpotlightCards();
     setupKineticBackground();
+    setupMobileAutoSlide();
 
     // Trigger typewriter quote once when #credibility enters viewport
     const credSection = document.getElementById('credibility');

@@ -8,7 +8,7 @@
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA || !DATA.projects || !DATA.projects.length) return;
 
-  let currentLang = 'vi';
+  let currentLang = 'en';
 
   function t(key) {
     return (DATA.i18n[currentLang] && DATA.i18n[currentLang][key]) || key;
@@ -227,10 +227,10 @@
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     let savedTheme = 'dark';
-    let savedLang = 'vi';
+    let savedLang = 'en';
     try {
       savedTheme = sessionStorage.getItem('portfolio_theme') === 'light' ? 'light' : 'dark';
-      savedLang = sessionStorage.getItem('portfolio_lang') === 'en' ? 'en' : 'vi';
+      savedLang = sessionStorage.getItem('portfolio_lang') === 'vi' ? 'vi' : 'en';
     } catch (e) {}
 
     applyTheme(savedTheme);
