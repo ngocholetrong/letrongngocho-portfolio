@@ -53,8 +53,8 @@
   </script>
   <link rel="stylesheet" href="css/styles.css?v=2026mobile3" />
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-  <script src="js/data.js?v=2026exp2" defer></script>
-  <script src="js/app.js?v=2026en" defer></script>
+  <script src="js/data.js?v=2026en2" defer></script>
+  <script src="js/app.js?v=2026en2" defer></script>
   <script src="js/analytics.js?v=2026admin" defer></script>
 </head>
 <body class="dot-matrix-bg bg-[#F4F4F5] text-zinc-950 dark:bg-[#050507] dark:text-zinc-100 antialiased selection:bg-[#BEF264] selection:text-zinc-950 transition-colors duration-300">
@@ -108,8 +108,8 @@
 
     <!-- Bottom Compact Controls -->
     <div class="flex flex-col items-center gap-2 pt-3 border-t border-zinc-200 dark:border-white/[0.08] w-full">
-      <button id="langToggle" type="button" aria-pressed="false" class="lang-toggle-btn w-10 h-9 rounded-xl text-[11px] font-mono-code font-bold text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] hover:border-lime-600 dark:hover:border-[#BEF264]/60 transition-colors cursor-pointer" aria-label="Switch language">
-        EN
+      <button id="langToggle" type="button" aria-pressed="true" class="lang-toggle-btn w-10 h-9 rounded-xl text-[11px] font-mono-code font-bold text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] hover:border-lime-600 dark:hover:border-[#BEF264]/60 transition-colors cursor-pointer" aria-label="Switch language">
+        VI
       </button>
       <button id="themeToggle" type="button" aria-pressed="true" class="theme-toggle-btn w-10 h-9 flex items-center justify-center rounded-xl text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] hover:border-lime-600 dark:hover:border-[#BEF264]/60 transition-colors cursor-pointer" aria-label="Toggle theme">
         <i data-lucide="moon" class="w-3.5 h-3.5 dark:hidden" aria-hidden="true"></i>
@@ -123,7 +123,7 @@
     <div class="grid grid-cols-5 gap-1">
       <a href="#top" class="nav-link mobile-tab-link flex flex-col items-center justify-center py-1.5 px-1 text-zinc-600 dark:text-zinc-400">
         <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
-        <span class="text-[10px] leading-none font-bold truncate max-w-full">Home</span>
+        <span class="text-[10px] leading-none font-bold truncate max-w-full" data-i18n="nav_home">Home</span>
       </a>
       <a href="#solutions" class="nav-link mobile-tab-link flex flex-col items-center justify-center py-1.5 px-1 text-zinc-600 dark:text-zinc-400">
         <i data-lucide="layers" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
@@ -131,11 +131,11 @@
       </a>
       <a href="#case-studies" class="nav-link mobile-tab-link flex flex-col items-center justify-center py-1.5 px-1 text-zinc-600 dark:text-zinc-400">
         <i data-lucide="rocket" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
-        <span class="text-[10px] leading-none font-bold truncate max-w-full">Dự án</span>
+        <span class="text-[10px] leading-none font-bold truncate max-w-full" data-i18n="nav_cases_short">Projects</span>
       </a>
       <a href="#credibility" class="nav-link mobile-tab-link flex flex-col items-center justify-center py-1.5 px-1 text-zinc-600 dark:text-zinc-400">
         <i data-lucide="award" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
-        <span class="text-[10px] leading-none font-bold truncate max-w-full">Hồ sơ</span>
+        <span class="text-[10px] leading-none font-bold truncate max-w-full" data-i18n="nav_profile_short">Profile</span>
       </a>
       <a href="#contact" class="nav-link mobile-tab-link flex flex-col items-center justify-center py-1.5 px-1 text-zinc-600 dark:text-zinc-400">
         <i data-lucide="mail" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
@@ -157,7 +157,7 @@
         </div>
       </a>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" aria-pressed="false" class="lang-toggle-btn h-8 px-2.5 rounded-lg text-[11px] font-mono-code font-bold text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] cursor-pointer" aria-label="Switch language">EN</button>
+        <button type="button" aria-pressed="true" class="lang-toggle-btn h-8 px-2.5 rounded-lg text-[11px] font-mono-code font-bold text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] cursor-pointer" aria-label="Switch language">VI</button>
         <button type="button" aria-pressed="true" class="theme-toggle-btn h-8 w-8 flex items-center justify-center rounded-lg text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] cursor-pointer" aria-label="Toggle theme">
           <i data-lucide="moon" class="w-3.5 h-3.5 dark:hidden" aria-hidden="true"></i>
           <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block text-[#BEF264]" aria-hidden="true"></i>
@@ -488,7 +488,6 @@
           </div>
         </div>
 
-        <p class="md:hidden text-[10px] font-mono-code font-bold uppercase tracking-wider text-lime-700 dark:text-[#BEF264]/90">← Vuốt ngang xem thêm dự án →</p>
         <div id="caseStudiesGrid" class="w-full max-w-full flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 no-scrollbar md:flex-col md:overflow-visible md:pb-0 md:gap-4">
           <!-- Rendered by js/app.js as swipe cards on mobile / horizontal split-rows on desktop -->
         </div>
@@ -566,7 +565,6 @@
         <div class="space-y-3.5 pt-2">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-[11px] font-mono-code font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400" data-i18n="proof_events_title">Sự kiện và Hội thảo đã tham gia</h3>
-            <span class="md:hidden text-[10px] font-mono-code font-bold text-lime-700 dark:text-[#BEF264]/90">← Vuốt →</span>
           </div>
           <div id="eventsList" class="w-full max-w-full flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 no-scrollbar md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0"></div>
           <div id="eventsToggleWrap" class="pt-2 flex justify-center no-print">
@@ -596,13 +594,13 @@
                 Trao đổi nhanh 15 phút về nhu cầu hợp tác hoặc giải pháp cho doanh nghiệp của bạn?
               </h2>
               <div class="flex flex-wrap gap-2">
-                <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-zinc-950/20 bg-zinc-950/[0.06] text-zinc-950 text-xs font-bold">Zalo OA &amp; Tổng đài AI</span>
-                <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-zinc-950/20 bg-zinc-950/[0.06] text-zinc-950 text-xs font-bold">Digital Marketing &amp; KOC</span>
-                <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-zinc-950/20 bg-zinc-950/[0.06] text-zinc-950 text-xs font-bold">Chuỗi cung ứng &amp; Xuất khẩu</span>
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-zinc-950/20 bg-zinc-950/[0.06] text-zinc-950 text-xs font-bold" data-i18n="conv_chip_1">Zalo OA &amp; AI Call Center</span>
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-zinc-950/20 bg-zinc-950/[0.06] text-zinc-950 text-xs font-bold" data-i18n="conv_chip_2">Digital Marketing &amp; KOC</span>
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full border border-zinc-950/20 bg-zinc-950/[0.06] text-zinc-950 text-xs font-bold" data-i18n="conv_chip_3">Cold Chain &amp; B2B Export</span>
               </div>
               <p class="text-xs font-semibold text-zinc-900/75 flex items-center gap-1.5">
                 <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
-                <span>Trao đổi 1:1 trực tiếp · Phản hồi nhanh trong ngày</span>
+                <span data-i18n="conv_direct_note">Direct 1:1 consultation · Same-day response</span>
               </p>
             </div>
 

@@ -962,11 +962,10 @@
   function applyLanguage(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
-    const langToggle = document.getElementById('langToggle');
-    if (langToggle) {
-      langToggle.textContent = lang === 'vi' ? 'EN' : 'VI';
-      langToggle.setAttribute('aria-pressed', String(lang === 'en'));
-    }
+    document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
+      btn.textContent = lang === 'vi' ? 'EN' : 'VI';
+      btn.setAttribute('aria-pressed', String(lang === 'en'));
+    });
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');

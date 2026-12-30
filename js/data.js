@@ -71,6 +71,9 @@ window.PORTFOLIO_DATA = {
     vi: {
       // Navigation (5 links)
       brand_greeting: 'Xin chào, mình là Ngọc Hồ',
+      nav_home: 'Trang chủ',
+      nav_cases_short: 'Dự án',
+      nav_profile_short: 'Hồ sơ',
       nav_solutions: 'Giải pháp',
       nav_cases: 'Dự án tiêu biểu',
       nav_credibility: 'Kinh nghiệm',
@@ -155,6 +158,10 @@ window.PORTFOLIO_DATA = {
       // Block 6 · Conversion Footer
       conv_kicker: 'Chốt Liên hệ Tức thì',
       conv_headline: 'Trao đổi nhanh 15 phút về nhu cầu hợp tác hoặc giải pháp cho doanh nghiệp của bạn?',
+      conv_chip_1: 'Zalo OA & Tổng đài AI',
+      conv_chip_2: 'Digital Marketing & KOC',
+      conv_chip_3: 'Chuỗi cung ứng & Xuất khẩu',
+      conv_direct_note: 'Trao đổi 1:1 trực tiếp · Phản hồi nhanh trong ngày',
       conv_sub:
         'Không cần điền biểu mẫu phức tạp — chọn kênh kết nối trực tiếp bên dưới để trao đổi ngay về giải pháp ViHAT, chiến dịch VGS Digital hoặc hợp tác VCC.',
       conv_call_title: 'Gọi điện trực tiếp',
@@ -207,6 +214,9 @@ window.PORTFOLIO_DATA = {
     en: {
       // Navigation
       brand_greeting: "Hi, I'm Ngoc Ho",
+      nav_home: 'Home',
+      nav_cases_short: 'Projects',
+      nav_profile_short: 'Profile',
       nav_solutions: 'Solutions',
       nav_cases: 'Case Studies',
       nav_credibility: 'Credibility',
@@ -291,6 +301,10 @@ window.PORTFOLIO_DATA = {
       // Block 6 · Conversion Footer
       conv_kicker: 'Instant Conversion',
       conv_headline: 'Book a quick 15-minute call to discuss your business growth or solution needs?',
+      conv_chip_1: 'Zalo OA & AI Call Center',
+      conv_chip_2: 'Digital Marketing & KOC',
+      conv_chip_3: 'Cold Chain & B2B Export',
+      conv_direct_note: 'Direct 1:1 consultation · Same-day response',
       conv_sub:
         'Skip lengthy forms—use the 1-tap channels below to connect directly on ViHAT tech solutions, VGS Digital campaigns, or VCC cold-chain & export.',
       conv_call_title: 'Direct Phone Call',
