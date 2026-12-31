@@ -175,6 +175,7 @@
 
   const FEATURE_BADGES = {
     cta_contact: { text: 'CTA', cls: 'bg-[#BEF264]/15 text-[#BEF264]' },
+    email_inquiry: { text: 'EMAIL', cls: 'bg-emerald-500/15 text-emerald-300' },
     solution_tab: { text: 'GIẢI PHÁP', cls: 'bg-sky-500/15 text-sky-300' },
     solution_detail: { text: 'HỒ SƠ', cls: 'bg-sky-500/15 text-sky-300' },
     case_study_open: { text: 'DỰ ÁN', cls: 'bg-purple-500/15 text-purple-300' },
@@ -247,6 +248,39 @@
       (it) => `<span class="font-mono text-[11px]">${esc(it.name)}</span>`,
       'bg-purple-400'
     );
+
+    const inquiriesEl = document.getElementById('inquiriesList');
+    const inquiriesBadge = document.getElementById('inquiriesCountBadge');
+    const inquiries = data.inquiries || [];
+    if (inquiriesBadge) inquiriesBadge.textContent = String(inquiries.length);
+    if (inquiriesEl) {
+      if (inquiries.length === 0) {
+        inquiriesEl.innerHTML = '<p class="text-xs text-zinc-500 py-3">Chưa có tin nhắn liên hệ nào từ khách hàng.</p>';
+      } else {
+        inquiriesEl.innerHTML = inquiries.map((inq) => {
+          const mailHref = `mailto:${encodeURIComponent(inq.email)}?subject=${encodeURIComponent('Re: ' + (inq.topic || 'Liên hệ từ letrongngocho.cv'))}`;
+          const phoneClean = String(inq.phone || '').replace(/[^0-9+]/g, '');
+          return `
+            <article class="rounded-2xl bg-black/40 border border-white/[0.08] p-4 space-y-2.5">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-bold text-sm text-white">${esc(inq.name)}</h3>
+                    <span class="px-2 py-0.5 rounded-full bg-[#BEF264]/15 text-[#BEF264] font-mono text-[10px] font-bold">${esc(inq.topic)}</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 mt-0.5">${esc(inq.email)}${inq.phone ? ` · ${esc(inq.phone)}` : ''} · ${esc(inq.city)} · ${formatTimeVN(inq.created_at)}</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <a href="${mailHref}" class="px-3 py-1.5 rounded-xl bg-[#BEF264] hover:bg-lime-300 text-zinc-950 text-[11px] font-bold transition-colors">Trả lời Email</a>
+                  ${phoneClean ? `<a href="tel:${phoneClean}" class="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-white text-[11px] font-bold transition-colors">Gọi</a>` : ''}
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed whitespace-pre-line">${esc(inq.message)}</p>
+            </article>
+          `;
+        }).join('');
+      }
+    }
 
     const tbody = document.getElementById('recentTableBody');
     if (!data.recentActivity || data.recentActivity.length === 0) {

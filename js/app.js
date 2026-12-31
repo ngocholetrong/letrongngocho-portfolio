@@ -1370,57 +1370,30 @@
         const topic = String(fd.get('topic') || '').trim() || 'B2B Partnership Inquiry';
         const message = String(fd.get('message') || '').trim();
 
-        const fsPayload = {
-          name,
-          email,
-          phone: phone || '—',
-          topic,
-          message,
-          _subject: `[letrongngocho.cv] ${topic} — ${name}`,
-          _replyto: email,
-          _template: 'table'
-        };
-
         try {
-          const resp = await fetch('https://formsubmit.co/ajax/holtn@vietglobalsupply.vn', {
+          const resp = await fetch('/api/send-email', {
             method: 'POST',
             headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json'
+              'Content-Type': 'application/json'
             },
-            body: JSON.stringify(fsPayload)
+            body: JSON.stringify({
+              name,
+              email,
+              phone,
+              topic,
+              message,
+              _gotcha: gotcha
+            })
           });
           const data = await resp.json().catch(() => ({}));
-          if (!resp.ok || data.success === 'false' || data.success === false) {
-            throw new Error(data.message || t('email_error_msg'));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || t('email_error_msg'));
           }
           if (emailStatus) {
-            const msgText = (data.message && /activat/i.test(data.message))
-              ? (currentLang === 'vi'
-                ? 'Đã gửi yêu cầu kích hoạt tới holtn@vietglobalsupply.vn. Vui lòng mở hộp thư bấm "Activate Form" (chỉ 1 lần duy nhất) để hoàn tất!'
-                : 'Activation email sent to holtn@vietglobalsupply.vn. Please click "Activate Form" once to complete setup!')
-              : t('email_success_msg');
             emailStatus.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-500/15 border border-emerald-400/35 text-emerald-300';
-            emailStatus.textContent = msgText;
+            emailStatus.textContent = t('email_success_msg');
             emailStatus.classList.remove('hidden');
           }
-          try {
-            fetch('/api/track', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                event_type: 'click',
-                event_name: 'cta_contact',
-                event_label: `Email Form Sent (${topic.slice(0, 50)})`,
-                page_path: '/',
-                session_id: sessionStorage.getItem('ho_sid') || 's_email',
-                visitor_id: localStorage.getItem('ho_vid') || 'v_email',
-                is_returning: true,
-                source: 'Direct'
-              }),
-              keepalive: true
-            }).catch(() => {});
-          } catch {}
           emailForm.reset();
         } catch (err) {
           if (emailStatus) {

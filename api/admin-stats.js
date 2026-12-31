@@ -105,6 +105,7 @@ module.exports = async function handler(req, res) {
     const browserMap = new Map();
     const featureMap = new Map();
     const pageMap = new Map();
+    const inquiries = [];
 
     for (const r of rows) {
       const dateKey = getVietnamDateKey(r.created_at);
@@ -142,9 +143,30 @@ module.exports = async function handler(req, res) {
       } else if (r.event_type === 'click') {
         totalClicks += 1;
         day.clicks += 1;
-        if (r.event_name === 'cta_contact') ctaClicks += 1;
+        if (r.event_name === 'cta_contact' || r.event_name === 'email_inquiry') ctaClicks += 1;
 
-        const fKey = `${r.event_name || 'click'}||${r.event_label || r.page_path || 'Khác'}`;
+        let displayLabel = r.event_label || r.page_path || 'Khác';
+        if (r.event_name === 'email_inquiry') {
+          try {
+            const parsed = JSON.parse(r.event_label || '{}');
+            displayLabel = `Email Form: ${parsed.topic || 'Liên hệ'}`;
+            if (inquiries.length < 20) {
+              inquiries.push({
+                created_at: r.created_at,
+                name: parsed.name || 'Khách liên hệ',
+                email: parsed.email || '',
+                phone: parsed.phone || '',
+                topic: parsed.topic || 'Liên hệ',
+                message: parsed.message || '',
+                city: (r.city && r.city !== 'Unknown') ? r.city : 'Không rõ',
+                country: (r.country && r.country !== 'Unknown') ? r.country : '—'
+              });
+            }
+          } catch {
+            displayLabel = 'Email Form';
+          }
+        }
+        const fKey = `${r.event_name || 'click'}||${displayLabel}`;
         featureMap.set(fKey, (featureMap.get(fKey) || 0) + 1);
       } else if (r.event_type === 'engagement' && r.session_id) {
         const dur = Number(r.duration_sec) || 0;
@@ -190,19 +212,30 @@ module.exports = async function handler(req, res) {
       .sort((a, b) => b.count - a.count)
       .slice(0, 12);
 
-    const recentActivity = rows.slice(0, 25).map((r) => ({
-      created_at: r.created_at,
-      event_type: r.event_type,
-      event_name: r.event_name || '',
-      event_label: r.event_label || '',
-      page_path: r.page_path || '/',
-      city: (r.city && r.city !== 'Unknown') ? r.city : 'Không rõ',
-      country: (r.country && r.country !== 'Unknown') ? r.country : '—',
-      device_type: r.device_type || 'Desktop',
-      browser: r.browser || 'Other',
-      source: r.source || 'Direct',
-      duration_sec: r.duration_sec || 0
-    }));
+    const recentActivity = rows.slice(0, 25).map((r) => {
+      let label = r.event_label || '';
+      if (r.event_name === 'email_inquiry') {
+        try {
+          const p = JSON.parse(r.event_label || '{}');
+          label = `Email Form: ${p.name || 'Khách'} (${p.topic || 'Liên hệ'})`;
+        } catch {
+          label = 'Email Form';
+        }
+      }
+      return {
+        created_at: r.created_at,
+        event_type: r.event_type,
+        event_name: r.event_name || '',
+        event_label: label,
+        page_path: r.page_path || '/',
+        city: (r.city && r.city !== 'Unknown') ? r.city : 'Không rõ',
+        country: (r.country && r.country !== 'Unknown') ? r.country : '—',
+        device_type: r.device_type || 'Desktop',
+        browser: r.browser || 'Other',
+        source: r.source || 'Direct',
+        duration_sec: r.duration_sec || 0
+      };
+    });
 
     return res.status(200).json({
       authenticated: true,
@@ -230,6 +263,7 @@ module.exports = async function handler(req, res) {
       browsers: sortTopMap(browserMap, 8),
       topFeatures,
       topPages: sortTopMap(pageMap, 8),
+      inquiries,
       recentActivity
     });
   } catch (err) {

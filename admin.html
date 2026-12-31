@@ -28,7 +28,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-  <script src="js/admin.js?v=2026admin" defer></script>
+  <script src="js/admin.js?v=2026mail3" defer></script>
 
   <style>
     body {
@@ -248,6 +248,18 @@
             </p>
           </div>
         </div>
+      </section>
+
+      <!-- Email Inquiries Inbox -->
+      <section class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-base sm:text-lg text-white">Hộp thư Liên hệ (Email Inquiries)</h2>
+            <p class="text-xs text-zinc-400">Tất cả tin nhắn khách hàng gửi từ nút Email trên website</p>
+          </div>
+          <span id="inquiriesCountBadge" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#BEF264]/15 text-[#BEF264] border border-[#BEF264]/30">0</span>
+        </div>
+        <div id="inquiriesList" class="space-y-3"></div>
       </section>
 
       <!-- Recent Activity Log -->
