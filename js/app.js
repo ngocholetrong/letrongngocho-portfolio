@@ -1358,30 +1358,69 @@
         if (emailSubmitLabel) emailSubmitLabel.textContent = t('email_sending_btn');
 
         const fd = new FormData(emailForm);
-        const payload = {
-          name: String(fd.get('name') || '').trim(),
-          email: String(fd.get('email') || '').trim(),
-          phone: String(fd.get('phone') || '').trim(),
-          topic: String(fd.get('topic') || '').trim(),
-          message: String(fd.get('message') || '').trim(),
-          _gotcha: String(fd.get('_gotcha') || '')
+        const gotcha = String(fd.get('_gotcha') || '').trim();
+        if (gotcha) {
+          if (emailSubmitBtn) emailSubmitBtn.disabled = false;
+          if (emailSubmitLabel) emailSubmitLabel.textContent = t('email_submit_btn');
+          return;
+        }
+        const name = String(fd.get('name') || '').trim();
+        const email = String(fd.get('email') || '').trim();
+        const phone = String(fd.get('phone') || '').trim();
+        const topic = String(fd.get('topic') || '').trim() || 'B2B Partnership Inquiry';
+        const message = String(fd.get('message') || '').trim();
+
+        const fsPayload = {
+          name,
+          email,
+          phone: phone || '—',
+          topic,
+          message,
+          _subject: `[letrongngocho.cv] ${topic} — ${name}`,
+          _replyto: email,
+          _template: 'table'
         };
 
         try {
-          const resp = await fetch('/api/send-email', {
+          const resp = await fetch('https://formsubmit.co/ajax/holtn@vietglobalsupply.vn', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify(fsPayload)
           });
           const data = await resp.json().catch(() => ({}));
-          if (!resp.ok || !data.ok) {
-            throw new Error(data.error || t('email_error_msg'));
+          if (!resp.ok || data.success === 'false' || data.success === false) {
+            throw new Error(data.message || t('email_error_msg'));
           }
           if (emailStatus) {
+            const msgText = (data.message && /activat/i.test(data.message))
+              ? (currentLang === 'vi'
+                ? 'Đã gửi yêu cầu kích hoạt tới holtn@vietglobalsupply.vn. Vui lòng mở hộp thư bấm "Activate Form" (chỉ 1 lần duy nhất) để hoàn tất!'
+                : 'Activation email sent to holtn@vietglobalsupply.vn. Please click "Activate Form" once to complete setup!')
+              : t('email_success_msg');
             emailStatus.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-500/15 border border-emerald-400/35 text-emerald-300';
-            emailStatus.textContent = t('email_success_msg');
+            emailStatus.textContent = msgText;
             emailStatus.classList.remove('hidden');
           }
+          try {
+            fetch('/api/track', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                event_type: 'click',
+                event_name: 'cta_contact',
+                event_label: `Email Form Sent (${topic.slice(0, 50)})`,
+                page_path: '/',
+                session_id: sessionStorage.getItem('ho_sid') || 's_email',
+                visitor_id: localStorage.getItem('ho_vid') || 'v_email',
+                is_returning: true,
+                source: 'Direct'
+              }),
+              keepalive: true
+            }).catch(() => {});
+          } catch {}
           emailForm.reset();
         } catch (err) {
           if (emailStatus) {

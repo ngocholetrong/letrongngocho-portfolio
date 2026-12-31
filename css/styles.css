@@ -529,3 +529,14 @@ html:not(.dark) .bg-aurora-orb {
     transform: none !important;
   }
 }
+
+/* Keep Chrome autofill dark inside the Email Composer Modal */
+#emailModal input:-webkit-autofill,
+#emailModal input:-webkit-autofill:hover,
+#emailModal input:-webkit-autofill:focus,
+#emailModal textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #09090d inset;
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  transition: background-color 5000s ease-in-out 0s;
+}
