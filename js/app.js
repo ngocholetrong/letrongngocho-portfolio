@@ -640,14 +640,20 @@
       convSocialSlot.innerHTML = `
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full">
           ${socialChannels
-            .map(
-              (ch) => `
+            .map((ch) => {
+              if (ch.label === 'Email') {
+                return `
+              <button type="button" data-open-email-modal aria-label="Send Email" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition-colors [&>svg]:shrink-0 [&>svg]:text-[#BEF264] whitespace-nowrap cursor-pointer">
+                ${ch.svg}
+                <span>${ch.label}</span>
+              </button>`;
+              }
+              return `
               <a href="${ch.href}" ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${ch.label}" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition-colors [&>svg]:shrink-0 [&>svg]:text-[#BEF264] whitespace-nowrap">
                 ${ch.svg}
                 <span>${ch.label}</span>
-              </a>
-            `
-            )
+              </a>`;
+            })
             .join('')}
         </div>
       `;
@@ -1305,9 +1311,95 @@
       }, { passive: true });
     }
 
+    let lastEmailTrigger = null;
+    const emailModal = document.getElementById('emailModal');
+    const closeEmailModalBtn = document.getElementById('closeEmailModalBtn');
+    const emailForm = document.getElementById('emailContactForm');
+    const emailStatus = document.getElementById('emailFormStatus');
+    const emailSubmitBtn = document.getElementById('emailSubmitBtn');
+    const emailSubmitLabel = document.getElementById('emailSubmitLabel');
+
+    const openEmailModal = (trigger) => {
+      if (!emailModal) return;
+      lastEmailTrigger = trigger || null;
+      if (emailStatus) {
+        emailStatus.classList.add('hidden');
+        emailStatus.textContent = '';
+      }
+      emailModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      refreshIcons();
+      const firstInput = document.getElementById('emailName');
+      if (firstInput) setTimeout(() => firstInput.focus(), 60);
+    };
+
+    const closeEmailModal = () => {
+      if (!emailModal || emailModal.classList.contains('hidden')) return;
+      emailModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (lastEmailTrigger && typeof lastEmailTrigger.focus === 'function') {
+        lastEmailTrigger.focus();
+      }
+      lastEmailTrigger = null;
+    };
+
+    if (closeEmailModalBtn) closeEmailModalBtn.addEventListener('click', closeEmailModal);
+    if (emailModal) {
+      emailModal.addEventListener('click', (e) => {
+        if (e.target.id === 'emailModal') closeEmailModal();
+      });
+    }
+
+    if (emailForm) {
+      emailForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (emailStatus) emailStatus.classList.add('hidden');
+        if (emailSubmitBtn) emailSubmitBtn.disabled = true;
+        if (emailSubmitLabel) emailSubmitLabel.textContent = t('email_sending_btn');
+
+        const fd = new FormData(emailForm);
+        const payload = {
+          name: String(fd.get('name') || '').trim(),
+          email: String(fd.get('email') || '').trim(),
+          phone: String(fd.get('phone') || '').trim(),
+          topic: String(fd.get('topic') || '').trim(),
+          message: String(fd.get('message') || '').trim(),
+          _gotcha: String(fd.get('_gotcha') || '')
+        };
+
+        try {
+          const resp = await fetch('/api/send-email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || t('email_error_msg'));
+          }
+          if (emailStatus) {
+            emailStatus.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-500/15 border border-emerald-400/35 text-emerald-300';
+            emailStatus.textContent = t('email_success_msg');
+            emailStatus.classList.remove('hidden');
+          }
+          emailForm.reset();
+        } catch (err) {
+          if (emailStatus) {
+            emailStatus.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-red-500/15 border border-red-400/35 text-red-300';
+            emailStatus.textContent = (err && err.message) || t('email_error_msg');
+            emailStatus.classList.remove('hidden');
+          }
+        } finally {
+          if (emailSubmitBtn) emailSubmitBtn.disabled = false;
+          if (emailSubmitLabel) emailSubmitLabel.textContent = t('email_submit_btn');
+        }
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeEventModal();
+        closeEmailModal();
         toggleMobileMenu(true);
       } else if (activeEventId && activeSlideCount > 1 && e.key === 'ArrowLeft') {
         goToEventSlide(activeSlideIndex - 1);
@@ -1317,6 +1409,11 @@
     });
 
     document.addEventListener('click', (e) => {
+      const emailBtn = e.target.closest('[data-open-email-modal]');
+      if (emailBtn) {
+        openEmailModal(emailBtn);
+        return;
+      }
       const btn = e.target.closest('.copy-btn');
       if (btn) copyText(btn.getAttribute('data-copy'));
     });

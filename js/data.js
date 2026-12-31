@@ -30,7 +30,8 @@ window.PORTFOLIO_DATA = {
     whatsappUrl: 'https://wa.me/84868645346?s=p',
     facebookUrl: 'https://www.facebook.com/ltn.ho07',
     linkedinUrl: 'https://www.linkedin.com/in/ltn-ho21',
-    primaryEmail: 'Holtn@vihatgroup.com',
+    primaryEmail: 'holtn@vietglobalsupply.vn',
+    contactEmail: 'holtn@vietglobalsupply.vn',
     websites: [
       {
         label: 'ViHAT Solutions',
@@ -209,7 +210,19 @@ window.PORTFOLIO_DATA = {
       cs_cta_contact: 'Xem kênh liên hệ',
       cs_prev: 'Case Study trước',
       cs_next: 'Case Study tiếp theo',
-      modal_visit: 'Xem trang dịch vụ'
+      modal_visit: 'Xem trang dịch vụ',
+      email_modal_title: 'Gửi Email trực tiếp',
+      email_modal_sub: 'Tin nhắn sẽ gửi thẳng tới hộp thư của Ngọc Hồ để phản hồi trong ngày.',
+      email_label_name: 'Họ và tên *',
+      email_label_email: 'Email của bạn *',
+      email_label_phone: 'Số điện thoại / Zalo',
+      email_label_topic: 'Chủ đề trao đổi',
+      email_label_message: 'Nội dung cần trao đổi *',
+      email_submit_btn: 'Gửi Email ngay',
+      email_sending_btn: 'Đang gửi...',
+      email_open_app: 'Mở ứng dụng Mail',
+      email_success_msg: 'Đã gửi email thành công! Ngọc Hồ sẽ phản hồi sớm nhất.',
+      email_error_msg: 'Không gửi được email. Vui lòng thử lại hoặc bấm "Mở ứng dụng Mail".'
     },
     en: {
       // Navigation
@@ -352,7 +365,19 @@ window.PORTFOLIO_DATA = {
       cs_cta_contact: 'All Contact Channels',
       cs_prev: 'Previous Case Study',
       cs_next: 'Next Case Study',
-      modal_visit: 'Visit Service Page'
+      modal_visit: 'Visit Service Page',
+      email_modal_title: 'Send Email Directly',
+      email_modal_sub: "Messages go straight to Ngoc Ho's inbox for same-day response.",
+      email_label_name: 'Your Name *',
+      email_label_email: 'Your Email *',
+      email_label_phone: 'Phone / Zalo',
+      email_label_topic: 'Topic',
+      email_label_message: 'Message *',
+      email_submit_btn: 'Send Email',
+      email_sending_btn: 'Sending...',
+      email_open_app: 'Open Mail App',
+      email_success_msg: 'Email sent successfully! Ngoc Ho will reply shortly.',
+      email_error_msg: 'Could not send email. Please try again or click "Open Mail App".'
     }
   },
 
